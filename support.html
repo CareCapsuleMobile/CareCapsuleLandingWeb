@@ -1,132 +1,1067 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Care Capsule</title>
-<link rel="icon" href="Carrie.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">CareCapsule Support | Common questions</title>
+  <meta name="description" content="Answers to common questions about CareCapsule: getting started, reminders, Apple Health, privacy, and accessibility." data-i18n-attr="content:meta.description">
+  <meta name="theme-color" content="#ffddad">
+  <link rel="icon" href="Carrie.png" type="image/png">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const supported = ['en', 'fr', 'es'];
+      const textScaleSteps = [90, 100, 115, 130, 150, 175, 200];
+      let savedLanguage = null;
+      let savedScale = NaN;
+      try {
+        savedLanguage = localStorage.getItem('cc-lang');
+        savedScale = Number(localStorage.getItem('cc-text-size'));
+      } catch {}
+
+      let requested = null;
+      try {
+        requested = new URLSearchParams(location.search).get('lang')?.slice(0, 2).toLowerCase() ?? null;
+      } catch {}
+      if (supported.includes(requested)) {
+        savedLanguage = requested;
+        try {
+          localStorage.setItem('cc-lang', requested);
+        } catch {}
+      }
+
+      const preferred = (navigator.languages ?? [navigator.language])
+        .map((tag) => tag?.slice(0, 2).toLowerCase())
+        .find((code) => supported.includes(code));
+      const language = supported.includes(savedLanguage) ? savedLanguage : (preferred ?? 'en');
+
+      root.lang = language;
+      if (language !== 'en') root.dataset.i18nPending = '';
+      if (textScaleSteps.includes(savedScale)) root.style.fontSize = `${savedScale}%`;
+    })();
+  </script>
   <style>
+    :root {
+      --purple-900: #2b004f;
+      --purple-700: #6a42a4;
+      --purple-500: #9370db;
+      --purple-300: #b99de8;
+      --purple-200: #e2d4ff;
+      --purple-100: #ece2ff;
+      --purple-50: #f4e1ff;
+      --coral-700: #c2410c;
+      --coral-800: #9a3412;
+      --white: #fff;
+
+      --color-text: var(--purple-900);
+      --color-accent: var(--purple-700);
+      --color-border: var(--purple-300);
+      --color-border-strong: var(--purple-500);
+      --color-surface: var(--white);
+      --color-surface-tint: var(--purple-50);
+      --color-border-soft: rgb(106 66 164 / 0.2);
+
+      --gradient-page: linear-gradient(160deg, rgb(255 221 173) 0%, rgb(232 228 255) 45%, rgb(246 240 255) 100%);
+
+      --shadow-card: 0 1px 3px rgb(43 0 79 / 0.08);
+      --shadow-float: 0 2px 8px rgb(43 0 79 / 0.12);
+
+      --radius-sm: 10px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+
+      --font-family: Menlo, Menlo-Regular, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+      --header-offset: 5rem;
+      --transition-fast: 0.15s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: rgb(246 240 255);
+    }
+
+    html[data-i18n-pending] body {
+      visibility: hidden;
+    }
+
     body {
-      font-family: 'Outfit', sans-serif;
-	    display: flex;
-      flex-direction: column;
       min-height: 100vh;
       margin: 0;
-      padding: 0;
-      background: linear-gradient(135deg, rgb(255, 221, 173), rgb(232, 228, 255, 1));
-      color: #2b004f;
+      font-family: var(--font-family);
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--color-text);
     }
-    .header {
-      background-color: #f4e1ff;
-      padding: 0.75rem 1.5rem;
-      text-align: center;
-      border: 3px solid #6a42a4;
-      border-radius: 25px;
-      margin: 1rem;
-      color: #2b004f;
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: -1;
+      height: 100vh;
+      height: 100lvh;
+      background: var(--gradient-page);
+      pointer-events: none;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    a {
+      color: var(--color-accent);
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    [id] {
+      scroll-margin-top: var(--header-offset);
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 2000;
+      padding: 0.75rem 1rem;
+      color: var(--white);
+      background: var(--color-text);
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus {
+      transform: none;
+    }
+
+    .card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+    }
+
+    .card--raised {
+      box-shadow: var(--shadow-card);
+    }
+
+    .card--outlined {
+      border: 2px solid var(--color-border);
+    }
+
+    .button {
+      --button-bg: var(--coral-700);
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0.85rem 1.75rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+      text-decoration: none;
+      background-color: var(--button-bg);
+      border: 2px solid var(--button-bg);
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .button:hover {
+      --button-bg: var(--coral-800);
+    }
+
+    .site-header {
       position: sticky;
       top: 0;
       z-index: 1000;
-	    display: flex;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
+      padding: 0.6rem max(1.5rem, (100% - 1052px) / 2);
+      background: rgb(255 255 255 / 0.95);
+      border-bottom: 1px solid var(--color-border-soft);
     }
-.header-inner {
+
+    .brand {
       display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand__logo {
+      width: auto;
+      height: 40px;
+    }
+
+    .brand__name {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .site-header__actions {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 0.75rem;
     }
-    .header-inner img {
-      height: 40px;
-      width: auto;
-      object-fit: contain;
+
+    .site-nav {
+      display: flex;
+      gap: 0.25rem;
     }
-    nav a {
-      margin: 0 1rem;
-      color: #2b004f;
-      text-decoration: none;
+
+    .site-nav__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
       font-weight: 600;
-    }
-    .main-content {
-	    flex: 1;
-      padding: 2rem;
-    }
-    .cta-button {
-      display: inline-block;
-      padding: 0.75rem 1.5rem;
-      background-color: #ff7f50;
-      color: white;
-      border: none;
-      border-radius: 8px;
+      color: inherit;
       text-decoration: none;
-      margin-top: 1rem;
-      font-weight: 600;
+      border-bottom: 3px solid transparent;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
     }
-    .feature-section {
+
+    .site-nav__link:hover {
+      color: var(--color-accent);
+    }
+
+    .site-nav__link[aria-current="page"] {
+      color: var(--color-accent);
+      border-bottom-color: currentColor;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      background: rgb(106 66 164 / 0.1);
+      border-radius: var(--radius-sm);
+    }
+
+    .lang-switch__option {
+      min-width: 44px;
+      min-height: 40px;
+      padding: 0 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .lang-switch__option:hover {
+      background: rgb(255 255 255 / 0.6);
+    }
+
+    .lang-switch__option[aria-pressed="true"] {
+      color: var(--color-accent);
+      background: var(--color-surface);
+      box-shadow: 0 1px 3px rgb(43 0 79 / 0.18);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero__title {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+    }
+
+    .hero__card {
+      padding: 1.75rem 2.5rem;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 1fr;
+      gap: 0.6rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .topics a {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
-      margin: 2rem 0;
-      padding: 1.5rem;
-      background: white;
-      border-radius: 20px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      height: 100%;
+      min-height: 48px;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text);
+      text-decoration: none;
+      background: var(--purple-100);
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition-fast);
+    }
+
+    .topics a:hover {
+      background: var(--purple-200);
+    }
+
+    .faq-section:target {
+      box-shadow: 0 0 0 3px var(--color-border-strong);
+    }
+
+    .notice {
+      flex-basis: 100%;
+      margin: 0.5rem 0 0;
+      padding-top: 1.25rem;
+      font-size: 1rem;
+      border-top: 2px solid var(--purple-100);
+    }
+
+    .faq-section {
+      margin: 0 0 2rem;
+      padding: 2rem 2.5rem;
+    }
+
+    .faq-section__title {
+      margin-bottom: 1rem;
+    }
+
+    .faq__item {
+      border-bottom: 2px solid var(--purple-100);
+    }
+
+    .faq__item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq__question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 52px;
+      padding: 0.85rem 0;
+      font-weight: 700;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq__question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq__question:hover {
+      color: var(--color-accent);
+    }
+
+    .faq__question::after {
+      content: "+";
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      font-size: 1.3rem;
+      line-height: 1;
+      color: var(--color-accent);
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius-pill);
+    }
+
+    .faq__item[open] > .faq__question::after {
+      content: "−";
+    }
+
+    .faq__answer {
+      margin: 0 0 1.25rem;
+      line-height: 1.75;
+    }
+
+    .closing {
+      display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+      margin: 3rem 0 1rem;
+      padding: 2rem 2.5rem;
     }
-    .feature-section img {
-      flex: 1 1 50px;
-      max-width: 100%;
-      border-radius: 12px;
-	height: 300px;
-	width: auto;
-  	object-fit: contain;
+
+    .closing__text {
+      flex: 1 1 22rem;
     }
-    .feature-section div {
-      flex: 2 1 300px;
+
+    .closing__title {
+      margin-bottom: 0.5rem;
     }
-    .footer {
-      background-color: #f4e1ff;
-      border-top: 3px solid #6a42a4;
-      text-align: center;
-      padding: 1rem;
-      margin-top: 2rem;
-      color: #2b004f;
+
+    .site-footer {
+      margin-top: 4rem;
+      padding: 1.5rem max(1.5rem, (100% - 1052px) / 2) 5rem;
+      font-size: 1rem;
+      background: rgb(255 255 255 / 0.6);
+      border-top: 1px solid var(--color-border-soft);
     }
+
+    .site-footer p {
+      margin: 0.25rem 0;
     }
+
+    .site-footer a {
+      color: var(--color-accent);
+    }
+
+    .text-size {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.35rem 0.35rem 0.35rem 1rem;
+      font-size: 16px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-float);
+    }
+
+    .text-size__label {
+      margin-right: 0.35rem;
+      font-weight: 700;
+    }
+
+    .text-size__button {
+      min-width: 44px;
+      min-height: 44px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--color-accent);
+      background: rgb(106 66 164 / 0.1);
+      border: 0;
+      border-radius: 8px;
+      transition: background-color var(--transition-fast);
+    }
+
+    .text-size__button:hover:not([aria-disabled="true"]) {
+      background: rgb(106 66 164 / 0.2);
+    }
+
+    .text-size__button[aria-disabled="true"] {
+      cursor: default;
+      opacity: 0.4;
+    }
+
     @media (max-width: 768px) {
-      .feature-section {
-        flex-direction: column;
-        text-align: center;
+      .topics {
+        grid-template-columns: 1fr;
       }
-      .feature-section img,
-      .feature-section div {
-        flex: none;
-        width: 100%;
+
+      :root {
+        --header-offset: 1rem;
+      }
+
+      main {
+        padding: 1rem;
+      }
+
+      .site-header {
+        position: static;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.6rem 1rem;
+      }
+
+      .brand__logo {
+        height: 34px;
+      }
+
+      .brand__name {
+        font-size: 1.25rem;
+      }
+
+      .site-nav {
+        gap: 0.15rem;
+      }
+
+      .site-nav__link {
+        min-height: 40px;
+        padding: 0.35rem 0.6rem;
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        padding: 2.5rem 0 2rem;
+      }
+
+      .hero__card,
+      .faq-section,
+      .closing {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .text-size {
+        right: 0.75rem;
+        bottom: 0.75rem;
+      }
+
+      .text-size__label {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
       }
     }
   </style>
 </head>
 <body>
- <header class="header">
-    <div class="header-inner">
-<img src="Carrie.png" alt="App logo">
-    <h1 style="margin: 0; font-size: 1.5rem;">Care Capsule</h1>
-</div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="support.html" style="text-decoration: underline;">Support</a>
-    </nav>
+  <a class="skip-link" href="#main" data-i18n="a11y.skipLink">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img class="brand__logo" src="Carrie.png" alt="">
+      <span class="brand__name">CareCapsule</span>
+    </a>
+
+    <div class="site-header__actions">
+      <nav class="site-nav" aria-label="Main" data-i18n-attr="aria-label:a11y.mainNav">
+        <a class="site-nav__link" href="index.html" data-i18n="nav.home">Home</a>
+        <a class="site-nav__link" href="support.html" aria-current="page" data-i18n="nav.support">Support</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:a11y.language">
+        <button class="lang-switch__option" type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button class="lang-switch__option" type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+        <button class="lang-switch__option" type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+      </div>
+    </div>
   </header>
 
-  <footer class="footer">
-    <p>&copy; CareCapsule Mobile Ltd.</p>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="hero__title" id="hero-title" data-i18n="hero.title">Common questions</h1>
+
+      <div class="hero__card card card--outlined">
+        <nav aria-label="Topics" data-i18n-attr="aria-label:topics.label">
+          <ul class="topics">
+            <li><a href="#getting-started" data-i18n="start.title">Getting started</a></li>
+            <li><a href="#reminders" data-i18n="reminders.title">Reminders &amp; medications</a></li>
+            <li><a href="#log" data-i18n="log.title">Daily logs</a></li>
+            <li><a href="#memories" data-i18n="memories.title">Memory albums</a></li>
+            <li><a href="#resources" data-i18n="resources.title">Resources</a></li>
+            <li><a href="#chat" data-i18n="chat.title">Chat</a></li>
+            <li><a href="#privacy" data-i18n="privacy.title">Privacy &amp; your data</a></li>
+            <li><a href="#accessibility" data-i18n="accessibility.title">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="faq-section card card--raised" id="getting-started" aria-labelledby="start-title">
+      <h2 class="faq-section__title" id="start-title" data-i18n="start.title">Getting started</h2>
+      <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="start.q1">What do I need to use CareCapsule?</summary>
+          <p class="faq__answer" data-i18n="start.a1">An iPhone or iPad with iOS or iPadOS 26 or later. Chatting with Carrie, the assistant, also needs a device that supports Apple Intelligence. Reminders, daily logs, and memory albums work on any supported device.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="start.q2">Do I need to create an account?</summary>
+          <p class="faq__answer" data-i18n="start.a2">No. There's no account and no sign-in. Install the app to get started.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="start.q3">Which languages does CareCapsule use?</summary>
+          <p class="faq__answer" data-i18n="start.a3">English, French, and Spanish. CareCapsule follows your device's language.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="start.q4">I'm setting it up for someone else. Any tips?</summary>
+          <p class="faq__answer" data-i18n="start.a4">Set it up together on their own iPhone or iPad, since everything is saved on that device. Start by choosing a comfortable text size, then add a few reminders with them so they know where to find them.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="faq-section card card--raised" id="reminders" aria-labelledby="reminders-title">
+      <h2 class="faq-section__title" id="reminders-title" data-i18n="reminders.title">Reminders &amp; medications</h2>
+      <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="reminders.q1">How do I add a medication reminder?</summary>
+          <p class="faq__answer" data-i18n-html="reminders.a1">Ask Carrie in the chat, for example “Remind me to take my vitamin at 9 a.m.”, or add one yourself in the Reminders tab. If your medications are already in Apple Health, tap <strong>Import from Health</strong> in the Reminders tab and choose which ones to bring in.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="reminders.q2">Why doesn't the notification show my medication's name?</summary>
+          <p class="faq__answer" data-i18n="reminders.a2">For your privacy, Medication reminder alerts only say it's time to take your medication, without its name. Open CareCapsule to see which one. Other reminders show their title, so save medicines as Medication reminders to keep their names off your Lock Screen.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="reminders.q3">I'm not getting my reminders. What can I check?</summary>
+          <p class="faq__answer" data-i18n-html="reminders.a3">Open the <strong>Settings</strong> app, tap <strong>Notifications</strong>, then <strong>CareCapsule</strong>, and make sure <strong>Allow Notifications</strong> and <strong>Time Sensitive Notifications</strong> are on. Also check that a Focus, like Sleep or Do Not Disturb, isn't silencing CareCapsule.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="faq-section card card--raised" id="log" aria-labelledby="log-title">
+      <h2 class="faq-section__title" id="log-title" data-i18n="log.title">Daily logs</h2>
+      <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="log.q1">What can I keep track of?</summary>
+          <p class="faq__answer" data-i18n-html="log.a1">Moods, wellness, activities, sleep, meals and social interactions. Tap <strong>Log</strong>, then <strong>Add</strong>, and pick a category.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="log.q2">Can I change an earlier day?</summary>
+          <p class="faq__answer" data-i18n-html="log.a2">Yes. In <strong>Log</strong>, open <strong>All Logs</strong>, pick the date, then tap <strong>Edit</strong>, or <strong>Add</strong> if nothing is there yet.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="log.q3">What goes in Wellness?</summary>
+          <p class="faq__answer" data-i18n-html="log.a3">How you're feeling physically, such as a headache, tiredness, nausea, or discomfort in a part of your body. You can add how strong it feels, the time, and notes. Tap <strong>Log</strong>, then <strong>Add</strong>, then <strong>Wellness</strong>.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="log.q4">Can my logs go to Apple Health?</summary>
+          <p class="faq__answer" data-i18n-html="log.a4">Your sleep and Wellness symptoms can, if you turn it on. In CareCapsule's Settings, turn on <strong>Sync Sleep to Apple Health</strong> or <strong>Sync Symptoms to Apple Health</strong>, then allow access when asked. Entries you logged earlier are added too, and when you change or delete one in CareCapsule, Apple Health is updated. Some entries, like knee discomfort, have no matching symptom in Apple Health, so they stay only in CareCapsule.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="faq-section card card--raised" id="memories" aria-labelledby="memories-title">
+      <h2 class="faq-section__title" id="memories-title" data-i18n="memories.title">Memory albums</h2>
+      <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="memories.q1">How do I make an album?</summary>
+          <p class="faq__answer" data-i18n-html="memories.a1">Tap <strong>Memories</strong>, then <strong>Add</strong> or <strong>Create Album</strong>. Give it a name and save it, then open it and tap <strong>Add Photos</strong>.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="memories.q2">If I delete an album, do I lose my photos?</summary>
+          <p class="faq__answer" data-i18n="memories.a2">No, they stay in your Photos library. The album itself can't be brought back.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="memories.q3">Why does CareCapsule ask to access my photos?</summary>
+          <p class="faq__answer" data-i18n-html="memories.a3">Albums show photos from your Photos library, so CareCapsule needs access to show them. You can allow all your photos or only the ones you choose. To change this later, open the <strong>Settings</strong> app, tap <strong>Apps</strong>, then <strong>CareCapsule</strong>, then <strong>Photos</strong>.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="memories.q4">Why does CareCapsule ask to use my camera?</summary>
+          <p class="faq__answer" data-i18n-html="memories.a4">So you can take a new picture from an album: tap <strong>Add Photos</strong>, then <strong>Take Photo</strong>. The picture is saved to your Photos library and added to the album. If you turned camera access off, open the <strong>Settings</strong> app, tap <strong>Apps</strong>, then <strong>CareCapsule</strong>, and turn on <strong>Camera</strong>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="faq-section card card--raised" id="resources" aria-labelledby="resources-title">
+      <h2 class="faq-section__title" id="resources-title" data-i18n="resources.title">Resources</h2>
+      <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="resources.q1">Where do I find resources?</summary>
+          <p class="faq__answer" data-i18n-html="resources.a1">Tap <strong>Resources</strong> on the Home screen. You'll find helplines and services for older adults and caregivers in Canada and the United States.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="resources.q2">Is the information up to date?</summary>
+          <p class="faq__answer" data-i18n="resources.a2">Details can change, so check with the service before relying on them.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="faq-section card card--raised" id="chat" aria-labelledby="chat-title">
+      <h2 class="faq-section__title" id="chat-title" data-i18n="chat.title">Chat</h2>
+      <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="carrie.q1">Why can't I chat with Carrie?</summary>
+          <p class="faq__answer" data-i18n-html="carrie.a1">Carrie uses Apple Intelligence. To turn it on, open the <strong>Settings</strong> app, tap <strong>Apple Intelligence &amp; Siri</strong>, and turn on <strong>Apple Intelligence</strong>. If you just turned it on, it may need a few minutes to get ready. On devices without Apple Intelligence, you can still use Reminders, Log, and Memories.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="chat.q1">What can Carrie help with?</summary>
+          <p class="faq__answer" data-i18n-html="chat.a1">Logs, reminders and albums, questions about the app, or just a chat. Tap <strong>Chat</strong> and choose what you'd like to do.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="chat.q2">Can I check something before it's saved?</summary>
+          <p class="faq__answer" data-i18n="chat.a2">Yes. Carrie shows you a draft of a log, reminder or album, so you can save it or make changes. Carrie can make mistakes, so look it over before you save.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="faq-section card card--raised" id="privacy" aria-labelledby="privacy-title">
+      <h2 class="faq-section__title" id="privacy-title" data-i18n="privacy.title">Privacy &amp; your data</h2>
+      <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="privacy.q1">Where is my information kept?</summary>
+          <p class="faq__answer" data-i18n="privacy.a1">On your device. CareCapsule doesn't send your reminders, logs, photos, or chats to us, and Carrie runs on your device too. Your CareCapsule information is included when you back up your device to iCloud or a computer.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="health.q1">What does CareCapsule share with Apple Health?</summary>
+          <p class="faq__answer" data-i18n-html="health.a1">Nothing, unless you choose to. In CareCapsule's Settings, you can turn on <strong>Sync Sleep to Apple Health</strong> and <strong>Sync Symptoms to Apple Health</strong>. CareCapsule only reads the medications you pick when you use <strong>Import from Health</strong>.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="privacy.q2">How do I delete my information?</summary>
+          <p class="faq__answer" data-i18n="privacy.a2">Because everything is stored on your device, deleting the CareCapsule app deletes its information from that device. Older iCloud or computer backups may still include it until they're replaced.</p>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="privacy.q3">If I delete a photo from my Photos library, is it gone from my album?</summary>
+          <p class="faq__answer" data-i18n="privacy.a3">Yes. Albums show photos from your Photos library; CareCapsule doesn't keep its own copy. If you delete a photo from Photos, it can no longer be shown in your album. Removing a photo from an album in CareCapsule doesn't delete it from Photos.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="faq-section card card--raised" id="accessibility" aria-labelledby="accessibility-title">
+      <h2 class="faq-section__title" id="accessibility-title" data-i18n="accessibility.title">Accessibility</h2>
+      <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__question" data-i18n="accessibility.q1">How can I adjust CareCapsule to suit my needs?</summary>
+          <p class="faq__answer" data-i18n-html="accessibility.a1">Open Settings in CareCapsule and go to <strong>Accessibility</strong>. You can make the text bigger with <strong>Text Size</strong>, turn on <strong>High Contrast</strong>, and use <strong>Voice Guidance</strong> to hear things read out loud. <strong>Speech Speed</strong> changes how fast Carrie speaks.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing card card--raised card--outlined" aria-labelledby="closing-title">
+      <div class="closing__text">
+        <h2 class="closing__title" id="closing-title" data-i18n="closing.title">Still have a question?</h2>
+      </div>
+      <a class="button" href="mailto:support@carecapsule.ca" data-i18n="contact.cta">Email support</a>
+      <p class="notice" data-i18n="contact.emergency">CareCapsule isn't an emergency service. In an emergency, call 911 or your local emergency number.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="copyright-year">2026</span> CareCapsule Mobile Ltd.</p>
+    <nav aria-label="Legal" data-i18n-attr="aria-label:footer.legal">
+      <p><a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a> · <a href="terms.html" data-i18n="footer.terms">Terms &amp; Conditions</a></p>
+    </nav>
   </footer>
-</body>
-</html>
-  
+
+  <div class="text-size" role="group" aria-label="Text size" data-i18n-attr="aria-label:textSize.label">
+    <span class="text-size__label" aria-hidden="true" data-i18n="textSize.text">Text</span>
+    <button class="text-size__button" type="button" data-text-step="-1" aria-label="Make text smaller" data-i18n-attr="aria-label:textSize.decrease">−</button>
+    <button class="text-size__button" type="button" data-text-step="1" aria-label="Make text larger" data-i18n-attr="aria-label:textSize.increase">+</button>
+  </div>
+
+  <script type="application/json" id="translations">
+    {
+      "fr": {
+        "log.title": "Journal quotidien",
+        "log.q1": "Que puis-je noter?",
+        "log.a1": "L’humeur, le bien-être, les activités, le sommeil, les repas et les échanges avec les autres. Touchez <strong>Journal</strong>, puis <strong>Ajouter</strong>, et choisissez une catégorie.",
+        "log.q2": "Puis-je modifier un jour précédent?",
+        "log.a2": "Oui. Dans <strong>Journal</strong>, ouvrez <strong>Tous les journaux</strong>, choisissez la date, puis touchez <strong>Modifier</strong>, ou <strong>Ajouter</strong> s’il n’y a rien.",
+        "log.q3": "Que note-t-on dans Bien-être?",
+        "log.a3": "Comment vous vous sentez physiquement, par exemple un mal de tête, de la fatigue, des nausées ou un inconfort à un endroit du corps. Vous pouvez ajouter l’intensité, l’heure et des notes. Touchez <strong>Journal</strong>, puis <strong>Ajouter</strong>, puis <strong>Bien-être</strong>.",
+        "log.q4": "Mes journaux peuvent-ils aller dans Apple Santé?",
+        "log.a4": "Votre sommeil et vos symptômes de Bien-être, oui, si vous l’activez. Dans les Réglages de CareCapsule, activez <strong>Synchroniser le sommeil avec Santé</strong> ou <strong>Synchroniser les symptômes avec Santé</strong>, puis autorisez l’accès lorsqu’on vous le demande. Les entrées notées plus tôt sont aussi ajoutées, et quand vous en modifiez ou supprimez une dans CareCapsule, Santé est mis à jour. Certaines entrées, comme un inconfort au genou, n’ont pas de symptôme correspondant dans Santé et restent seulement dans CareCapsule.",
+        "memories.title": "Albums souvenirs",
+        "memories.q1": "Comment créer un album?",
+        "memories.a1": "Touchez <strong>Souvenirs</strong>, puis <strong>Ajouter</strong> ou <strong>Créer un album</strong>. Donnez-lui un nom, enregistrez-le, puis ouvrez-le et touchez <strong>Ajouter des photos</strong>.",
+        "memories.q2": "Si je supprime un album, est-ce que je perds mes photos?",
+        "memories.a2": "Non, elles restent dans votre photothèque. L’album, lui, ne peut pas être récupéré.",
+        "memories.q3": "Pourquoi CareCapsule demande-t-il l’accès à mes photos?",
+        "memories.a3": "Les albums affichent des photos de votre photothèque, alors CareCapsule a besoin d’y accéder pour les montrer. Vous pouvez autoriser toutes vos photos ou seulement celles que vous choisissez. Pour changer cela plus tard, ouvrez l’app <strong>Réglages</strong>, touchez <strong>Apps</strong>, puis <strong>CareCapsule</strong>, puis <strong>Photos</strong>.",
+        "memories.q4": "Pourquoi CareCapsule demande-t-il à utiliser l’appareil photo?",
+        "memories.a4": "Pour prendre une nouvelle photo depuis un album : touchez <strong>Ajouter des photos</strong>, puis <strong>Prendre une photo</strong>. La photo est enregistrée dans votre photothèque et ajoutée à l’album. Si vous avez désactivé l’accès à l’appareil photo, ouvrez l’app <strong>Réglages</strong>, touchez <strong>Apps</strong>, puis <strong>CareCapsule</strong>, et activez <strong>Appareil photo</strong>.",
+        "resources.title": "Ressources",
+        "resources.q1": "Où trouver les ressources?",
+        "resources.a1": "Touchez <strong>Ressources</strong> à l’écran d’accueil. Vous y trouverez des lignes d’écoute et des services pour les aînés et les proches aidants au Canada et aux États-Unis.",
+        "resources.q2": "Les informations sont-elles à jour?",
+        "resources.a2": "Les détails peuvent changer. Vérifiez auprès du service avant de vous y fier.",
+        "chat.title": "Discussion",
+        "chat.q1": "Avec quoi Carrie peut-elle m’aider?",
+        "chat.a1": "Le journal, les rappels et les albums, des questions sur l’app, ou simplement jaser. Touchez <strong>Discussion</strong> et choisissez ce que vous voulez faire.",
+        "chat.q2": "Puis-je vérifier avant l’enregistrement?",
+        "chat.a2": "Oui. Carrie vous montre un brouillon du journal, du rappel ou de l’album pour que vous puissiez l’enregistrer ou le modifier. Carrie peut se tromper, alors relisez-le avant d’enregistrer.",
+        "topics.label": "Sujets",
+        "a11y.language": "Langue",
+        "a11y.mainNav": "Menu principal",
+        "a11y.skipLink": "Passer au contenu principal",
+        "accessibility.a1": "Ouvrez les Réglages dans CareCapsule et allez dans <strong>Accessibilité</strong>. Vous pouvez agrandir le texte avec <strong>Taille du texte</strong>, activer <strong>Contraste élevé</strong> et utiliser le <strong>Guidage vocal</strong> pour entendre le contenu lu à voix haute. <strong>Vitesse de la voix</strong> règle la vitesse à laquelle Carrie parle.",
+        "accessibility.q1": "Comment adapter CareCapsule à mes besoins?",
+        "accessibility.title": "Accessibilité",
+        "carrie.a1": "Carrie utilise Apple Intelligence. Pour l’activer, ouvrez l’app <strong>Réglages</strong>, touchez <strong>Apple Intelligence et Siri</strong>, puis activez <strong>Apple Intelligence</strong>. Si vous venez de l’activer, quelques minutes peuvent être nécessaires avant qu’elle soit prête. Sur les appareils sans Apple Intelligence, vous pouvez quand même utiliser les rappels, le journal et les souvenirs.",
+        "carrie.q1": "Pourquoi est-ce que je ne peux pas discuter avec Carrie?",
+        "closing.title": "Vous avez encore une question?",
+        "contact.cta": "Écrire au soutien",
+        "contact.emergency": "CareCapsule n’est pas un service d’urgence. En cas d’urgence, composez le 911 ou le numéro d’urgence local.",
+        "footer.legal": "Mentions légales",
+        "footer.privacy": "Politique de confidentialité",
+        "footer.terms": "Conditions d'utilisation",
+        "health.a1": "Rien, à moins que vous le choisissiez. Dans les Réglages de CareCapsule, vous pouvez activer <strong>Synchroniser le sommeil avec Santé</strong> et <strong>Synchroniser les symptômes avec Santé</strong>. CareCapsule lit seulement les médicaments que vous choisissez avec <strong>Importer depuis Santé</strong>.",
+        "health.q1": "Qu’est-ce que CareCapsule partage avec Apple Santé?",
+        "hero.title": "Questions fréquentes",
+        "meta.description": "Réponses aux questions courantes sur CareCapsule : premiers pas, rappels, Apple Santé, confidentialité et accessibilité.",
+        "meta.title": "Aide CareCapsule | Questions courantes",
+        "nav.home": "Accueil",
+        "nav.support": "Aide",
+        "privacy.a1": "Sur votre appareil. CareCapsule ne nous envoie pas vos rappels, votre journal, vos photos ni vos conversations, et Carrie fonctionne aussi sur votre appareil. Vos informations CareCapsule sont incluses lorsque vous sauvegardez votre appareil sur iCloud ou sur un ordinateur.",
+        "privacy.a2": "Comme tout est enregistré sur votre appareil, supprimer l’app CareCapsule supprime ses informations de cet appareil. Les anciennes sauvegardes iCloud ou sur ordinateur peuvent encore les contenir jusqu’à ce qu’elles soient remplacées.",
+        "privacy.a3": "Oui. Les albums affichent les photos de votre photothèque; CareCapsule n’en garde pas sa propre copie. Si vous supprimez une photo dans Photos, elle ne peut plus être affichée dans votre album. Retirer une photo d’un album dans CareCapsule ne la supprime pas de Photos.",
+        "privacy.q1": "Où sont conservées mes informations?",
+        "privacy.q2": "Comment supprimer mes informations?",
+        "privacy.q3": "Si je supprime une photo de ma photothèque, disparaît-elle de mon album?",
+        "privacy.title": "Confidentialité et vos données",
+        "reminders.a1": "Demandez à Carrie dans la conversation, par exemple « Rappelle-moi de prendre ma vitamine à 9 h », ou ajoutez-en un vous-même dans l’onglet Rappels. Si vos médicaments sont déjà dans Apple Santé, touchez <strong>Importer depuis Santé</strong> dans l’onglet Rappels et choisissez ceux à ajouter.",
+        "reminders.a2": "Pour protéger votre vie privée, les alertes des rappels de type Médicament indiquent seulement qu’il est l’heure de le prendre, sans son nom. Ouvrez CareCapsule pour savoir lequel. Les autres rappels affichent leur titre : enregistrez donc vos médicaments comme rappels de type Médicament pour garder leur nom hors de l’écran verrouillé.",
+        "reminders.a3": "Ouvrez l’app <strong>Réglages</strong>, touchez <strong>Notifications</strong>, puis <strong>CareCapsule</strong>, et assurez-vous que <strong>Autoriser les notifications</strong> et <strong>Notifications urgentes</strong> sont activés. Vérifiez aussi qu’un mode de concentration, comme Sommeil ou Ne pas déranger, ne met pas CareCapsule en sourdine.",
+        "reminders.q1": "Comment ajouter un rappel de médicament?",
+        "reminders.q2": "Pourquoi la notification n’affiche-t-elle pas le nom de mon médicament?",
+        "reminders.q3": "Je ne reçois pas mes rappels. Que puis-je vérifier?",
+        "reminders.title": "Rappels et médicaments",
+        "start.a1": "Un iPhone ou un iPad avec iOS ou iPadOS 26 ou une version ultérieure. Pour discuter avec Carrie, l’assistante, l’appareil doit aussi prendre en charge Apple Intelligence. Les rappels, le journal quotidien et les albums souvenirs fonctionnent sur tous les appareils compatibles.",
+        "start.a2": "Non. Il n’y a ni compte ni connexion. Installez l’app pour commencer.",
+        "start.a3": "L’anglais, le français et l’espagnol. CareCapsule suit la langue de votre appareil.",
+        "start.a4": "Configurez-la ensemble sur son propre iPhone ou iPad, puisque tout est enregistré sur cet appareil. Commencez par choisir une taille de texte confortable, puis ajoutez quelques rappels avec la personne pour qu’elle sache où les trouver.",
+        "start.q1": "De quoi ai-je besoin pour utiliser CareCapsule?",
+        "start.q2": "Dois-je créer un compte?",
+        "start.q3": "Dans quelles langues CareCapsule est-elle offerte?",
+        "start.q4": "Je la configure pour quelqu’un d’autre. Des conseils?",
+        "start.title": "Premiers pas",
+        "textSize.decrease": "Réduire le texte",
+        "textSize.increase": "Agrandir le texte",
+        "textSize.label": "Taille du texte",
+        "textSize.text": "Texte"
+      },
+      "es": {
+        "log.title": "Registros diarios",
+        "log.q1": "¿Qué puedo anotar?",
+        "log.a1": "Ánimo, bienestar, actividades, sueño, comidas e interacciones sociales. Toque <strong>Registro</strong>, luego <strong>Añadir</strong> y elija una categoría.",
+        "log.q2": "¿Puedo cambiar un día anterior?",
+        "log.a2": "Sí. En <strong>Registro</strong>, abra <strong>Todos los registros</strong>, elija la fecha y toque <strong>Editar</strong>, o <strong>Añadir</strong> si no hay nada.",
+        "log.q3": "¿Qué se anota en Bienestar?",
+        "log.a3": "Cómo se siente físicamente, por ejemplo dolor de cabeza, cansancio, náuseas o molestias en alguna parte del cuerpo. Puede añadir la intensidad, la hora y notas. Toque <strong>Registro</strong>, luego <strong>Añadir</strong> y luego <strong>Bienestar</strong>.",
+        "log.q4": "¿Mis registros pueden ir a la app Salud?",
+        "log.a4": "Su sueño y sus síntomas de Bienestar sí, si lo activa. En los Ajustes de CareCapsule, active <strong>Sincronizar el sueño con Salud</strong> o <strong>Sincronizar los síntomas con Salud</strong> y permita el acceso cuando se lo pida. Los registros anteriores también se añaden, y cuando cambia o elimina uno en CareCapsule, Salud se actualiza. Algunos registros, como una molestia en la rodilla, no tienen un síntoma equivalente en Salud y solo quedan en CareCapsule.",
+        "memories.title": "Álbumes de recuerdos",
+        "memories.q1": "¿Cómo creo un álbum?",
+        "memories.a1": "Toque <strong>Recuerdos</strong> y luego <strong>Añadir</strong> o <strong>Crear álbum</strong>. Póngale un nombre, guárdelo, ábralo y toque <strong>Añadir fotos</strong>.",
+        "memories.q2": "Si elimino un álbum, ¿pierdo mis fotos?",
+        "memories.a2": "No, siguen en su fototeca. El álbum en sí no se puede recuperar.",
+        "memories.q3": "¿Por qué CareCapsule pide acceso a mis fotos?",
+        "memories.a3": "Los álbumes muestran fotos de su fototeca, así que CareCapsule necesita acceso para mostrarlas. Puede permitir todas sus fotos o solo las que elija. Para cambiarlo más adelante, abra la app <strong>Configuración</strong> (<strong>Ajustes</strong> en España), toque <strong>Apps</strong>, luego <strong>CareCapsule</strong> y luego <strong>Fotos</strong>.",
+        "memories.q4": "¿Por qué CareCapsule pide usar la cámara?",
+        "memories.a4": "Para tomar una foto nueva desde un álbum: toque <strong>Añadir fotos</strong> y luego <strong>Tomar foto</strong>. La foto se guarda en su fototeca y se añade al álbum. Si desactivó el acceso a la cámara, abra la app <strong>Configuración</strong> (<strong>Ajustes</strong> en España), toque <strong>Apps</strong>, luego <strong>CareCapsule</strong> y active <strong>Cámara</strong>.",
+        "resources.title": "Recursos",
+        "resources.q1": "¿Dónde encuentro los recursos?",
+        "resources.a1": "Toque <strong>Recursos</strong> en la pantalla de inicio. Encontrará líneas de ayuda y servicios para personas mayores y cuidadores en Canadá y Estados Unidos.",
+        "resources.q2": "¿La información está al día?",
+        "resources.a2": "Los datos pueden cambiar, así que confírmelos con el servicio antes de fiarse de ellos.",
+        "chat.title": "Chat",
+        "chat.q1": "¿En qué puede ayudarme Carrie?",
+        "chat.a1": "Registros, recordatorios y álbumes, dudas sobre la app o simplemente charlar. Toque <strong>Chat</strong> y elija lo que quiere hacer.",
+        "chat.q2": "¿Puedo revisar antes de que se guarde?",
+        "chat.a2": "Sí. Carrie le muestra un borrador del registro, recordatorio o álbum para que lo guarde o lo cambie. Carrie puede equivocarse, así que revíselo antes de guardarlo.",
+        "topics.label": "Temas",
+        "a11y.language": "Idioma",
+        "a11y.mainNav": "Menú principal",
+        "a11y.skipLink": "Saltar al contenido principal",
+        "accessibility.a1": "Abra los Ajustes en CareCapsule y vaya a <strong>Accesibilidad</strong>. Puede agrandar el texto con <strong>Tamaño del texto</strong>, activar <strong>Contraste alto</strong> y usar la <strong>Guía por voz</strong> para escuchar el contenido en voz alta. <strong>Velocidad de la voz</strong> cambia lo rápido que habla Carrie.",
+        "accessibility.q1": "¿Cómo puedo adaptar CareCapsule a mis necesidades?",
+        "accessibility.title": "Accesibilidad",
+        "carrie.a1": "Carrie usa Apple Intelligence. Para activarla, abra la app <strong>Configuración</strong> (<strong>Ajustes</strong> en España), toque <strong>Apple Intelligence y Siri</strong> y active <strong>Apple Intelligence</strong>. Si acaba de activarla, puede tardar unos minutos en estar lista. En dispositivos sin Apple Intelligence, puede seguir usando Recordatorios, Registro y Recuerdos.",
+        "carrie.q1": "¿Por qué no puedo conversar con Carrie?",
+        "closing.title": "¿Todavía tiene alguna pregunta?",
+        "contact.cta": "Escribir a soporte",
+        "contact.emergency": "CareCapsule no es un servicio de emergencias. En una emergencia, llame al 911 o al número de emergencias local.",
+        "footer.legal": "Información legal",
+        "footer.privacy": "Política de privacidad",
+        "footer.terms": "Términos y condiciones",
+        "health.a1": "Nada, a menos que usted lo decida. En los Ajustes de CareCapsule puede activar <strong>Sincronizar el sueño con Salud</strong> y <strong>Sincronizar los síntomas con Salud</strong>. CareCapsule solo lee los medicamentos que usted elige con <strong>Importar desde Salud</strong>.",
+        "health.q1": "¿Qué comparte CareCapsule con la app Salud?",
+        "hero.title": "Preguntas frecuentes",
+        "meta.description": "Respuestas a preguntas comunes sobre CareCapsule: primeros pasos, recordatorios, la app Salud, privacidad y accesibilidad.",
+        "meta.title": "Ayuda de CareCapsule | Preguntas frecuentes",
+        "nav.home": "Inicio",
+        "nav.support": "Ayuda",
+        "privacy.a1": "En su dispositivo. CareCapsule no nos envía sus recordatorios, registros, fotos ni conversaciones, y Carrie también funciona en su dispositivo. Su información de CareCapsule se incluye cuando hace una copia de seguridad de su dispositivo en iCloud o en una computadora.",
+        "privacy.a2": "Como todo se guarda en su dispositivo, al eliminar la app CareCapsule se elimina su información de ese dispositivo. Las copias de seguridad anteriores de iCloud o de la computadora pueden seguir incluyéndola hasta que se reemplacen.",
+        "privacy.a3": "Sí. Los álbumes muestran fotos de su fototeca; CareCapsule no guarda su propia copia. Si elimina una foto en Fotos, ya no se puede mostrar en su álbum. Quitar una foto de un álbum en CareCapsule no la elimina de Fotos.",
+        "privacy.q1": "¿Dónde se guarda mi información?",
+        "privacy.q2": "¿Cómo elimino mi información?",
+        "privacy.q3": "Si elimino una foto de mi fototeca, ¿desaparece de mi álbum?",
+        "privacy.title": "Privacidad y sus datos",
+        "reminders.a1": "Pídaselo a Carrie en la conversación, por ejemplo “Recuérdame tomar mi vitamina a las 9 a. m.”, o agregue uno usted mismo en la pestaña Recordatorios. Si sus medicamentos ya están en la app Salud, toque <strong>Importar desde Salud</strong> en la pestaña Recordatorios y elija cuáles agregar.",
+        "reminders.a2": "Para proteger su privacidad, las alertas de los recordatorios de tipo Medicamento solo indican que es hora de tomarlo, sin su nombre. Abra CareCapsule para ver cuál es. Los demás recordatorios muestran su título, así que guarde sus medicamentos como recordatorios de tipo Medicamento para que su nombre no aparezca en la pantalla bloqueada.",
+        "reminders.a3": "Abra la app <strong>Ajustes</strong>, toque <strong>Notificaciones</strong> y luego <strong>CareCapsule</strong>, y asegúrese de que <strong>Permitir notificaciones</strong> y <strong>Notificaciones urgentes</strong> estén activadas. Revise también que un modo de concentración, como Sueño o No molestar, no esté silenciando CareCapsule.",
+        "reminders.q1": "¿Cómo agrego un recordatorio de medicamento?",
+        "reminders.q2": "¿Por qué la notificación no muestra el nombre de mi medicamento?",
+        "reminders.q3": "No recibo mis recordatorios. ¿Qué puedo revisar?",
+        "reminders.title": "Recordatorios y medicamentos",
+        "start.a1": "Un iPhone o iPad con iOS o iPadOS 26 o posterior. Para conversar con Carrie, la asistente, el dispositivo también debe ser compatible con Apple Intelligence. Los recordatorios, los registros diarios y los álbumes de recuerdos funcionan en cualquier dispositivo compatible.",
+        "start.a2": "No. No hay cuenta ni inicio de sesión. Instale la app para empezar.",
+        "start.a3": "Inglés, francés y español. CareCapsule usa el idioma de su dispositivo.",
+        "start.a4": "Configúrela junto con la persona en su propio iPhone o iPad, ya que todo se guarda en ese dispositivo. Empiece eligiendo un tamaño de texto cómodo y luego agreguen juntos algunos recordatorios para que sepa dónde encontrarlos.",
+        "start.q1": "¿Qué necesito para usar CareCapsule?",
+        "start.q2": "¿Necesito crear una cuenta?",
+        "start.q3": "¿En qué idiomas está CareCapsule?",
+        "start.q4": "La estoy configurando para otra persona. ¿Algún consejo?",
+        "start.title": "Primeros pasos",
+        "textSize.decrease": "Reducir el texto",
+        "textSize.increase": "Aumentar el texto",
+        "textSize.label": "Tamaño del texto",
+        "textSize.text": "Texto"
+      }
+    }
+  </script>
+
+  <script>
+  (() => {
+    const STORAGE_KEYS = Object.freeze({ language: 'cc-lang', textScale: 'cc-text-size' });
+    const DEFAULT_LANGUAGE = 'en';
+    const TEXT_SCALE_STEPS = Object.freeze([90, 100, 115, 130, 150, 175, 200]);
+    const DEFAULT_TEXT_SCALE = 100;
+
+    const root = document.documentElement;
+
+    const storage = {
+      get(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch {
+          return null;
+        }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(key, String(value));
+        } catch {
+          return;
+        }
+      }
+    };
+
+    function initLocalization() {
+      const translations = JSON.parse(document.getElementById('translations').textContent);
+      const switcher = document.querySelector('.lang-switch');
+      const options = switcher.querySelectorAll('[data-lang]');
+
+      const parseAttributeBindings = (element) =>
+        element.dataset.i18nAttr.split(';').map((binding) => {
+          const [attribute, key] = binding.split(':').map((part) => part.trim());
+          return { attribute, key };
+        });
+
+      const bindings = [
+        ...[...document.querySelectorAll('[data-i18n]')].map((element) => ({
+          key: element.dataset.i18n,
+          read: () => element.textContent,
+          write: (value) => { element.textContent = value; }
+        })),
+        ...[...document.querySelectorAll('[data-i18n-html]')].map((element) => ({
+          key: element.dataset.i18nHtml,
+          read: () => element.innerHTML,
+          write: (value) => { element.innerHTML = value; }
+        })),
+        ...[...document.querySelectorAll('[data-i18n-attr]')].flatMap((element) =>
+          parseAttributeBindings(element).map(({ attribute, key }) => ({
+            key,
+            read: () => element.getAttribute(attribute),
+            write: (value) => element.setAttribute(attribute, value)
+          })),
+        ),
+      ];
+
+      const fallback = Object.fromEntries(bindings.map(({ key, read }) => [key, read()]));
+      const dictionaries = { [DEFAULT_LANGUAGE]: fallback, ...translations };
+      const supported = Object.keys(dictionaries);
+
+      const applyLanguage = (language) => {
+        const dictionary = dictionaries[language] ?? fallback;
+        bindings.forEach(({ key, write }) => write(dictionary[key] ?? fallback[key]));
+        root.lang = language;
+        options.forEach((option) => {
+          option.setAttribute('aria-pressed', String(option.dataset.lang === language));
+        });
+      };
+
+      switcher.addEventListener('click', (event) => {
+        const option = event.target.closest('[data-lang]');
+        if (!option) return;
+        applyLanguage(option.dataset.lang);
+        storage.set(STORAGE_KEYS.language, option.dataset.lang);
+        try {
+          const url = new URL(location.href);
+          if (url.searchParams.has('lang')) {
+            url.searchParams.set('lang', option.dataset.lang);
+            history.replaceState(null, '', url);
+          }
+        } catch {}
+      });
+
+      applyLanguage(supported.includes(root.lang) ? root.lang : DEFAULT_LANGUAGE);
+    }
+
+    function initTextScale() {
+      const control = document.querySelector('.text-size');
+      const decrease = control.querySelector('[data-text-step="-1"]');
+      const increase = control.querySelector('[data-text-step="1"]');
+      const lastIndex = TEXT_SCALE_STEPS.length - 1;
+
+      const savedScale = Number(storage.get(STORAGE_KEYS.textScale));
+      let index = TEXT_SCALE_STEPS.indexOf(TEXT_SCALE_STEPS.includes(savedScale) ? savedScale : DEFAULT_TEXT_SCALE);
+
+      const render = () => {
+        const scale = TEXT_SCALE_STEPS[index];
+        root.style.fontSize = `${scale}%`;
+        decrease.setAttribute('aria-disabled', String(index === 0));
+        increase.setAttribute('aria-disabled', String(index === lastIndex));
+        storage.set(STORAGE_KEYS.textScale, scale);
+      };
+
+      control.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-text-step]');
+        if (!button) return;
+        const next = Math.min(lastIndex, Math.max(0, index + Number(button.dataset.textStep)));
+        if (next === index) return;
+        index = next;
+        render();
+      });
+
+      render();
+    }
+
+    try {
+      document.getElementById('copyright-year').textContent = new Date().getFullYear();
+      initLocalization();
+      initTextScale();
+    } finally {
+      delete root.dataset.i18nPending;
+    }
+  })();
+  </script>
 </body>
 </html>
