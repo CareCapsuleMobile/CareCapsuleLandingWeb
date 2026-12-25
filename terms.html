@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Terms &amp; Conditions | CareCapsule</title>
+  <meta name="description" content="The CareCapsule Terms &amp; Conditions." data-i18n-attr="content:meta.description">
+  <meta name="theme-color" content="#ffddad">
+  <link rel="icon" href="Carrie.png" type="image/png">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const supported = ['en', 'fr', 'es'];
+      const textScaleSteps = [90, 100, 115, 130, 150, 175, 200];
+      let savedLanguage = null;
+      let savedScale = NaN;
+      try {
+        savedLanguage = localStorage.getItem('cc-lang');
+        savedScale = Number(localStorage.getItem('cc-text-size'));
+      } catch {}
+
+      let requested = null;
+      try {
+        requested = new URLSearchParams(location.search).get('lang')?.slice(0, 2).toLowerCase() ?? null;
+      } catch {}
+      if (supported.includes(requested)) {
+        savedLanguage = requested;
+        try {
+          localStorage.setItem('cc-lang', requested);
+        } catch {}
+      }
+
+      const preferred = (navigator.languages ?? [navigator.language])
+        .map((tag) => tag?.slice(0, 2).toLowerCase())
+        .find((code) => supported.includes(code));
+      const language = supported.includes(savedLanguage) ? savedLanguage : (preferred ?? 'en');
+
+      root.lang = language;
+      if (language !== 'en') root.dataset.i18nPending = '';
+      if (textScaleSteps.includes(savedScale)) root.style.fontSize = `${savedScale}%`;
+    })();
+  </script>
+  <style>
+    :root {
+      --purple-900: #2b004f;
+      --purple-700: #6a42a4;
+      --purple-500: #9370db;
+      --purple-300: #b99de8;
+      --purple-200: #e2d4ff;
+      --purple-100: #ece2ff;
+      --purple-50: #f4e1ff;
+      --coral-700: #c2410c;
+      --coral-800: #9a3412;
+      --white: #fff;
+
+      --color-text: var(--purple-900);
+      --color-accent: var(--purple-700);
+      --color-border: var(--purple-300);
+      --color-border-strong: var(--purple-500);
+      --color-surface: var(--white);
+      --color-surface-tint: var(--purple-50);
+      --color-border-soft: rgb(106 66 164 / 0.2);
+
+      --gradient-page: linear-gradient(160deg, rgb(255 221 173) 0%, rgb(232 228 255) 45%, rgb(246 240 255) 100%);
+
+      --shadow-card: 0 1px 3px rgb(43 0 79 / 0.08);
+      --shadow-float: 0 2px 8px rgb(43 0 79 / 0.12);
+
+      --radius-sm: 10px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+
+      --font-family: Menlo, Menlo-Regular, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+      --header-offset: 5rem;
+      --transition-fast: 0.15s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: rgb(246 240 255);
+    }
+
+    html[data-i18n-pending] body {
+      visibility: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: var(--font-family);
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--color-text);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: -1;
+      height: 100vh;
+      height: 100lvh;
+      background: var(--gradient-page);
+      pointer-events: none;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    a {
+      color: var(--color-accent);
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    [id] {
+      scroll-margin-top: var(--header-offset);
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 2000;
+      padding: 0.75rem 1rem;
+      color: var(--white);
+      background: var(--color-text);
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus {
+      transform: none;
+    }
+
+    .card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+    }
+
+    .card--raised {
+      box-shadow: var(--shadow-card);
+    }
+
+    .card--outlined {
+      border: 2px solid var(--color-border);
+    }
+
+    .button {
+      --button-bg: var(--coral-700);
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0.85rem 1.75rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+      text-decoration: none;
+      background-color: var(--button-bg);
+      border: 2px solid var(--button-bg);
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .button:hover {
+      --button-bg: var(--coral-800);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.6rem max(1.5rem, (100% - 1052px) / 2);
+      background: rgb(255 255 255 / 0.95);
+      border-bottom: 1px solid var(--color-border-soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand__logo {
+      width: auto;
+      height: 40px;
+    }
+
+    .brand__name {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .site-header__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .site-nav__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      font-weight: 600;
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .site-nav__link:hover {
+      color: var(--color-accent);
+    }
+
+    .site-nav__link[aria-current="page"] {
+      color: var(--color-accent);
+      border-bottom-color: currentColor;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      background: rgb(106 66 164 / 0.1);
+      border-radius: var(--radius-sm);
+    }
+
+    .lang-switch__option {
+      min-width: 44px;
+      min-height: 40px;
+      padding: 0 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .lang-switch__option:hover {
+      background: rgb(255 255 255 / 0.6);
+    }
+
+    .lang-switch__option[aria-pressed="true"] {
+      color: var(--color-accent);
+      background: var(--color-surface);
+      box-shadow: 0 1px 3px rgb(43 0 79 / 0.18);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero__title {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+    }
+
+    .hero__card {
+      padding: 1.75rem 2.5rem;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 1fr;
+      gap: 0.6rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .topics a {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      min-height: 48px;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text);
+      text-decoration: none;
+      background: var(--purple-100);
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition-fast);
+    }
+
+    .topics a:hover {
+      background: var(--purple-200);
+    }
+
+    .faq-section:target {
+      box-shadow: 0 0 0 3px var(--color-border-strong);
+    }
+
+    .notice {
+      flex-basis: 100%;
+      margin: 0.5rem 0 0;
+      padding-top: 1.25rem;
+      font-size: 1rem;
+      border-top: 2px solid var(--purple-100);
+    }
+
+    .faq-section {
+      margin: 0 0 2rem;
+      padding: 2rem 2.5rem;
+    }
+
+    .faq-section__title {
+      margin-bottom: 1rem;
+    }
+
+    .faq__item {
+      border-bottom: 2px solid var(--purple-100);
+    }
+
+    .faq__item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq__question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 52px;
+      padding: 0.85rem 0;
+      font-weight: 700;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq__question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq__question:hover {
+      color: var(--color-accent);
+    }
+
+    .faq__question::after {
+      content: "+";
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      font-size: 1.3rem;
+      line-height: 1;
+      color: var(--color-accent);
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius-pill);
+    }
+
+    .faq__item[open] > .faq__question::after {
+      content: "−";
+    }
+
+    .faq__answer {
+      margin: 0 0 1.25rem;
+      line-height: 1.75;
+    }
+
+    .closing {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+      margin: 3rem 0 1rem;
+      padding: 2rem 2.5rem;
+    }
+
+    .closing__text {
+      flex: 1 1 22rem;
+    }
+
+    .closing__title {
+      margin-bottom: 0.5rem;
+    }
+
+    .site-footer {
+      margin-top: 4rem;
+      padding: 1.5rem max(1.5rem, (100% - 1052px) / 2) 5rem;
+      font-size: 1rem;
+      background: rgb(255 255 255 / 0.6);
+      border-top: 1px solid var(--color-border-soft);
+    }
+
+    .site-footer p {
+      margin: 0.25rem 0;
+    }
+
+    .site-footer a {
+      color: var(--color-accent);
+    }
+
+    .text-size {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.35rem 0.35rem 0.35rem 1rem;
+      font-size: 16px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-float);
+    }
+
+    .text-size__label {
+      margin-right: 0.35rem;
+      font-weight: 700;
+    }
+
+    .text-size__button {
+      min-width: 44px;
+      min-height: 44px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--color-accent);
+      background: rgb(106 66 164 / 0.1);
+      border: 0;
+      border-radius: 8px;
+      transition: background-color var(--transition-fast);
+    }
+
+    .text-size__button:hover:not([aria-disabled="true"]) {
+      background: rgb(106 66 164 / 0.2);
+    }
+
+    .text-size__button[aria-disabled="true"] {
+      cursor: default;
+      opacity: 0.4;
+    }
+
+    @media (max-width: 768px) {
+      .topics {
+        grid-template-columns: 1fr;
+      }
+
+      :root {
+        --header-offset: 1rem;
+      }
+
+      main {
+        padding: 1rem;
+      }
+
+      .site-header {
+        position: static;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.6rem 1rem;
+      }
+
+      .brand__logo {
+        height: 34px;
+      }
+
+      .brand__name {
+        font-size: 1.25rem;
+      }
+
+      .site-nav {
+        gap: 0.15rem;
+      }
+
+      .site-nav__link {
+        min-height: 40px;
+        padding: 0.35rem 0.6rem;
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        padding: 2.5rem 0 2rem;
+      }
+
+      .hero__card,
+      .faq-section,
+      .closing {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .text-size {
+        right: 0.75rem;
+        bottom: 0.75rem;
+      }
+
+      .text-size__label {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+
+    .legal {
+      padding: 3rem 0 1rem;
+    }
+
+    .legal__title {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+    }
+
+    .legal__effective {
+      margin: 0 0 2rem;
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+
+    .legal__contents {
+      margin: 0 0 2rem;
+      padding: 1.75rem 2.5rem;
+    }
+
+    .legal__contents h2 {
+      font-size: 1.3rem;
+    }
+
+    .legal__contents ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      columns: 2 20rem;
+      column-gap: 2rem;
+    }
+
+    .legal__contents li {
+      break-inside: avoid;
+    }
+
+    .legal__contents a {
+      display: block;
+      padding: 0.35rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .legal__body {
+      padding: 1rem 2.5rem 1.5rem;
+    }
+
+    .legal__section {
+      padding: 1.5rem 0;
+      border-top: 2px solid var(--purple-100);
+    }
+
+    .legal__section:first-child {
+      border-top: 0;
+    }
+
+    .legal__section h2 {
+      font-size: 1.35rem;
+    }
+
+    .legal__section p,
+    .legal__section ul {
+      line-height: 1.75;
+    }
+
+    .legal__section p:last-child,
+    .legal__section ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal__section ul {
+      margin: 0 0 1rem;
+      padding-left: 1.5rem;
+    }
+
+    .legal__section ul.legal__lettered {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .legal__section li + li {
+      margin-top: 0.5rem;
+    }
+
+    .legal__section:target {
+      outline: 3px solid var(--color-border-strong);
+      outline-offset: 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    @media (max-width: 768px) {
+      .legal {
+        padding-top: 2rem;
+      }
+
+      .legal__contents,
+      .legal__body {
+        padding-right: 1.25rem;
+        padding-left: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skipLink">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img class="brand__logo" src="Carrie.png" alt="">
+      <span class="brand__name">CareCapsule</span>
+    </a>
+
+    <div class="site-header__actions">
+      <nav class="site-nav" aria-label="Main" data-i18n-attr="aria-label:a11y.mainNav">
+        <a class="site-nav__link" href="index.html" data-i18n="nav.home">Home</a>
+        <a class="site-nav__link" href="support.html" data-i18n="nav.support">Support</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:a11y.language">
+        <button class="lang-switch__option" type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button class="lang-switch__option" type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+        <button class="lang-switch__option" type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="legal" lang="en" data-doc-lang="en">
+      <h1 class="legal__title">Terms &amp; Conditions</h1>
+      <p class="legal__effective">Effective December 15, 2026</p>
+
+      <nav class="legal__contents card card--outlined" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#en-1">1. Accepting Our Terms</a></li>
+          <li><a href="#en-2">2. Beta Testing</a></li>
+          <li><a href="#en-3">3. Not a Substitute for Professional Care</a></li>
+          <li><a href="#en-4">4. No Medical or Clinical Services Provided</a></li>
+          <li><a href="#en-5">5. Use of the App</a></li>
+          <li><a href="#en-6">6. User Guidelines</a></li>
+          <li><a href="#en-7">7. Internet</a></li>
+          <li><a href="#en-8">8. Updates</a></li>
+          <li><a href="#en-9">9. User Content</a></li>
+          <li><a href="#en-10">10. Deleting the App and Data Loss</a></li>
+          <li><a href="#en-11">11. Limitation of Liability</a></li>
+          <li><a href="#en-12">12. Changes</a></li>
+          <li><a href="#en-13">13. Termination</a></li>
+          <li><a href="#en-14">14. Notice</a></li>
+          <li><a href="#en-15">15. Indemnification</a></li>
+          <li><a href="#en-16">16. Governing Law and Dispute Resolution</a></li>
+          <li><a href="#en-17">17. Entire Agreement, Privacy Policy, and Severability</a></li>
+          <li><a href="#en-18">18. No Waiver</a></li>
+          <li><a href="#en-19">19. Reservation of Rights and Feedback</a></li>
+          <li><a href="#en-20">20. Export Law</a></li>
+          <li><a href="#en-21">21. Survival</a></li>
+          <li><a href="#en-22">22. Electronic Communications</a></li>
+          <li><a href="#en-23">23. Third-Party Use</a></li>
+          <li><a href="#en-24">24. Artificial Intelligence and Related Features</a></li>
+          <li><a href="#en-25">25. Accuracy of Your Information</a></li>
+          <li><a href="#en-26">26. Reminders, Notifications, and Limits</a></li>
+          <li><a href="#en-27">27. Travel and Time Changes</a></li>
+          <li><a href="#en-28">28. Medications Imported from Apple Health</a></li>
+          <li><a href="#en-29">29. Syncing Sleep and Symptoms to Apple Health</a></li>
+          <li><a href="#en-30">30. Support Resources and Helplines</a></li>
+          <li><a href="#en-31">31. Quebec Residents</a></li>
+          <li><a href="#en-32">32. Apple</a></li>
+          <li><a href="#en-33">33. Contact Us</a></li>
+        </ol>
+      </nav>
+
+      <div class="legal__body card card--raised">
+        <section class="legal__section" id="en-1">
+          <h2>1. Accepting Our Terms</h2>
+          <p>These terms and conditions govern your use of CareCapsule. By downloading or using the app, you agree to these terms. Please read them carefully. By using the CareCapsule App (the "App"), you confirm that you accept these Terms and Conditions.</p>
+          <p>You also confirm the following:</p>
+          <ul class="legal__lettered"><li>(a) You have reached the age of 18; or (b) if you are younger than 18 ("Minor"), you have reviewed these Terms with your parent or legal guardian, and that you and your parent or guardian understand and consent to the terms and conditions of these Terms. If you are a parent or guardian permitting a Minor to use the App, you agree to: (i) supervise the Minor's use of the App; (ii) assume all risks associated with the Minor's use of the App; (iii) assume any liability resulting from the Minor's use of the App; (iv) ensure the accuracy and truthfulness of all information submitted by you or the Minor; and (v) assume responsibility and are bound by these Terms for the Minor's access and use of the App. (c) If the laws or regulations of your jurisdiction restrict the use of the App based on age, you may not be able to use it. The App is not intended for children under 13.</li></ul>
+          <p>We may change these Terms from time to time. When we do, we will revise the effective date shown at the top and show you the updated Terms in the App the next time you open it, so you can review them before you continue. If you do not agree to the changes, you may stop using the CareCapsule App. By continuing to use our App after reviewing the updated Terms, you confirm that you understand and accept them.</p>
+        </section>
+        <section class="legal__section" id="en-2">
+          <h2>2. Beta Testing</h2>
+          <p>If you're using a pre-release (beta) version of CareCapsule, for example through Apple's TestFlight, it is provided so you can help us test it. It is unfinished software and may contain errors that cause reminders to be missed, delivered late, or shown incorrectly, and information you enter may be lost between test versions. Please do not use a beta version to manage medication or any other critical task without a second, independent reminder that you trust. If you received the app through TestFlight, Apple's beta terms apply as well as these.</p>
+        </section>
+        <section class="legal__section" id="en-3">
+          <h2>3. Not a Substitute for Professional Care</h2>
+          <p>The App is not intended for use in the diagnosis of disease or other conditions or in the cure, mitigation, treatment, or prevention of disease. The App is not intended for use in the detection, diagnosis, monitoring, management, or treatment of any medical condition, disease, or vital physiological process or for the transmission of time-sensitive health information. Any information found, acquired, generated or accessed through the App is made available only for your convenience, and should not be treated as medical advice. You understand and agree that any information you obtain from the App may not be suitable, accurate, complete, or reliable and that we will not be held liable for any injuries, damages, losses, and/or costs associated with the use of the App, nor for the accuracy or reliability of any information found, acquired, generated or accessed. The App is a digital tool that provides organizational support, general wellness content, and self-guided tools. It does not provide health services. Under no circumstances is the app a substitute for diagnosis, treatment, or advice from a licensed medical health professional. If you are in crisis, you must contact a qualified health provider or seek emergency services in your area.</p>
+        </section>
+        <section class="legal__section" id="en-4">
+          <h2>4. No Medical or Clinical Services Provided</h2>
+          <p>The App does not provide medical, psychological, psychiatric, or clinical services. The content, features, and resources are intended for assistance and informational purposes only and are not intended to constitute or replace professional medical care, advice, diagnosis, or treatment. By using the App, you acknowledge that (a) you are responsible for your own mental and physical well-being, (b) you will not rely on the App as a primary tool for managing mental or physical health conditions and (c) you will seek appropriate professional assistance when required. CareCapsule is designed to support your daily routine and organization. It is not a medical device and does not provide medical advice, diagnosis, or treatment. Medication reminders and health notes are tools to help you stay organized, not a substitute for professional care. Always consult a qualified healthcare professional for medical concerns, and never rely on the app in an emergency.</p>
+        </section>
+        <section class="legal__section" id="en-5">
+          <h2>5. Use of the App</h2>
+          <p>As the Licensor, we grant you a limited, non-exclusive, non-transferable, and revocable license to use our App. You may only use our App for personal and non-commercial purposes, unless we agree otherwise in writing, according to these Terms. All references to our App include all related content and any other materials used to implement and provide access to our App, including updates, upgrades, enhancements, modifications, revisions, or additions to our App that are made available. You acknowledge and agree that our App belongs to us and our partners, and is protected under applicable copyright, trademark, trade secret, patent, and other intellectual property laws and treaties. These Terms do not grant you any ownership interest in or to our App, but rather only grant a limited right of use that can be revoked according to these Terms. The availability and features of our App may vary depending on where you live, which device you are using, or which software or operating system version you have.</p>
+        </section>
+        <section class="legal__section" id="en-6">
+          <h2>6. User Guidelines</h2>
+          <p>We work hard to protect the security and safety of all users of our App. We also strive to make our App available without interruption. To help us meet these goals, you agree that:</p>
+          <ul class="legal__lettered"><li>(a) You will not reverse engineer, decompile, disassemble, or make any attempts to discover the source code or algorithms of our App.</li><li>(b) You will not modify or disable any features of our App.</li><li>(c) You will not create any derivative works based on our App.</li><li>(d) You will not rent, lease, lend, sub-license, or provide any commercial hosting service using our App.</li><li>(e) You will not infringe our intellectual property rights or the rights of anyone else while using our App.</li><li>(f) You will not use our App in any way that violates these Terms or any laws, rules, regulations, codes of practices, guidelines, or any other requirements of regulatory authorities, as amended from time to time, within the jurisdiction in which you are a resident or from which you are using the App ("Applicable Law").</li><li>(g) You will not use our App in any fraudulent or malicious way, for example, to introduce viruses, malicious code, or harmful data.</li><li>(h) You will not use our App in any way that could damage, disable, overburden, impair, or compromise our systems or security, or interfere with other users.</li><li>(i) You will not collect or harvest any information or data from our App or systems or attempt to decipher any transmissions to or from the servers running our App, except to the extent allowed by Applicable Law.</li></ul>
+        </section>
+        <section class="legal__section" id="en-7">
+          <h2>7. Internet</h2>
+          <p>Our App may require Internet access to provide certain features to you. You acknowledge that access to the Internet may result in charges depending on your payment plan, and that we are not responsible for the availability or speed of the Internet.</p>
+        </section>
+        <section class="legal__section" id="en-8">
+          <h2>8. Updates</h2>
+          <p>We are always working to improve our App. To share improvements and new features, we may provide updates or upgrades to our App. These updates and upgrades are designed to improve, enhance, and further develop our App, and may include bug fixes, patches, enhanced features, plug-ins, and new versions. Updates are delivered through the App Store, and whether they install automatically depends on your device's settings. If an older version has a serious problem, such as a security issue or an error that affects reminders, we may require you to update before you can keep using the App. We work hard to keep CareCapsule reliable, but we cannot guarantee that the app will always be available or free of errors. Features may change or be removed over time.</p>
+        </section>
+        <section class="legal__section" id="en-9">
+          <h2>9. User Content</h2>
+          <p>Our App lets you add content such as reminders, logs, notes, photos, and memory albums. You keep all intellectual property rights to your own content, and you are free to share it with anyone however you would like. What you add stays on your device, and we don't receive it (see our Privacy Policy). When you add, create, or otherwise provide any information, notes, photos, or other content in our App ("User Content"), you grant us a limited, non-exclusive, royalty-free license to store, copy, display, and process that User Content only as needed to operate the App's features for you, such as showing your reminders, adding them to your device's search, or syncing to Apple Health when you turn it on ("User Content License"). For each item, this license ends when you delete it or delete the App. We do our best to keep User Content safe, but we are not responsible if any of your User Content or other data is lost. It is recommended to keep local copies or make backups of content and other data. Please note that if you delete the App your content will be permanently deleted.</p>
+        </section>
+        <section class="legal__section" id="en-10">
+          <h2>10. Deleting the App and Data Loss</h2>
+          <p>Because your information is stored only on your device, deleting CareCapsule (or erasing or resetting your device) permanently and irreversibly removes all of your reminders, logs, and memory albums, along with any scheduled notifications. Photos in your device's Photos library are not deleted, and your conversations with Carrie are never saved in the first place. We keep no copy of this information and cannot recover it for you. If you want to keep your data, please back it up before deleting the app or resetting your device.</p>
+        </section>
+        <section class="legal__section" id="en-11">
+          <h2>11. Limitation of Liability</h2>
+          <p>YOU ARE ENTIRELY RESPONSIBLE FOR THE USER CONTENT PROVIDED BY YOU AND FOR ANY CONSEQUENCES ARISING IN CONNECTION WITH THAT USER CONTENT (INCLUDING ANY LOSS OR DAMAGE SUFFERED OR INCURRED BY US OR OTHER USERS). YOU REPRESENT AND WARRANT THAT (I) YOU ARE THE OWNER OF ALL RIGHTS PERTAINING TO THE USER CONTENT, OR OTHERWISE AUTHORIZED TO GRANT US THE USER CONTENT LICENSE; (II) THE USER CONTENT WILL NOT INFRINGE ANY INTELLECTUAL PROPERTY OR OTHER THIRD PARTY RIGHTS; (III) THE USER CONTENT WILL COMPLY AND CONFORM TO ANY AGE CLASSIFICATION RULES AND REQUIREMENTS (INCLUDING ACCURATE AND ADEQUATE CLASSIFICATION AND RATING OF ANY USER CONTENT, AS THE CASE MAY BE) UNDER APPLICABLE LAW.</p>
+          <p>NO WARRANTY: YOU EXPRESSLY ACKNOWLEDGE AND AGREE THAT USE OF THE LICENSED APPLICATION IS AT YOUR SOLE RISK. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSED APPLICATION AND ANY SERVICES PERFORMED OR PROVIDED BY THE LICENSED APPLICATION ARE PROVIDED "AS IS" AND "AS AVAILABLE," NOT ERROR FREE, WITH ALL FAULTS AND WITHOUT WARRANTY OF ANY KIND, AND LICENSOR HEREBY DISCLAIMS ALL WARRANTIES AND CONDITIONS WITH RESPECT TO THE LICENSED APPLICATION AND ANY SERVICES, EITHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES AND/OR CONDITIONS OF MERCHANTABILITY, OF SATISFACTORY QUALITY, OF FITNESS FOR A PARTICULAR PURPOSE, OF ACCURACY, AND OF NONINFRINGEMENT OF THIRD-PARTY RIGHTS. NO WRITTEN INFORMATION OR ADVICE GIVEN BY LICENSOR OR ITS AUTHORIZED REPRESENTATIVE SHALL CREATE A WARRANTY. SHOULD THE LICENSED APPLICATION OR SERVICES PROVE DEFECTIVE, YOU ASSUME THE ENTIRE COST OF ALL NECESSARY SERVICING, REPAIR, OR CORRECTION.</p>
+          <p>IN NO EVENT SHALL LICENSOR BE LIABLE FOR PERSONAL INJURY OR ANY INCIDENTAL, SPECIAL, INDIRECT, OR CONSEQUENTIAL DAMAGES WHATSOEVER, INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOSS OF PROFITS, CORRUPTION OR LOSS OF DATA, FAILURE TO TRANSMIT OR RECEIVE ANY DATA, BUSINESS INTERRUPTION, OR ANY OTHER PERSONAL OR COMMERCIAL DAMAGES OR LOSSES, ARISING OUT OF OR RELATED TO YOUR USE OF OR INABILITY TO USE THE LICENSED APPLICATION, HOWEVER CAUSED, REGARDLESS OF THE THEORY OF LIABILITY (CONTRACT, TORT, OR OTHERWISE) AND EVEN IF LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. IN NO EVENT SHALL LICENSOR'S TOTAL LIABILITY TO YOU FOR ALL DAMAGES EXCEED THE AMOUNT OF TWO HUNDRED AND FIFTY CANADIAN DOLLARS (CAD $250.00). THE FOREGOING LIMITATIONS WILL APPLY EVEN IF THE ABOVE STATED REMEDY FAILS OF ITS ESSENTIAL PURPOSE.</p>
+          <p>To the extent permitted by law, CareCapsule is provided "as is" without warranties of any kind. We are not liable for any loss or damage arising from your use of the app, including any missed, late, or undelivered reminder or notification, any inaccurate or incomplete information you entered, any missing, outdated, or duplicate entry synced to Apple Health, any reliance on the assistant's responses, any outdated or unavailable third-party resource information, or any loss of data resulting from deleting the app or resetting your device.</p>
+          <p>Some provinces, states, and countries don't allow certain exclusions or limitations of warranties or liability, including the CAD $250 limit above, so some of them may not apply to you. Nothing in these Terms limits any rights you have under the consumer protection laws where you live, and these exclusions and limitations apply only to the extent those laws allow.</p>
+        </section>
+        <section class="legal__section" id="en-12">
+          <h2>12. Changes</h2>
+          <p>We may, at any time:</p>
+          <ul class="legal__lettered"><li>(a) Change, add, suspend, or remove features from our App; (b) Suspend or terminate your right to use our App; and (c) Change, update, or remove any content we provide in our App, such as support resources, help content, or these Terms.</li></ul>
+        </section>
+        <section class="legal__section" id="en-13">
+          <h2>13. Termination</h2>
+          <p>You may terminate these Terms at any time by deleting the App and ceasing any and all use of our App. We may suspend your right to use our App or stop providing you with all or part of our App at any time, if:</p>
+          <ul class="legal__lettered"><li>(a) We reasonably suspect that you have violated these Terms or the instructions we provide in our App.</li><li>(b) You have clearly demonstrated (either directly or through your actions, statements, or otherwise) that you do not intend to comply with these Terms.</li><li>(c) We decide to end all or part of our App (either worldwide or in the country where you are a resident or from where you are using our App).</li><li>(d) We are required by Applicable Law to end all or part of our App (for example, if due to changes in Applicable Law or due to court rulings or judgments which make the App or parts of it become or be considered unlawful).</li></ul>
+          <p>If we do so, we will try to notify you in the App, depending on the circumstances. In all such cases, these Terms will terminate including, without limitation, your license to use our App. This means that you will have to stop using our App.</p>
+        </section>
+        <section class="legal__section" id="en-14">
+          <h2>14. Notice</h2>
+          <p>We will provide you with reasonable notice of any change, suspension, or discontinuation of our App unless it is urgently required, in which case we will notify you at the time of the change, suspension, or discontinuation. To the maximum extent permitted by Applicable Law, we will not be liable to you or to any third party if we exercise such rights.</p>
+        </section>
+        <section class="legal__section" id="en-15">
+          <h2>15. Indemnification</h2>
+          <p>If, upon our explicit consent, you use our App as part of your business, trade, or profession, you agree to indemnify, defend, and hold harmless us, our licensors, our agents, and all officers, directors, and employees from any and all third party claims, actions, losses, damages, liabilities, judgments, grants, costs, and expenses (including reasonable legal fees) arising from: (i) your use of our App or use by any person that you allow to use our App that is not in accordance with these Terms, (ii) any breach of this Agreement by you or by any person that you allow to use our App, or (iii) any violation of any laws or regulations or the rights of any third party by you or by any person that you allow to use our App.</p>
+        </section>
+        <section class="legal__section" id="en-16">
+          <h2>16. Governing Law and Dispute Resolution</h2>
+          <p>These Terms and your relationship with us under these Terms will be governed and construed in accordance with the laws of the jurisdiction where you are a resident without regard to its conflict of law provisions. These Terms will not be governed by the UN Convention on Contracts for the International Sale of Goods, the application of which is expressly excluded. If you use the App for personal use, then any legal matters arising in relation to these Terms that are not amicably settled will be subject to the non-exclusive jurisdiction of the courts of the jurisdiction where you are a resident. Alternatively, you may be entitled to turn to an alternative dispute resolution body, such as the local dispute resolution panel operating in your jurisdiction.</p>
+        </section>
+        <section class="legal__section" id="en-17">
+          <h2>17. Entire Agreement, Privacy Policy, and Severability</h2>
+          <p>These Terms, our Privacy Policy, any additional terms that accompany our App, any amendments, and any additional agreements you may enter into with us shall constitute the entire agreement between you and us with respect to our App and supersede all prior or contemporaneous oral or written communications, proposals, and representations with respect to our App or any subject matter covered by these Terms. Please refer to our Privacy Policy for all information relating to the use and storage of information on our App. Our Privacy Policy can be accessed in the App's Settings. If any provision of these Terms is deemed to be invalid, illegal, or unenforceable (in whole or in part), then that provision will be limited or eliminated to the minimum extent necessary, and the remaining provisions of these Terms will remain in full force and effect. You may be subject to additional terms and conditions that govern your use of third-party services, content, or software. These Terms are available in English, French, and Spanish. If the versions differ, the English version prevails, except for Quebec residents, for whom the French version prevails (see section 31).</p>
+        </section>
+        <section class="legal__section" id="en-18">
+          <h2>18. No Waiver</h2>
+          <p>If we do not exercise or enforce any legal right or remedy which is set out in these Terms or which we have the benefit of under any Applicable Law, this will not be construed as a formal waiver of our rights or remedies, and such rights or remedies will remain available to us.</p>
+        </section>
+        <section class="legal__section" id="en-19">
+          <h2>19. Reservation of Rights and Feedback</h2>
+          <p>Nothing in these Terms gives you a right to use the CareCapsule name or any of the CareCapsule trademarks, logos, domain names, and other distinctive brand features. All rights, titles, and interest in and to our App (excluding content provided by third parties) are, and will remain, the exclusive property of CareCapsule and its licensors. If you choose to make available any comments, ideas, feedback, or suggestions, we will be free to use such comments, ideas, feedback, or suggestions as we see fit and without any obligation to you.</p>
+        </section>
+        <section class="legal__section" id="en-20">
+          <h2>20. Export Law</h2>
+          <p>You acknowledge and agree to comply with any and all Applicable Laws in using our App including, without limitation, all applicable export restriction laws and regulations.</p>
+        </section>
+        <section class="legal__section" id="en-21">
+          <h2>21. Survival</h2>
+          <p>Any provisions within these Terms that by their nature should continue to be in effect including, without limitation, the sections on User Content, Limitation of Liability, Indemnification, Governing Law and Dispute Resolution, and Reservation of Rights and Feedback, shall survive the expiration or termination of these Terms and remain valid and binding.</p>
+        </section>
+        <section class="legal__section" id="en-22">
+          <h2>22. Electronic Communications</h2>
+          <p>You agree to receive all agreements, notices, disclosures, and other communications electronically including in the App, by notification, or by email if you have written to us.</p>
+        </section>
+        <section class="legal__section" id="en-23">
+          <h2>23. Third-Party Use</h2>
+          <p>You are solely responsible for any damage or loss if you allow anyone that is not you to use or handle your device or your Apple Account. You are responsible for maintaining the security of your device. We are not liable for any losses or damages suffered by you due to your lost, stolen, or damaged device.</p>
+          <p>Certain products and/or third-party products may not work or may cease to work with the App. We do not provide any guarantee or warranty of compatibility for third-party products, even if such third-party products are accessible through the App.</p>
+        </section>
+        <section class="legal__section" id="en-24">
+          <h2>24. Artificial Intelligence and Related Features</h2>
+          <p>The App may leverage certain Artificial Intelligence (AI) and related features to assist in the services and information generated or provided.</p>
+          <p>By using advanced intelligence features, you acknowledge and agree that AI features may provide inaccurate or inappropriate output, which does not in any way represent CareCapsule's views nor be construed as CareCapsule's endorsement of such output. AI features may provide the same or similar output to multiple users and as such, CareCapsule does not make any promises, assurances, or guarantees as to the accuracy, completeness, or reliability of the output provided by any AI features. Since responses may contain generated content, it may occasionally be inaccurate, incomplete, or misleading, and it may misunderstand a request. Carrie is not a medical professional and its responses are not medical advice. Always use your own judgment and confirm any health or medication information with a qualified professional before acting on it.</p>
+        </section>
+        <section class="legal__section" id="en-25">
+          <h2>25. Accuracy of Your Information</h2>
+          <p>You are solely responsible for the accuracy of the information you enter, including medication names, dosages, schedules, and reminder times. CareCapsule records what you provide but does not verify it and cannot detect human errors such as a wrong dosage, a misspelled medication name, an incorrect date or time, a duplicate entry, or a reminder you forgot to add. Please review your reminders and logs carefully, and confirm any medication details with your pharmacist or healthcare provider. We are not responsible for the consequences of inaccurate or incomplete information you enter.</p>
+        </section>
+        <section class="legal__section" id="en-26">
+          <h2>26. Reminders, Notifications, and Limits</h2>
+          <p>CareCapsule can send reminders and notifications, including for medication, to help you stay on track. Delivery is not guaranteed. It depends on your device settings and system permissions; your device limits how many notifications an app can schedule at once; and a notification may be delayed or missed if your device is switched off, in a Focus mode, in Low Power Mode, or out of battery. Any reminder may fail to arrive, not only those far in the future. Please do not rely on CareCapsule as your only reminder for critical tasks such as taking medication.</p>
+        </section>
+        <section class="legal__section" id="en-27">
+          <h2>27. Travel and Time Changes</h2>
+          <p>By default, each reminder keeps ringing at its time in the time zone it was created in, so travelling doesn't move it. When your device changes time zone, CareCapsule asks whether to keep your reminders on their current times or move them to the same clock times in your new time zone. Until you choose, they keep their current times; if you move them, a time that has already passed that day in your new time zone may show as overdue. You can instead turn on Adapt to Time Zone in Settings so all your reminders follow the time zone your device is in: a reminder set for 8:00 AM then rings at 8:00 AM wherever you are. Crossing time zones can also shift a start date or a repeating cycle by up to a day until local midnight. When the clocks change for daylight saving time, a reminder set for an hour that does not exist that day rings later by the amount the clocks moved forward, usually an hour (for example, 2:30 AM rings at 3:30 AM). After travelling or a time change, please check that your reminder times are still what you intend.</p>
+        </section>
+        <section class="legal__section" id="en-28">
+          <h2>28. Medications Imported from Apple Health</h2>
+          <p>When you import a medication from Apple Health, CareCapsule copies its name and form. Apple Health does not share dose times with other apps, so the schedule is the one you enter during the import, and it is not linked to Apple Health afterwards: if you later change that medication's schedule in Apple Health, CareCapsule will not be updated and will keep using the times you entered. Please update the reminder in CareCapsule as well, and check that both apps agree.</p>
+        </section>
+        <section class="legal__section" id="en-29">
+          <h2>29. Syncing Sleep and Symptoms to Apple Health</h2>
+          <p>Syncing your sleep and symptoms to Apple Health is optional and works on a best-effort basis. A sync can fail without telling you, so an entry may be missing from Apple Health or out of date until CareCapsule next updates it. If a watch or another app also tracks your sleep, Apple Health may show the same night twice. Entries already in Apple Health stay there after you turn syncing off or delete CareCapsule, and an entry you delete in the Health app is added again if you turn syncing on again or edit it in CareCapsule. CareCapsule sends what you logged as you entered it, so any mistake in a log is copied to Apple Health, where other apps you allow, or people you share your health data with, may rely on it. If you depend on your Apple Health data, please check it there. Our Privacy Policy explains exactly what is shared.</p>
+        </section>
+        <section class="legal__section" id="en-30">
+          <h2>30. Support Resources and Helplines</h2>
+          <p>CareCapsule lists helplines, services, and organizations run by third parties to help you find support. We don't operate, endorse, or control them, and we're not responsible for the help, advice, or services they provide. Their phone numbers, hours, websites, and eligibility can change without notice, and their websites, phone lines, and services may not be available in your language. We update the list regularly, but it may be out of date or incomplete. The list is downloaded over the internet. Without a connection, CareCapsule shows the most recently saved copy, which may be out of date, or, in supported regions, a short set of national helplines built into the app. Please confirm details directly with the organization before relying on them. CareCapsule is not an emergency service. If you or someone else is in immediate danger, call your local emergency number, such as 911 in Canada and the United States.</p>
+        </section>
+        <section class="legal__section" id="en-31">
+          <h2>31. Quebec Residents</h2>
+          <p>If you live in Quebec, the Consumer Protection Act (Quebec) and the Civil Code of Québec apply to these Terms, and nothing in these Terms limits the rights those laws give you. In particular:</p>
+          <ul class="legal__lettered"><li>(a) Language. A French version of these Terms is available in the App: set your device's language to French to read it. If the French version and another version differ, the French version prevails. Une version française des présentes conditions est offerte dans l'application; en cas de divergence, la version française prévaut.</li><li>(b) Warranties and liability. The exclusions and limitations of warranties and liability in these Terms, including the CAD $250 limit in section 11, apply to you only to the extent those laws allow. We do not exclude or limit our liability for our own acts or those of our representatives, for bodily or moral injury caused to you, or for injury caused intentionally or through gross fault, and you keep the legal warranties those laws provide.</li><li>(c) Changes to these Terms. We will notify you in the App at least 30 days before a change takes effect. The notice will set out the new clause, or the amended clause and how it read before, the date the change takes effect, and your right to refuse it. You may refuse the change and stop using the App at no cost. This applies to every change.</li><li>(d) Disputes. Quebec law applies, and you may bring any dispute before the courts of Quebec.</li></ul>
+        </section>
+        <section class="legal__section" id="en-32">
+          <h2>32. Apple</h2>
+          <p>If you downloaded the App from Apple's App Store, the following also applies. These Terms are between you and us, not Apple, and we, not Apple, are solely responsible for the App and its content. Your license to use the App is limited to Apple-branded devices that you own or control, as permitted by the Usage Rules in the Apple Media Services Terms and Conditions. Apple has no obligation to provide any maintenance or support for the App. To the maximum extent permitted by law, Apple has no warranty obligation for the App; if the App fails to conform to an applicable warranty, you may notify Apple, and Apple will refund the purchase price, if any. We, not Apple, are responsible for addressing any claims by you or a third party relating to the App or your use of it, including product liability claims, claims that the App fails to meet a legal or regulatory requirement, and claims under consumer protection, privacy, or similar laws, and for the investigation, defense, settlement, and discharge of any claim that the App or your use of it infringes a third party's intellectual property rights. You confirm that you are not located in a country subject to a U.S. Government embargo or designated by the U.S. Government as a "terrorist supporting" country, and that you are not on any U.S. Government list of prohibited or restricted parties. Apple and its subsidiaries are third-party beneficiaries of these Terms, and once you accept them, Apple has the right to enforce them against you as a third-party beneficiary.</p>
+        </section>
+        <section class="legal__section" id="en-33">
+          <h2>33. Contact Us</h2>
+          <p>If you have any questions, complaints, or claims about the App or these Terms, please reach out to us at <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="legal" lang="fr" data-doc-lang="fr" hidden>
+      <h1 class="legal__title">Conditions d&#x27;utilisation</h1>
+      <p class="legal__effective">En vigueur le 15 décembre 2026</p>
+
+      <nav class="legal__contents card card--outlined" aria-label="Table des matières">
+        <h2>Table des matières</h2>
+        <ol>
+          <li><a href="#fr-1">1. Acceptation de nos conditions</a></li>
+          <li><a href="#fr-2">2. Version d&#x27;essai</a></li>
+          <li><a href="#fr-3">3. Aucun substitut aux soins professionnels</a></li>
+          <li><a href="#fr-4">4. Aucun service médical ou clinique</a></li>
+          <li><a href="#fr-5">5. Utilisation de l&#x27;Application</a></li>
+          <li><a href="#fr-6">6. Règles d&#x27;utilisation</a></li>
+          <li><a href="#fr-7">7. Internet</a></li>
+          <li><a href="#fr-8">8. Mises à jour</a></li>
+          <li><a href="#fr-9">9. Contenu de l&#x27;utilisateur</a></li>
+          <li><a href="#fr-10">10. Suppression de l&#x27;application et perte de données</a></li>
+          <li><a href="#fr-11">11. Limitation de responsabilité</a></li>
+          <li><a href="#fr-12">12. Modifications</a></li>
+          <li><a href="#fr-13">13. Résiliation</a></li>
+          <li><a href="#fr-14">14. Avis</a></li>
+          <li><a href="#fr-15">15. Indemnisation</a></li>
+          <li><a href="#fr-16">16. Droit applicable et règlement des différends</a></li>
+          <li><a href="#fr-17">17. Intégralité de l&#x27;entente, politique de confidentialité et divisibilité</a></li>
+          <li><a href="#fr-18">18. Absence de renonciation</a></li>
+          <li><a href="#fr-19">19. Réserve de droits et commentaires</a></li>
+          <li><a href="#fr-20">20. Lois sur l&#x27;exportation</a></li>
+          <li><a href="#fr-21">21. Survie</a></li>
+          <li><a href="#fr-22">22. Communications électroniques</a></li>
+          <li><a href="#fr-23">23. Utilisation par des tiers</a></li>
+          <li><a href="#fr-24">24. Intelligence artificielle et fonctionnalités connexes</a></li>
+          <li><a href="#fr-25">25. Exactitude de vos informations</a></li>
+          <li><a href="#fr-26">26. Rappels, notifications et limites</a></li>
+          <li><a href="#fr-27">27. Déplacements et changements d&#x27;heure</a></li>
+          <li><a href="#fr-28">28. Médicaments importés d&#x27;Apple Santé</a></li>
+          <li><a href="#fr-29">29. Synchronisation du sommeil et des symptômes avec Apple Santé</a></li>
+          <li><a href="#fr-30">30. Ressources de soutien et lignes d&#x27;aide</a></li>
+          <li><a href="#fr-31">31. Résidents du Québec</a></li>
+          <li><a href="#fr-32">32. Apple</a></li>
+          <li><a href="#fr-33">33. Nous joindre</a></li>
+        </ol>
+      </nav>
+
+      <div class="legal__body card card--raised">
+        <section class="legal__section" id="fr-1">
+          <h2>1. Acceptation de nos conditions</h2>
+          <p>Les présentes conditions d'utilisation régissent votre utilisation de CareCapsule. En téléchargeant ou en utilisant l'application, vous acceptez les présentes conditions. Veuillez les lire attentivement. En utilisant l'application CareCapsule (l'« Application »), vous confirmez que vous acceptez les présentes conditions d'utilisation.</p>
+          <p>Vous confirmez également ce qui suit :</p>
+          <ul class="legal__lettered"><li>(a) vous avez atteint l'âge de 18 ans; ou (b) si vous avez moins de 18 ans (« Mineur »), vous avez examiné les présentes conditions avec votre parent ou tuteur légal, et vous et votre parent ou tuteur comprenez les présentes conditions et y consentez. Si vous êtes un parent ou un tuteur qui permet à un Mineur d'utiliser l'Application, vous acceptez : (i) de superviser l'utilisation de l'Application par le Mineur; (ii) d'assumer tous les risques liés à l'utilisation de l'Application par le Mineur; (iii) d'assumer toute responsabilité découlant de l'utilisation de l'Application par le Mineur; (iv) de veiller à l'exactitude et à la véracité de toutes les informations fournies par vous ou par le Mineur; et (v) d'assumer la responsabilité de l'accès à l'Application et de son utilisation par le Mineur, et d'être lié par les présentes conditions à cet égard. (c) Si les lois ou règlements de votre territoire limitent l'utilisation de l'Application selon l'âge, il est possible que vous ne puissiez pas l'utiliser. L'Application ne s'adresse pas aux enfants de moins de 13 ans.</li></ul>
+          <p>Nous pourrions modifier les présentes conditions de temps à autre. Lorsque nous le ferons, nous réviserons la date d'entrée en vigueur indiquée en haut et vous présenterons les conditions mises à jour dans l'Application la prochaine fois que vous l'ouvrirez, afin que vous puissiez les consulter avant de continuer. Si vous n'acceptez pas les modifications, vous pouvez cesser d'utiliser l'application CareCapsule. En continuant d'utiliser notre Application après avoir consulté les conditions mises à jour, vous confirmez que vous les comprenez et les acceptez.</p>
+        </section>
+        <section class="legal__section" id="fr-2">
+          <h2>2. Version d&#x27;essai</h2>
+          <p>Si vous utilisez une version préliminaire (bêta) de CareCapsule, par exemple au moyen de TestFlight d'Apple, elle vous est fournie pour que vous puissiez nous aider à la mettre à l'essai. C'est un logiciel inachevé qui peut contenir des erreurs entraînant des rappels manqués, livrés en retard ou affichés incorrectement, et les informations que vous saisissez pourraient être perdues d'une version d'essai à l'autre. Veuillez ne pas utiliser une version bêta pour gérer des médicaments ou toute autre tâche essentielle sans un second rappel indépendant auquel vous faites confiance. Si vous avez reçu l'application par TestFlight, les conditions d'essai d'Apple s'appliquent en plus des présentes.</p>
+        </section>
+        <section class="legal__section" id="fr-3">
+          <h2>3. Aucun substitut aux soins professionnels</h2>
+          <p>L'Application n'est pas destinée au diagnostic de maladies ou d'autres affections, ni à la guérison, à l'atténuation, au traitement ou à la prévention de maladies. L'Application n'est pas destinée à la détection, au diagnostic, à la surveillance, à la prise en charge ou au traitement d'une affection médicale, d'une maladie ou d'un processus physiologique vital, ni à la transmission d'informations de santé urgentes. Toute information trouvée, obtenue, générée ou consultée au moyen de l'Application est fournie uniquement pour votre commodité et ne doit pas être considérée comme un avis médical. Vous comprenez et acceptez que les informations que vous obtenez de l'Application peuvent ne pas être appropriées, exactes, complètes ou fiables, et que nous ne pourrons être tenus responsables des blessures, dommages, pertes ou frais liés à l'utilisation de l'Application, ni de l'exactitude ou de la fiabilité des informations trouvées, obtenues, générées ou consultées. L'Application est un outil numérique qui offre du soutien à l'organisation, du contenu de mieux-être général et des outils autoguidés. Elle ne fournit pas de services de santé. En aucun cas l'Application ne remplace un diagnostic, un traitement ou un avis d'un professionnel de la santé autorisé. Si vous êtes en situation de crise, vous devez communiquer avec un professionnel de la santé qualifié ou faire appel aux services d'urgence de votre région.</p>
+        </section>
+        <section class="legal__section" id="fr-4">
+          <h2>4. Aucun service médical ou clinique</h2>
+          <p>L'Application ne fournit pas de services médicaux, psychologiques, psychiatriques ou cliniques. Le contenu, les fonctionnalités et les ressources sont offerts à des fins d'aide et d'information seulement et ne visent pas à constituer ni à remplacer des soins, des conseils, un diagnostic ou un traitement médicaux professionnels. En utilisant l'Application, vous reconnaissez que (a) vous êtes responsable de votre propre bien-être mental et physique, (b) vous ne vous fierez pas à l'Application comme outil principal pour gérer des problèmes de santé mentale ou physique et (c) vous obtiendrez l'aide professionnelle appropriée au besoin. CareCapsule est conçu pour soutenir votre routine quotidienne et votre organisation. Ce n'est pas un dispositif médical et il ne fournit ni avis médical, ni diagnostic, ni traitement. Les rappels de médicaments et les notes de santé sont des outils pour vous aider à rester organisé, et non un substitut à des soins professionnels. Consultez toujours un professionnel de la santé qualifié pour toute question médicale et ne comptez jamais sur l'application en cas d'urgence.</p>
+        </section>
+        <section class="legal__section" id="fr-5">
+          <h2>5. Utilisation de l&#x27;Application</h2>
+          <p>En tant que concédant de licence, nous vous accordons une licence limitée, non exclusive, non transférable et révocable d'utilisation de notre Application. Vous ne pouvez utiliser notre Application qu'à des fins personnelles et non commerciales, sauf entente écrite contraire avec nous, conformément aux présentes conditions. Toute mention de notre Application comprend l'ensemble du contenu connexe et tout autre élément utilisé pour mettre en œuvre notre Application et y donner accès, y compris les mises à jour, mises à niveau, améliorations, modifications, révisions ou ajouts qui sont rendus disponibles. Vous reconnaissez et acceptez que notre Application nous appartient, à nous et à nos partenaires, et qu'elle est protégée par les lois et traités applicables en matière de droit d'auteur, de marques de commerce, de secrets commerciaux, de brevets et d'autres droits de propriété intellectuelle. Les présentes conditions ne vous confèrent aucun droit de propriété sur notre Application; elles vous accordent seulement un droit d'utilisation limité qui peut être révoqué conformément aux présentes conditions. La disponibilité et les fonctionnalités de notre Application peuvent varier selon l'endroit où vous vivez, l'appareil que vous utilisez ou la version du logiciel ou du système d'exploitation que vous avez.</p>
+        </section>
+        <section class="legal__section" id="fr-6">
+          <h2>6. Règles d&#x27;utilisation</h2>
+          <p>Nous travaillons fort pour protéger la sécurité de tous les utilisateurs de notre Application. Nous nous efforçons aussi de rendre notre Application disponible sans interruption. Pour nous aider à atteindre ces objectifs, vous acceptez ce qui suit :</p>
+          <ul class="legal__lettered"><li>(a) Vous n'effectuerez pas d'ingénierie inverse, de décompilation ou de désassemblage de notre Application et ne tenterez pas d'en découvrir le code source ou les algorithmes.</li><li>(b) Vous ne modifierez ni ne désactiverez aucune fonctionnalité de notre Application.</li><li>(c) Vous ne créerez aucune œuvre dérivée de notre Application.</li><li>(d) Vous ne louerez ni ne prêterez notre Application, vous n'accorderez pas de sous-licence sur celle-ci, et vous ne l'utiliserez pas pour fournir un service d'hébergement commercial.</li><li>(e) Vous ne porterez pas atteinte à nos droits de propriété intellectuelle ni aux droits de quiconque lorsque vous utilisez notre Application.</li><li>(f) Vous n'utiliserez pas notre Application d'une manière qui contrevient aux présentes conditions ou aux lois, règles, règlements, codes de pratique, lignes directrices ou autres exigences des autorités de réglementation, tels que modifiés de temps à autre, du territoire où vous résidez ou à partir duquel vous utilisez l'Application (la « Loi applicable »).</li><li>(g) Vous n'utiliserez pas notre Application de manière frauduleuse ou malveillante, par exemple pour introduire des virus, du code malveillant ou des données nuisibles.</li><li>(h) Vous n'utiliserez pas notre Application d'une manière qui pourrait endommager, désactiver, surcharger, altérer ou compromettre nos systèmes ou notre sécurité, ou nuire à d'autres utilisateurs.</li><li>(i) Vous ne recueillerez ni ne récolterez aucune information ou donnée de notre Application ou de nos systèmes, et vous ne tenterez pas de déchiffrer les transmissions vers les serveurs qui font fonctionner notre Application ou en provenance de ceux-ci, sauf dans la mesure permise par la Loi applicable.</li></ul>
+        </section>
+        <section class="legal__section" id="fr-7">
+          <h2>7. Internet</h2>
+          <p>Notre Application peut nécessiter un accès à Internet pour vous offrir certaines fonctionnalités. Vous reconnaissez que l'accès à Internet peut entraîner des frais selon votre forfait, et que nous ne sommes pas responsables de la disponibilité ni de la vitesse d'Internet.</p>
+        </section>
+        <section class="legal__section" id="fr-8">
+          <h2>8. Mises à jour</h2>
+          <p>Nous travaillons constamment à améliorer notre Application. Pour vous faire profiter d'améliorations et de nouvelles fonctionnalités, nous pourrions fournir des mises à jour ou des mises à niveau de notre Application. Ces mises à jour et mises à niveau visent à améliorer et à développer notre Application, et peuvent comprendre des corrections de bogues, des correctifs, des fonctionnalités améliorées, des modules d'extension et de nouvelles versions. Les mises à jour sont distribuées par l'App Store, et leur installation automatique dépend des réglages de votre appareil. Si une version antérieure présente un problème grave, comme un problème de sécurité ou une erreur qui touche les rappels, nous pourrions exiger que vous fassiez la mise à jour avant de pouvoir continuer d'utiliser l'Application. Nous faisons tout notre possible pour que CareCapsule soit fiable, mais nous ne pouvons garantir que l'application sera toujours disponible ou exempte d'erreurs. Les fonctionnalités peuvent changer ou être retirées au fil du temps.</p>
+        </section>
+        <section class="legal__section" id="fr-9">
+          <h2>9. Contenu de l&#x27;utilisateur</h2>
+          <p>Notre Application vous permet d'ajouter du contenu comme des rappels, des journaux, des notes, des photos et des albums de souvenirs. Vous demeurez titulaire de tous les droits de propriété intellectuelle sur votre propre contenu et vous êtes libre de le partager avec qui vous voulez, comme vous le souhaitez. Ce que vous ajoutez reste sur votre appareil, et nous ne le recevons pas (voir notre politique de confidentialité). Lorsque vous ajoutez, créez ou fournissez autrement des informations, des notes, des photos ou tout autre contenu dans notre Application (le « Contenu de l'utilisateur »), vous nous accordez une licence limitée, non exclusive et libre de redevances pour conserver, copier, afficher et traiter ce Contenu de l'utilisateur uniquement dans la mesure nécessaire au fonctionnement des fonctionnalités de l'Application pour vous, comme afficher vos rappels, les ajouter à la recherche de votre appareil ou les synchroniser avec Apple Santé lorsque vous activez cette option (la « Licence sur le Contenu de l'utilisateur »). Pour chaque élément, cette licence prend fin lorsque vous le supprimez ou que vous supprimez l'Application. Nous faisons de notre mieux pour protéger le Contenu de l'utilisateur, mais nous ne sommes pas responsables de la perte de votre Contenu de l'utilisateur ou d'autres données. Nous vous recommandons de conserver des copies locales ou de faire des sauvegardes de votre contenu et de vos autres données. Veuillez noter que si vous supprimez l'Application, votre contenu sera supprimé définitivement.</p>
+        </section>
+        <section class="legal__section" id="fr-10">
+          <h2>10. Suppression de l&#x27;application et perte de données</h2>
+          <p>Comme vos informations sont stockées uniquement sur votre appareil, la suppression de CareCapsule (ou l'effacement ou la réinitialisation de votre appareil) supprime de façon permanente et irréversible tous vos rappels, journaux et albums de souvenirs, ainsi que toutes les notifications programmées. Les photos de la photothèque de votre appareil ne sont pas supprimées, et vos conversations avec Carrie ne sont jamais enregistrées. Nous ne conservons aucune copie de ces informations et ne pouvons pas les récupérer pour vous. Si vous souhaitez conserver vos données, veuillez les sauvegarder avant de supprimer l'application ou de réinitialiser votre appareil.</p>
+        </section>
+        <section class="legal__section" id="fr-11">
+          <h2>11. Limitation de responsabilité</h2>
+          <p>VOUS ÊTES ENTIÈREMENT RESPONSABLE DU CONTENU DE L'UTILISATEUR QUE VOUS FOURNISSEZ ET DE TOUTE CONSÉQUENCE QUI EN DÉCOULE (Y COMPRIS TOUTE PERTE OU TOUT DOMMAGE SUBI PAR NOUS OU PAR D'AUTRES UTILISATEURS). VOUS DÉCLAREZ ET GARANTISSEZ QUE (I) VOUS ÊTES TITULAIRE DE TOUS LES DROITS RELATIFS AU CONTENU DE L'UTILISATEUR OU ÊTES AUTREMENT AUTORISÉ À NOUS ACCORDER LA LICENCE SUR LE CONTENU DE L'UTILISATEUR; (II) LE CONTENU DE L'UTILISATEUR NE PORTERA ATTEINTE À AUCUN DROIT DE PROPRIÉTÉ INTELLECTUELLE NI À AUCUN AUTRE DROIT D'UN TIERS; (III) LE CONTENU DE L'UTILISATEUR RESPECTERA LES RÈGLES ET EXIGENCES DE CLASSIFICATION PAR ÂGE (Y COMPRIS LA CLASSIFICATION ET LA COTE EXACTES ET ADÉQUATES DE TOUT CONTENU DE L'UTILISATEUR, LE CAS ÉCHÉANT) PRÉVUES PAR LA LOI APPLICABLE.</p>
+          <p>ABSENCE DE GARANTIE : VOUS RECONNAISSEZ ET ACCEPTEZ EXPRESSÉMENT QUE VOUS UTILISEZ L'APPLICATION SOUS LICENCE À VOS PROPRES RISQUES. DANS TOUTE LA MESURE PERMISE PAR LA LOI APPLICABLE, L'APPLICATION SOUS LICENCE ET LES SERVICES EXÉCUTÉS OU FOURNIS PAR CELLE-CI SONT FOURNIS « TELS QUELS » ET « SELON LEUR DISPONIBILITÉ », SANS GARANTIE D'ABSENCE D'ERREURS, AVEC TOUS LEURS DÉFAUTS ET SANS GARANTIE D'AUCUNE SORTE, ET LE CONCÉDANT DE LICENCE DÉCLINE PAR LES PRÉSENTES TOUTES LES GARANTIES ET CONDITIONS RELATIVES À L'APPLICATION SOUS LICENCE ET AUX SERVICES, QU'ELLES SOIENT EXPRESSES, IMPLICITES OU LÉGALES, Y COMPRIS, SANS S'Y LIMITER, LES GARANTIES OU CONDITIONS IMPLICITES DE QUALITÉ MARCHANDE, DE QUALITÉ SATISFAISANTE, D'ADÉQUATION À UN USAGE PARTICULIER, D'EXACTITUDE ET D'ABSENCE DE CONTREFAÇON DES DROITS DE TIERS. AUCUNE INFORMATION NI AUCUN CONSEIL ÉCRIT DONNÉ PAR LE CONCÉDANT DE LICENCE OU SON REPRÉSENTANT AUTORISÉ NE CONSTITUE UNE GARANTIE. SI L'APPLICATION SOUS LICENCE OU LES SERVICES S'AVÈRENT DÉFECTUEUX, VOUS ASSUMEZ L'ENSEMBLE DES FRAIS D'ENTRETIEN, DE RÉPARATION OU DE CORRECTION NÉCESSAIRES.</p>
+          <p>LE CONCÉDANT DE LICENCE NE POURRA EN AUCUN CAS ÊTRE TENU RESPONSABLE DE BLESSURES CORPORELLES NI DE DOMMAGES ACCESSOIRES, SPÉCIAUX, INDIRECTS OU CONSÉCUTIFS DE QUELQUE NATURE QUE CE SOIT, Y COMPRIS, SANS S'Y LIMITER, LES DOMMAGES POUR PERTE DE BÉNÉFICES, CORRUPTION OU PERTE DE DONNÉES, DÉFAUT DE TRANSMETTRE OU DE RECEVOIR DES DONNÉES, INTERRUPTION DES ACTIVITÉS OU TOUT AUTRE DOMMAGE OU PERTE PERSONNEL OU COMMERCIAL, DÉCOULANT DE VOTRE UTILISATION OU DE VOTRE INCAPACITÉ D'UTILISER L'APPLICATION SOUS LICENCE, OU S'Y RAPPORTANT, QUELLE QU'EN SOIT LA CAUSE ET QUEL QUE SOIT LE FONDEMENT DE LA RESPONSABILITÉ (CONTRACTUELLE, EXTRACONTRACTUELLE OU AUTRE), MÊME SI LE CONCÉDANT DE LICENCE A ÉTÉ AVISÉ DE LA POSSIBILITÉ DE TELS DOMMAGES. LA RESPONSABILITÉ TOTALE DU CONCÉDANT DE LICENCE ENVERS VOUS POUR L'ENSEMBLE DES DOMMAGES NE POURRA EN AUCUN CAS DÉPASSER DEUX CENT CINQUANTE DOLLARS CANADIENS (250,00 $ CA). LES LIMITATIONS QUI PRÉCÈDENT S'APPLIQUENT MÊME SI LE RECOURS SUSMENTIONNÉ NE REMPLIT PAS SON OBJET ESSENTIEL.</p>
+          <p>Dans la mesure permise par la loi, CareCapsule est fourni « tel quel », sans garantie d'aucune sorte. Nous ne sommes pas responsables des pertes ou dommages découlant de votre utilisation de l'application, y compris tout rappel ou notification manqué, en retard ou non livré, toute information inexacte ou incomplète que vous avez saisie, toute entrée manquante, périmée ou en double synchronisée avec Apple Santé, toute confiance accordée aux réponses de l'assistante, toute information périmée ou indisponible sur des ressources de tiers, ou toute perte de données résultant de la suppression de l'application ou de la réinitialisation de votre appareil.</p>
+          <p>Certaines provinces, certains États et certains pays ne permettent pas certaines exclusions ou limitations de garantie ou de responsabilité, y compris la limite de 250 $ CA ci-dessus; certaines d'entre elles pourraient donc ne pas s'appliquer à vous. Rien dans les présentes conditions ne limite les droits que vous confèrent les lois sur la protection du consommateur de votre lieu de résidence, et ces exclusions et limitations ne s'appliquent que dans la mesure permise par ces lois.</p>
+        </section>
+        <section class="legal__section" id="fr-12">
+          <h2>12. Modifications</h2>
+          <p>Nous pouvons, en tout temps :</p>
+          <ul class="legal__lettered"><li>(a) modifier, ajouter, suspendre ou retirer des fonctionnalités de notre Application; (b) suspendre ou résilier votre droit d'utiliser notre Application; et (c) modifier, mettre à jour ou retirer tout contenu que nous fournissons dans notre Application, comme les ressources de soutien, le contenu d'aide ou les présentes conditions.</li></ul>
+        </section>
+        <section class="legal__section" id="fr-13">
+          <h2>13. Résiliation</h2>
+          <p>Vous pouvez résilier les présentes conditions en tout temps en supprimant l'Application et en cessant toute utilisation de notre Application. Nous pouvons suspendre votre droit d'utiliser notre Application ou cesser de vous fournir tout ou partie de notre Application en tout temps si :</p>
+          <ul class="legal__lettered"><li>(a) nous avons des motifs raisonnables de croire que vous avez enfreint les présentes conditions ou les instructions que nous fournissons dans notre Application;</li><li>(b) vous avez clairement démontré (directement ou par vos actes, vos déclarations ou autrement) que vous n'avez pas l'intention de respecter les présentes conditions;</li><li>(c) nous décidons de mettre fin à tout ou partie de notre Application (partout dans le monde ou dans le pays où vous résidez ou à partir duquel vous utilisez notre Application);</li><li>(d) la Loi applicable nous oblige à mettre fin à tout ou partie de notre Application (par exemple, si des changements à la Loi applicable ou des décisions ou jugements des tribunaux rendent l'Application ou certaines de ses parties illégales, ou font en sorte qu'elles soient considérées comme telles).</li></ul>
+          <p>Dans ce cas, nous tenterons de vous en aviser dans l'Application, selon les circonstances. Dans tous ces cas, les présentes conditions prendront fin, y compris, sans s'y limiter, votre licence d'utilisation de notre Application. Vous devrez alors cesser d'utiliser notre Application.</p>
+        </section>
+        <section class="legal__section" id="fr-14">
+          <h2>14. Avis</h2>
+          <p>Nous vous donnerons un préavis raisonnable de toute modification, suspension ou interruption de notre Application, à moins qu'elle ne soit requise d'urgence, auquel cas nous vous aviserons au moment de la modification, de la suspension ou de l'interruption. Dans toute la mesure permise par la Loi applicable, nous ne serons pas responsables envers vous ni envers un tiers si nous exerçons ces droits.</p>
+        </section>
+        <section class="legal__section" id="fr-15">
+          <h2>15. Indemnisation</h2>
+          <p>Si, avec notre consentement explicite, vous utilisez notre Application dans le cadre de votre entreprise, de votre commerce ou de votre profession, vous acceptez d'indemniser, de défendre et de tenir indemnes nous-mêmes, nos concédants de licence, nos mandataires ainsi que l'ensemble de nos dirigeants, administrateurs et employés à l'égard de toute réclamation, action, perte, tout dommage, toute responsabilité, tout jugement, toute somme accordée, tous frais et toutes dépenses de tiers (y compris des honoraires d'avocats raisonnables) découlant : (i) de votre utilisation de notre Application, ou de son utilisation par une personne que vous autorisez à l'utiliser, qui n'est pas conforme aux présentes conditions; (ii) de tout manquement à la présente entente par vous ou par une personne que vous autorisez à utiliser notre Application; ou (iii) de toute violation de lois ou de règlements ou des droits d'un tiers par vous ou par une personne que vous autorisez à utiliser notre Application.</p>
+        </section>
+        <section class="legal__section" id="fr-16">
+          <h2>16. Droit applicable et règlement des différends</h2>
+          <p>Les présentes conditions et votre relation avec nous en vertu de celles-ci sont régies et interprétées conformément aux lois du territoire où vous résidez, sans égard à ses règles en matière de conflits de lois. Les présentes conditions ne sont pas régies par la Convention des Nations Unies sur les contrats de vente internationale de marchandises, dont l'application est expressément exclue. Si vous utilisez l'Application à des fins personnelles, toute question juridique liée aux présentes conditions qui n'est pas réglée à l'amiable relèvera de la compétence non exclusive des tribunaux du territoire où vous résidez. Vous pouvez aussi avoir le droit de vous adresser à un organisme de règlement extrajudiciaire des différends, comme l'instance locale de règlement des différends de votre territoire.</p>
+        </section>
+        <section class="legal__section" id="fr-17">
+          <h2>17. Intégralité de l&#x27;entente, politique de confidentialité et divisibilité</h2>
+          <p>Les présentes conditions, notre politique de confidentialité, toute condition supplémentaire accompagnant notre Application, toute modification et toute entente supplémentaire que vous pourriez conclure avec nous constituent l'intégralité de l'entente entre vous et nous à l'égard de notre Application et remplacent toutes les communications, propositions et déclarations antérieures ou concomitantes, orales ou écrites, relatives à notre Application ou à tout sujet visé par les présentes conditions. Veuillez consulter notre politique de confidentialité pour tout renseignement concernant l'utilisation et la conservation des informations dans notre Application. Notre politique de confidentialité est accessible dans les Réglages de l'Application. Si une disposition des présentes conditions est jugée invalide, illégale ou inapplicable (en tout ou en partie), cette disposition sera limitée ou supprimée dans la mesure minimale nécessaire, et les autres dispositions des présentes conditions demeureront pleinement en vigueur. Vous pourriez être assujetti à des conditions supplémentaires régissant votre utilisation de services, de contenu ou de logiciels de tiers. Les présentes conditions sont offertes en anglais, en français et en espagnol. En cas de divergence entre les versions, la version anglaise prévaut, sauf pour les résidents du Québec, pour qui la version française prévaut (voir l'article 31).</p>
+        </section>
+        <section class="legal__section" id="fr-18">
+          <h2>18. Absence de renonciation</h2>
+          <p>Si nous n'exerçons pas ou ne faisons pas valoir un droit ou un recours prévu dans les présentes conditions ou dont nous bénéficions en vertu de la Loi applicable, cela ne sera pas interprété comme une renonciation formelle à nos droits ou recours, et ces droits ou recours demeureront à notre disposition.</p>
+        </section>
+        <section class="legal__section" id="fr-19">
+          <h2>19. Réserve de droits et commentaires</h2>
+          <p>Rien dans les présentes conditions ne vous donne le droit d'utiliser le nom CareCapsule ni les marques de commerce, logos, noms de domaine et autres caractéristiques distinctives de la marque CareCapsule. Tous les droits, titres et intérêts sur notre Application (à l'exception du contenu fourni par des tiers) sont et demeureront la propriété exclusive de CareCapsule et de ses concédants de licence. Si vous choisissez de nous transmettre des commentaires, des idées, des avis ou des suggestions, nous serons libres de les utiliser comme bon nous semble, sans aucune obligation envers vous.</p>
+        </section>
+        <section class="legal__section" id="fr-20">
+          <h2>20. Lois sur l&#x27;exportation</h2>
+          <p>Vous reconnaissez et acceptez de vous conformer à toutes les Lois applicables lorsque vous utilisez notre Application, y compris, sans s'y limiter, toutes les lois et tous les règlements applicables en matière de restrictions à l'exportation.</p>
+        </section>
+        <section class="legal__section" id="fr-21">
+          <h2>21. Survie</h2>
+          <p>Toute disposition des présentes conditions qui, de par sa nature, doit demeurer en vigueur, y compris, sans s'y limiter, les articles portant sur le contenu de l'utilisateur, la limitation de responsabilité, l'indemnisation, le droit applicable et le règlement des différends, ainsi que la réserve de droits et les commentaires, survivra à l'expiration ou à la résiliation des présentes conditions et demeurera valide et exécutoire.</p>
+        </section>
+        <section class="legal__section" id="fr-22">
+          <h2>22. Communications électroniques</h2>
+          <p>Vous acceptez de recevoir toutes les ententes, tous les avis, toutes les divulgations et toutes les autres communications par voie électronique, notamment dans l'Application, par notification ou, si vous nous avez écrit, par courriel.</p>
+        </section>
+        <section class="legal__section" id="fr-23">
+          <h2>23. Utilisation par des tiers</h2>
+          <p>Vous êtes seul responsable de tout dommage ou de toute perte si vous permettez à une autre personne d'utiliser ou de manipuler votre appareil ou votre compte Apple. Vous êtes responsable de la sécurité de votre appareil. Nous ne sommes pas responsables des pertes ou dommages que vous subissez en raison de la perte, du vol ou de l'endommagement de votre appareil.</p>
+          <p>Certains produits ou produits de tiers pourraient ne pas fonctionner ou cesser de fonctionner avec l'Application. Nous n'offrons aucune garantie de compatibilité pour les produits de tiers, même si ces produits sont accessibles au moyen de l'Application.</p>
+        </section>
+        <section class="legal__section" id="fr-24">
+          <h2>24. Intelligence artificielle et fonctionnalités connexes</h2>
+          <p>L'Application peut faire appel à certaines fonctionnalités d'intelligence artificielle (IA) et à des fonctionnalités connexes pour soutenir les services et les informations générés ou fournis.</p>
+          <p>En utilisant des fonctionnalités d'intelligence avancées, vous reconnaissez et acceptez que les fonctionnalités d'IA peuvent produire des résultats inexacts ou inappropriés, qui ne représentent d'aucune façon le point de vue de CareCapsule et ne doivent pas être interprétés comme une approbation de ces résultats par CareCapsule. Les fonctionnalités d'IA peuvent produire des résultats identiques ou semblables pour plusieurs utilisateurs; par conséquent, CareCapsule ne fait aucune promesse et n'offre aucune assurance ni garantie quant à l'exactitude, à l'exhaustivité ou à la fiabilité des résultats fournis par les fonctionnalités d'IA. Comme les réponses peuvent contenir du contenu généré, elles peuvent parfois être inexactes, incomplètes ou trompeuses, et l'assistante peut mal comprendre une demande. Carrie n'est pas une professionnelle de la santé et ses réponses ne constituent pas un avis médical. Faites toujours preuve de jugement et confirmez toute information sur la santé ou les médicaments auprès d'un professionnel qualifié avant d'agir.</p>
+        </section>
+        <section class="legal__section" id="fr-25">
+          <h2>25. Exactitude de vos informations</h2>
+          <p>Vous êtes seul responsable de l'exactitude des informations que vous saisissez, y compris les noms de médicaments, les doses, les horaires et les heures de rappel. CareCapsule enregistre ce que vous fournissez, mais ne le vérifie pas et ne peut pas détecter les erreurs humaines telles qu'une dose erronée, un nom de médicament mal orthographié, une date ou une heure incorrecte, une entrée en double ou un rappel que vous avez oublié d'ajouter. Veuillez vérifier attentivement vos rappels et vos journaux, et confirmer tout détail de médicament auprès de votre pharmacien ou de votre professionnel de la santé. Nous ne sommes pas responsables des conséquences d'informations inexactes ou incomplètes que vous saisissez.</p>
+        </section>
+        <section class="legal__section" id="fr-26">
+          <h2>26. Rappels, notifications et limites</h2>
+          <p>CareCapsule peut envoyer des rappels et des notifications, y compris pour des médicaments, afin de vous aider à rester organisé. La livraison n'est pas garantie. Elle dépend des réglages de votre appareil et des autorisations du système; votre appareil limite le nombre de notifications qu'une application peut programmer à la fois; et une notification peut être retardée ou manquée si votre appareil est éteint, en mode Concentration, en mode économie d'énergie ou déchargé. Tout rappel peut ne pas arriver, pas seulement ceux très éloignés dans le temps. Ne comptez donc pas sur CareCapsule comme unique rappel pour des tâches essentielles comme la prise de médicaments.</p>
+        </section>
+        <section class="legal__section" id="fr-27">
+          <h2>27. Déplacements et changements d&#x27;heure</h2>
+          <p>Par défaut, chaque rappel continue de sonner à son heure dans le fuseau horaire où il a été créé : un déplacement ne le modifie donc pas. Lorsque votre appareil change de fuseau horaire, CareCapsule vous demande si vous souhaitez garder les heures actuelles de vos rappels ou les déplacer aux mêmes heures dans votre nouveau fuseau horaire. Tant que vous n'avez pas choisi, ils gardent leurs heures actuelles; si vous les déplacez, une heure déjà passée ce jour-là dans votre nouveau fuseau horaire peut s'afficher comme en retard. Vous pouvez plutôt activer « S’adapter au fuseau horaire » dans les Réglages pour que tous vos rappels suivent le fuseau horaire de votre appareil : un rappel réglé à 8 h sonne alors à 8 h où que vous soyez. Le passage d'un fuseau horaire à un autre peut aussi décaler une date de début ou un cycle de répétition jusqu'à un jour, et ce jusqu'à minuit local. Lors du passage à l'heure avancée, un rappel réglé à une heure qui n'existe pas ce jour-là sonne plus tard, de l'écart dont l'heure a avancé, habituellement une heure (par exemple, un rappel de 2 h 30 sonne à 3 h 30). Après un déplacement ou un changement d'heure, veuillez vérifier que les heures de vos rappels correspondent toujours à ce que vous souhaitez.</p>
+        </section>
+        <section class="legal__section" id="fr-28">
+          <h2>28. Médicaments importés d&#x27;Apple Santé</h2>
+          <p>Lorsque vous importez un médicament depuis Apple Santé, CareCapsule copie son nom et sa forme. Apple Santé ne partage pas les heures de prise avec les autres applications : l'horaire est donc celui que vous saisissez lors de l'importation, et il n'est pas lié à Apple Santé par la suite. Si vous modifiez plus tard l'horaire de ce médicament dans Apple Santé, CareCapsule ne sera pas mis à jour et continuera d'utiliser les heures que vous avez saisies. Veuillez modifier aussi le rappel dans CareCapsule et vérifier que les deux applications concordent.</p>
+        </section>
+        <section class="legal__section" id="fr-29">
+          <h2>29. Synchronisation du sommeil et des symptômes avec Apple Santé</h2>
+          <p>La synchronisation de votre sommeil et de vos symptômes avec Apple Santé est facultative et fonctionne au mieux. Une synchronisation peut échouer sans vous en avertir : une entrée peut donc manquer dans Apple Santé ou ne pas être à jour jusqu'à la prochaine mise à jour par CareCapsule. Si une montre ou une autre application suit aussi votre sommeil, Apple Santé peut afficher la même nuit en double. Les entrées déjà présentes dans Apple Santé y restent après que vous avez désactivé la synchronisation ou supprimé CareCapsule, et une entrée que vous supprimez dans l'app Santé est ajoutée de nouveau si vous réactivez la synchronisation ou la modifiez dans CareCapsule. CareCapsule envoie ce que vous avez consigné tel que vous l'avez saisi : toute erreur dans un journal est donc copiée dans Apple Santé, où les autres applications que vous autorisez, ou les personnes avec qui vous partagez vos données de santé, pourraient s'y fier. Si vous comptez sur vos données Apple Santé, veuillez les vérifier dans Apple Santé. Notre politique de confidentialité précise exactement ce qui est partagé.</p>
+        </section>
+        <section class="legal__section" id="fr-30">
+          <h2>30. Ressources de soutien et lignes d&#x27;aide</h2>
+          <p>CareCapsule répertorie des lignes d'aide, des services et des organismes gérés par des tiers pour vous aider à trouver du soutien. Nous ne les exploitons pas, ne les cautionnons pas et ne les contrôlons pas, et nous ne sommes pas responsables de l'aide, des conseils ou des services qu'ils fournissent. Leurs numéros de téléphone, heures d'ouverture, sites Web et critères d'admissibilité peuvent changer sans préavis, et leurs sites Web, lignes téléphoniques et services pourraient ne pas être offerts dans votre langue. Nous mettons la liste à jour régulièrement, mais elle peut être périmée ou incomplète. La liste est téléchargée par Internet. Sans connexion, CareCapsule affiche la dernière copie enregistrée, qui peut être périmée, ou, dans les régions prises en charge, une courte liste de lignes d'aide nationales intégrées à l'application. Veuillez confirmer les renseignements directement auprès de l'organisme avant de vous y fier. CareCapsule n'est pas un service d'urgence. Si vous ou une autre personne êtes en danger immédiat, composez le numéro d'urgence local, comme le 911 au Canada et aux États-Unis.</p>
+        </section>
+        <section class="legal__section" id="fr-31">
+          <h2>31. Résidents du Québec</h2>
+          <p>Si vous résidez au Québec, la Loi sur la protection du consommateur et le Code civil du Québec s'appliquent aux présentes conditions, et rien dans celles-ci ne limite les droits que ces lois vous accordent. En particulier :</p>
+          <ul class="legal__lettered"><li>(a) Langue. Les présentes conditions sont offertes en français, en anglais et en espagnol dans l'Application, selon la langue de votre appareil. En cas de divergence entre la version française et une autre version, la version française prévaut.</li><li>(b) Garanties et responsabilité. Les exclusions et limitations de garantie et de responsabilité prévues dans les présentes conditions, y compris la limite de 250 $ CA de l'article 11, ne s'appliquent à vous que dans la mesure permise par ces lois. Nous n'excluons ni ne limitons notre responsabilité pour nos propres actes ou ceux de nos représentants, pour le préjudice corporel ou moral qui vous est causé, ni pour le préjudice causé par une faute intentionnelle ou lourde, et vous conservez les garanties légales prévues par ces lois.</li><li>(c) Modifications des conditions. Nous vous aviserons dans l'Application au moins 30 jours avant l'entrée en vigueur d'une modification. L'avis présentera la nouvelle clause, ou la clause modifiée et sa version antérieure, la date d'entrée en vigueur de la modification et votre droit de la refuser. Vous pouvez refuser la modification et cesser d'utiliser l'Application, sans frais. Cela s'applique à toute modification.</li><li>(d) Différends. Le droit du Québec s'applique, et vous pouvez soumettre tout différend aux tribunaux du Québec.</li></ul>
+        </section>
+        <section class="legal__section" id="fr-32">
+          <h2>32. Apple</h2>
+          <p>Si vous avez téléchargé l'Application depuis l'App Store d'Apple, ce qui suit s'applique également. Les présentes conditions sont conclues entre vous et nous, et non avec Apple, et nous, et non Apple, sommes seuls responsables de l'Application et de son contenu. Votre licence d'utilisation de l'Application est limitée aux appareils de marque Apple dont vous êtes propriétaire ou que vous contrôlez, comme le permettent les règles d'utilisation des Conditions générales des services multimédias d'Apple. Apple n'a aucune obligation de fournir l'entretien ou le soutien de l'Application. Dans toute la mesure permise par la loi, Apple n'a aucune obligation de garantie à l'égard de l'Application; si l'Application n'est pas conforme à une garantie applicable, vous pouvez en aviser Apple, qui vous remboursera le prix d'achat, le cas échéant. C'est à nous, et non à Apple, qu'il revient de traiter toute réclamation de votre part ou de la part d'un tiers concernant l'Application ou votre utilisation de celle-ci, y compris les réclamations en responsabilité du fait des produits, les réclamations selon lesquelles l'Application ne respecte pas une exigence légale ou réglementaire et les réclamations fondées sur les lois sur la protection du consommateur, la protection de la vie privée ou des lois semblables, ainsi que d'enquêter sur toute réclamation selon laquelle l'Application ou votre utilisation de celle-ci porte atteinte aux droits de propriété intellectuelle d'un tiers, de la contester, de la régler et de s'en acquitter. Vous confirmez que vous ne vous trouvez pas dans un pays visé par un embargo du gouvernement des États-Unis ou désigné par celui-ci comme un pays « soutenant le terrorisme », et que vous ne figurez sur aucune liste de parties interdites ou restreintes du gouvernement des États-Unis. Apple et ses filiales sont des tiers bénéficiaires des présentes conditions et, dès que vous les acceptez, Apple a le droit de les faire valoir contre vous à titre de tiers bénéficiaire.</p>
+        </section>
+        <section class="legal__section" id="fr-33">
+          <h2>33. Nous joindre</h2>
+          <p>Pour toute question, plainte ou réclamation concernant l'Application ou les présentes conditions, écrivez-nous à <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="legal" lang="es" data-doc-lang="es" hidden>
+      <h1 class="legal__title">Términos y condiciones</h1>
+      <p class="legal__effective">En vigor el 15 de diciembre de 2026</p>
+
+      <nav class="legal__contents card card--outlined" aria-label="Índice">
+        <h2>Índice</h2>
+        <ol>
+          <li><a href="#es-1">1. Aceptación de nuestros términos</a></li>
+          <li><a href="#es-2">2. Versión de prueba</a></li>
+          <li><a href="#es-3">3. No sustituye la atención profesional</a></li>
+          <li><a href="#es-4">4. No se prestan servicios médicos ni clínicos</a></li>
+          <li><a href="#es-5">5. Uso de la Aplicación</a></li>
+          <li><a href="#es-6">6. Normas de uso</a></li>
+          <li><a href="#es-7">7. Internet</a></li>
+          <li><a href="#es-8">8. Actualizaciones</a></li>
+          <li><a href="#es-9">9. Contenido del usuario</a></li>
+          <li><a href="#es-10">10. Eliminación de la aplicación y pérdida de datos</a></li>
+          <li><a href="#es-11">11. Limitación de responsabilidad</a></li>
+          <li><a href="#es-12">12. Cambios</a></li>
+          <li><a href="#es-13">13. Terminación</a></li>
+          <li><a href="#es-14">14. Aviso</a></li>
+          <li><a href="#es-15">15. Indemnización</a></li>
+          <li><a href="#es-16">16. Ley aplicable y resolución de disputas</a></li>
+          <li><a href="#es-17">17. Acuerdo completo, Política de privacidad y divisibilidad</a></li>
+          <li><a href="#es-18">18. Sin renuncia</a></li>
+          <li><a href="#es-19">19. Reserva de derechos y comentarios</a></li>
+          <li><a href="#es-20">20. Leyes de exportación</a></li>
+          <li><a href="#es-21">21. Supervivencia</a></li>
+          <li><a href="#es-22">22. Comunicaciones electrónicas</a></li>
+          <li><a href="#es-23">23. Uso por terceros</a></li>
+          <li><a href="#es-24">24. Inteligencia artificial y funciones relacionadas</a></li>
+          <li><a href="#es-25">25. Exactitud de tu información</a></li>
+          <li><a href="#es-26">26. Recordatorios, notificaciones y límites</a></li>
+          <li><a href="#es-27">27. Viajes y cambios de hora</a></li>
+          <li><a href="#es-28">28. Medicamentos importados de Apple Health</a></li>
+          <li><a href="#es-29">29. Sincronización del sueño y los síntomas con Apple Health</a></li>
+          <li><a href="#es-30">30. Recursos de apoyo y líneas de ayuda</a></li>
+          <li><a href="#es-31">31. Residentes de Quebec</a></li>
+          <li><a href="#es-32">32. Apple</a></li>
+          <li><a href="#es-33">33. Contáctanos</a></li>
+        </ol>
+      </nav>
+
+      <div class="legal__body card card--raised">
+        <section class="legal__section" id="es-1">
+          <h2>1. Aceptación de nuestros términos</h2>
+          <p>Estos términos y condiciones rigen tu uso de CareCapsule. Al descargar o usar la aplicación, aceptas estos términos. Léelos con atención. Al usar la aplicación CareCapsule (la "Aplicación"), confirmas que aceptas estos Términos y condiciones.</p>
+          <p>También confirmas lo siguiente:</p>
+          <ul class="legal__lettered"><li>(a) tienes 18 años o más; o (b) si tienes menos de 18 años ("Menor"), has revisado estos Términos con tu padre, madre o tutor legal, y tú y tu padre, madre o tutor comprenden y aceptan los términos y condiciones de estos Términos. Si eres el padre, la madre o el tutor que permite que un Menor use la Aplicación, aceptas: (i) supervisar el uso de la Aplicación por parte del Menor; (ii) asumir todos los riesgos relacionados con el uso de la Aplicación por parte del Menor; (iii) asumir cualquier responsabilidad derivada del uso de la Aplicación por parte del Menor; (iv) garantizar la exactitud y veracidad de toda la información que tú o el Menor proporcionen; y (v) asumir la responsabilidad del acceso y uso de la Aplicación por parte del Menor y quedar obligado por estos Términos al respecto. (c) Si las leyes o normas de tu jurisdicción limitan el uso de la Aplicación según la edad, es posible que no puedas usarla. La Aplicación no está dirigida a menores de 13 años.</li></ul>
+          <p>Podemos modificar estos Términos de vez en cuando. Cuando lo hagamos, revisaremos la fecha de entrada en vigor que aparece arriba y te mostraremos los Términos actualizados en la Aplicación la próxima vez que la abras, para que puedas revisarlos antes de continuar. Si no estás de acuerdo con los cambios, puedes dejar de usar la aplicación CareCapsule. Si sigues usando nuestra Aplicación después de revisar los Términos actualizados, confirmas que los comprendes y aceptas.</p>
+        </section>
+        <section class="legal__section" id="es-2">
+          <h2>2. Versión de prueba</h2>
+          <p>Si usas una versión preliminar (beta) de CareCapsule, por ejemplo a través de TestFlight de Apple, te la ofrecemos para que nos ayudes a probarla. Es software sin terminar y puede contener errores que provoquen recordatorios perdidos, entregados con retraso o mostrados de forma incorrecta, y la información que introduzcas podría perderse entre versiones de prueba. No uses una versión beta para gestionar medicamentos ni ninguna otra tarea crítica sin un segundo recordatorio independiente en el que confíes. Si recibiste la aplicación a través de TestFlight, también se aplican los términos de prueba de Apple además de estos.</p>
+        </section>
+        <section class="legal__section" id="es-3">
+          <h2>3. No sustituye la atención profesional</h2>
+          <p>La Aplicación no está destinada al diagnóstico de enfermedades u otras afecciones ni a la cura, mitigación, tratamiento o prevención de enfermedades. La Aplicación no está destinada a la detección, diagnóstico, monitoreo, control o tratamiento de ninguna afección médica, enfermedad o proceso fisiológico vital, ni a la transmisión de información de salud urgente. Toda información encontrada, obtenida, generada o consultada a través de la Aplicación se ofrece solo para tu comodidad y no debe considerarse un consejo médico. Comprendes y aceptas que la información que obtengas de la Aplicación puede no ser adecuada, exacta, completa o confiable, y que no seremos responsables de lesiones, daños, pérdidas o costos relacionados con el uso de la Aplicación, ni de la exactitud o confiabilidad de la información encontrada, obtenida, generada o consultada. La Aplicación es una herramienta digital que ofrece apoyo para organizarte, contenido de bienestar general y herramientas de autoayuda. No presta servicios de salud. En ningún caso la Aplicación sustituye el diagnóstico, el tratamiento o el consejo de un profesional de la salud con licencia. Si estás en una crisis, debes comunicarte con un profesional de la salud calificado o buscar servicios de emergencia en tu zona.</p>
+        </section>
+        <section class="legal__section" id="es-4">
+          <h2>4. No se prestan servicios médicos ni clínicos</h2>
+          <p>La Aplicación no ofrece servicios médicos, psicológicos, psiquiátricos ni clínicos. El contenido, las funciones y los recursos tienen únicamente fines de asistencia e información y no pretenden constituir ni reemplazar la atención, el consejo, el diagnóstico o el tratamiento médico profesional. Al usar la Aplicación, reconoces que (a) eres responsable de tu propio bienestar mental y físico, (b) no dependerás de la Aplicación como herramienta principal para manejar afecciones de salud mental o física y (c) buscarás ayuda profesional adecuada cuando sea necesario. CareCapsule está diseñada para apoyar tu rutina diaria y tu organización. No es un dispositivo médico y no ofrece asesoramiento, diagnóstico ni tratamiento médico. Los recordatorios de medicamentos y las notas de salud son herramientas para ayudarte a mantenerte organizado, no un sustituto de la atención profesional. Consulta siempre a un profesional de la salud calificado ante cualquier preocupación médica y nunca dependas de la aplicación en una emergencia.</p>
+        </section>
+        <section class="legal__section" id="es-5">
+          <h2>5. Uso de la Aplicación</h2>
+          <p>Como Licenciante, te otorgamos una licencia limitada, no exclusiva, intransferible y revocable para usar nuestra Aplicación. Solo puedes usar nuestra Aplicación con fines personales y no comerciales, salvo que acordemos otra cosa por escrito, de acuerdo con estos Términos. Todas las referencias a nuestra Aplicación incluyen todo el contenido relacionado y cualquier otro material utilizado para implementar nuestra Aplicación y dar acceso a ella, incluidas las actualizaciones, mejoras, ampliaciones, modificaciones, revisiones o adiciones que se pongan a disposición. Reconoces y aceptas que nuestra Aplicación nos pertenece a nosotros y a nuestros socios, y que está protegida por las leyes y tratados aplicables de derechos de autor, marcas comerciales, secretos comerciales, patentes y otros derechos de propiedad intelectual. Estos Términos no te otorgan ningún derecho de propiedad sobre nuestra Aplicación, sino solo un derecho de uso limitado que puede revocarse de acuerdo con estos Términos. La disponibilidad y las funciones de nuestra Aplicación pueden variar según dónde vivas, el dispositivo que uses o la versión de software o sistema operativo que tengas.</p>
+        </section>
+        <section class="legal__section" id="es-6">
+          <h2>6. Normas de uso</h2>
+          <p>Trabajamos mucho para proteger la seguridad de todos los usuarios de nuestra Aplicación. También nos esforzamos por que nuestra Aplicación esté disponible sin interrupciones. Para ayudarnos a lograr estos objetivos, aceptas lo siguiente:</p>
+          <ul class="legal__lettered"><li>(a) No aplicarás ingeniería inversa, no descompilarás ni desensamblarás nuestra Aplicación, ni intentarás descubrir su código fuente o sus algoritmos.</li><li>(b) No modificarás ni desactivarás ninguna función de nuestra Aplicación.</li><li>(c) No crearás obras derivadas basadas en nuestra Aplicación.</li><li>(d) No alquilarás, arrendarás, prestarás ni sublicenciarás nuestra Aplicación, ni la usarás para prestar un servicio de alojamiento comercial.</li><li>(e) No infringirás nuestros derechos de propiedad intelectual ni los derechos de terceros al usar nuestra Aplicación.</li><li>(f) No usarás nuestra Aplicación de ninguna manera que infrinja estos Términos o cualquier ley, norma, reglamento, código de prácticas, directriz u otro requisito de las autoridades reguladoras, según se modifiquen periódicamente, en la jurisdicción donde resides o desde la que usas la Aplicación (la "Ley aplicable").</li><li>(g) No usarás nuestra Aplicación de forma fraudulenta o malintencionada, por ejemplo, para introducir virus, código malicioso o datos dañinos.</li><li>(h) No usarás nuestra Aplicación de ninguna manera que pueda dañar, desactivar, sobrecargar, deteriorar o comprometer nuestros sistemas o nuestra seguridad, ni interferir con otros usuarios.</li><li>(i) No recopilarás ni extraerás información o datos de nuestra Aplicación o de nuestros sistemas, ni intentarás descifrar las transmisiones hacia o desde los servidores que ejecutan nuestra Aplicación, salvo en la medida en que lo permita la Ley aplicable.</li></ul>
+        </section>
+        <section class="legal__section" id="es-7">
+          <h2>7. Internet</h2>
+          <p>Nuestra Aplicación puede requerir acceso a Internet para ofrecerte ciertas funciones. Reconoces que el acceso a Internet puede generar cargos según tu plan, y que no somos responsables de la disponibilidad ni de la velocidad de Internet.</p>
+        </section>
+        <section class="legal__section" id="es-8">
+          <h2>8. Actualizaciones</h2>
+          <p>Siempre estamos trabajando para mejorar nuestra Aplicación. Para compartir mejoras y nuevas funciones, podemos ofrecer actualizaciones o nuevas versiones de nuestra Aplicación. Estas actualizaciones están diseñadas para mejorar, ampliar y seguir desarrollando nuestra Aplicación, y pueden incluir correcciones de errores, parches, funciones mejoradas, complementos y nuevas versiones. Las actualizaciones se distribuyen a través del App Store, y que se instalen automáticamente depende de los ajustes de tu dispositivo. Si una versión anterior tiene un problema grave, como un problema de seguridad o un error que afecte a los recordatorios, podemos exigirte que actualices antes de seguir usando la Aplicación. Trabajamos para que CareCapsule sea confiable, pero no podemos garantizar que la aplicación esté siempre disponible o libre de errores. Las funciones pueden cambiar o eliminarse con el tiempo.</p>
+        </section>
+        <section class="legal__section" id="es-9">
+          <h2>9. Contenido del usuario</h2>
+          <p>Nuestra Aplicación te permite añadir contenido como recordatorios, registros, notas, fotos y álbumes de recuerdos. Sigues siendo titular de todos los derechos de propiedad intelectual sobre tu propio contenido y puedes compartirlo con quien quieras, como quieras. Lo que añades se queda en tu dispositivo y no lo recibimos (consulta nuestra Política de privacidad). Cuando añades, creas o proporcionas de otro modo cualquier información, nota, foto u otro contenido en nuestra Aplicación ("Contenido del usuario"), nos otorgas una licencia limitada, no exclusiva y libre de regalías para guardar, copiar, mostrar y procesar dicho Contenido del usuario solo en la medida necesaria para que las funciones de la Aplicación funcionen para ti, como mostrar tus recordatorios, añadirlos a la búsqueda de tu dispositivo o sincronizarlos con Apple Health cuando activas esa opción ("Licencia de Contenido del usuario"). Para cada elemento, esta licencia termina cuando lo eliminas o eliminas la Aplicación. Hacemos todo lo posible por mantener seguro el Contenido del usuario, pero no somos responsables si se pierde tu Contenido del usuario u otros datos. Te recomendamos guardar copias locales o hacer copias de seguridad de tu contenido y otros datos. Ten en cuenta que, si eliminas la Aplicación, tu contenido se eliminará de forma permanente.</p>
+        </section>
+        <section class="legal__section" id="es-10">
+          <h2>10. Eliminación de la aplicación y pérdida de datos</h2>
+          <p>Como tu información se almacena únicamente en tu dispositivo, eliminar CareCapsule (o borrar o restablecer tu dispositivo) elimina de forma permanente e irreversible todos tus recordatorios, registros y álbumes de recuerdos, junto con cualquier notificación programada. Las fotos de la fototeca de tu dispositivo no se eliminan, y tus conversaciones con Carrie nunca se guardan. No conservamos ninguna copia de esta información y no podemos recuperarla por ti. Si deseas conservar tus datos, haz una copia de seguridad antes de eliminar la aplicación o restablecer tu dispositivo.</p>
+        </section>
+        <section class="legal__section" id="es-11">
+          <h2>11. Limitación de responsabilidad</h2>
+          <p>ERES TOTALMENTE RESPONSABLE DEL CONTENIDO DEL USUARIO QUE PROPORCIONES Y DE CUALQUIER CONSECUENCIA RELACIONADA CON ESE CONTENIDO (INCLUIDA CUALQUIER PÉRDIDA O DAÑO SUFRIDO POR NOSOTROS O POR OTROS USUARIOS). DECLARAS Y GARANTIZAS QUE (I) ERES EL TITULAR DE TODOS LOS DERECHOS SOBRE EL CONTENIDO DEL USUARIO O ESTÁS AUTORIZADO DE OTRO MODO PARA OTORGARNOS LA LICENCIA DE CONTENIDO DEL USUARIO; (II) EL CONTENIDO DEL USUARIO NO INFRINGIRÁ NINGÚN DERECHO DE PROPIEDAD INTELECTUAL NI OTROS DERECHOS DE TERCEROS; (III) EL CONTENIDO DEL USUARIO CUMPLIRÁ LAS NORMAS Y REQUISITOS DE CLASIFICACIÓN POR EDAD (INCLUIDA LA CLASIFICACIÓN Y CALIFICACIÓN EXACTA Y ADECUADA DE CUALQUIER CONTENIDO DEL USUARIO, SEGÚN CORRESPONDA) CONFORME A LA LEY APLICABLE.</p>
+          <p>SIN GARANTÍA: RECONOCES Y ACEPTAS EXPRESAMENTE QUE EL USO DE LA APLICACIÓN LICENCIADA ES BAJO TU PROPIO RIESGO. EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY APLICABLE, LA APLICACIÓN LICENCIADA Y CUALQUIER SERVICIO PRESTADO O PROPORCIONADO POR ELLA SE OFRECEN "TAL CUAL" Y "SEGÚN DISPONIBILIDAD", SIN GARANTÍA DE QUE ESTÉN LIBRES DE ERRORES, CON TODOS SUS DEFECTOS Y SIN GARANTÍA DE NINGÚN TIPO, Y EL LICENCIANTE RENUNCIA POR LA PRESENTE A TODAS LAS GARANTÍAS Y CONDICIONES RELACIONADAS CON LA APLICACIÓN LICENCIADA Y CUALQUIER SERVICIO, YA SEAN EXPRESAS, IMPLÍCITAS O LEGALES, INCLUIDAS, ENTRE OTRAS, LAS GARANTÍAS O CONDICIONES IMPLÍCITAS DE COMERCIABILIDAD, CALIDAD SATISFACTORIA, IDONEIDAD PARA UN FIN DETERMINADO, EXACTITUD Y NO INFRACCIÓN DE DERECHOS DE TERCEROS. NINGUNA INFORMACIÓN O CONSEJO ESCRITO DADO POR EL LICENCIANTE O SU REPRESENTANTE AUTORIZADO CREARÁ UNA GARANTÍA. SI LA APLICACIÓN LICENCIADA O ALGÚN SERVICIO RESULTA DEFECTUOSO, ASUMES EL COSTO TOTAL DE TODO EL MANTENIMIENTO, REPARACIÓN O CORRECCIÓN NECESARIOS.</p>
+          <p>EN NINGÚN CASO EL LICENCIANTE SERÁ RESPONSABLE DE LESIONES PERSONALES NI DE DAÑOS INCIDENTALES, ESPECIALES, INDIRECTOS O CONSECUENTES DE NINGÚN TIPO, INCLUIDOS, ENTRE OTROS, LOS DAÑOS POR LUCRO CESANTE, CORRUPCIÓN O PÉRDIDA DE DATOS, FALTA DE TRANSMISIÓN O RECEPCIÓN DE DATOS, INTERRUPCIÓN DE LA ACTIVIDAD O CUALQUIER OTRO DAÑO O PÉRDIDA PERSONAL O COMERCIAL, QUE SURJAN DE TU USO O IMPOSIBILIDAD DE USAR LA APLICACIÓN LICENCIADA O ESTÉN RELACIONADOS CON ELLO, CUALQUIERA QUE SEA SU CAUSA E INDEPENDIENTEMENTE DE LA TEORÍA DE RESPONSABILIDAD (CONTRACTUAL, EXTRACONTRACTUAL O DE OTRO TIPO), INCLUSO SI SE HA ADVERTIDO AL LICENCIANTE DE LA POSIBILIDAD DE DICHOS DAÑOS. EN NINGÚN CASO LA RESPONSABILIDAD TOTAL DEL LICENCIANTE ANTE TI POR TODOS LOS DAÑOS SUPERARÁ LA CANTIDAD DE DOSCIENTOS CINCUENTA DÓLARES CANADIENSES (CAD 250.00). LAS LIMITACIONES ANTERIORES SE APLICARÁN INCLUSO SI EL RECURSO INDICADO ANTERIORMENTE NO CUMPLE SU PROPÓSITO ESENCIAL.</p>
+          <p>En la medida en que lo permita la ley, CareCapsule se ofrece "tal cual", sin garantías de ningún tipo. No somos responsables de ninguna pérdida o daño derivado de tu uso de la aplicación, incluido cualquier recordatorio o notificación no entregado, con retraso o perdido, cualquier información inexacta o incompleta que hayas introducido, cualquier entrada faltante, desactualizada o duplicada sincronizada con Apple Health, cualquier confianza depositada en las respuestas del asistente, cualquier información desactualizada o no disponible sobre recursos de terceros, o cualquier pérdida de datos resultante de eliminar la aplicación o restablecer tu dispositivo.</p>
+          <p>Algunas provincias, estados y países no permiten ciertas exclusiones o limitaciones de garantías o de responsabilidad, incluido el límite de CAD 250 indicado arriba, por lo que es posible que algunas no se apliquen a ti. Nada en estos Términos limita los derechos que te otorgan las leyes de protección del consumidor de donde vives, y estas exclusiones y limitaciones solo se aplican en la medida en que esas leyes lo permitan.</p>
+        </section>
+        <section class="legal__section" id="es-12">
+          <h2>12. Cambios</h2>
+          <p>Podemos, en cualquier momento:</p>
+          <ul class="legal__lettered"><li>(a) cambiar, agregar, suspender o eliminar funciones de nuestra Aplicación; (b) suspender o terminar tu derecho a usar nuestra Aplicación; y (c) cambiar, actualizar o eliminar cualquier contenido que ofrezcamos en nuestra Aplicación, como los recursos de apoyo, el contenido de ayuda o estos Términos.</li></ul>
+        </section>
+        <section class="legal__section" id="es-13">
+          <h2>13. Terminación</h2>
+          <p>Puedes terminar estos Términos en cualquier momento eliminando la Aplicación y dejando de usar nuestra Aplicación por completo. Podemos suspender tu derecho a usar nuestra Aplicación o dejar de ofrecerte la totalidad o parte de nuestra Aplicación en cualquier momento si:</p>
+          <ul class="legal__lettered"><li>(a) sospechamos razonablemente que has infringido estos Términos o las instrucciones que proporcionamos en nuestra Aplicación;</li><li>(b) has demostrado claramente (de forma directa o mediante tus acciones, declaraciones u otros medios) que no tienes intención de cumplir estos Términos;</li><li>(c) decidimos poner fin a la totalidad o parte de nuestra Aplicación (en todo el mundo o en el país donde resides o desde el que usas nuestra Aplicación);</li><li>(d) la Ley aplicable nos obliga a poner fin a la totalidad o parte de nuestra Aplicación (por ejemplo, si debido a cambios en la Ley aplicable o a resoluciones o sentencias judiciales la Aplicación o partes de ella pasan a ser ilegales o se consideran ilegales).</li></ul>
+          <p>En ese caso, intentaremos avisarte en la Aplicación, según las circunstancias. En todos esos casos, estos Términos terminarán, incluida, entre otras cosas, tu licencia para usar nuestra Aplicación. Esto significa que tendrás que dejar de usar nuestra Aplicación.</p>
+        </section>
+        <section class="legal__section" id="es-14">
+          <h2>14. Aviso</h2>
+          <p>Te daremos un aviso razonable de cualquier cambio, suspensión o interrupción de nuestra Aplicación, a menos que sea urgente, en cuyo caso te avisaremos en el momento del cambio, la suspensión o la interrupción. En la máxima medida permitida por la Ley aplicable, no seremos responsables ante ti ni ante terceros si ejercemos dichos derechos.</p>
+        </section>
+        <section class="legal__section" id="es-15">
+          <h2>15. Indemnización</h2>
+          <p>Si, con nuestro consentimiento explícito, usas nuestra Aplicación como parte de tu negocio, oficio o profesión, aceptas indemnizar, defender y eximir de responsabilidad a nosotros, a nuestros licenciantes, a nuestros agentes y a todos nuestros directivos, administradores y empleados frente a cualquier reclamación, acción, pérdida, daño, responsabilidad, sentencia, indemnización concedida, costo y gasto de terceros (incluidos honorarios legales razonables) que surjan de: (i) tu uso de nuestra Aplicación, o el uso por parte de cualquier persona a la que permitas usarla, que no cumpla estos Términos; (ii) cualquier incumplimiento de este Acuerdo por tu parte o por parte de cualquier persona a la que permitas usar nuestra Aplicación; o (iii) cualquier infracción de leyes o reglamentos o de los derechos de terceros por tu parte o por parte de cualquier persona a la que permitas usar nuestra Aplicación.</p>
+        </section>
+        <section class="legal__section" id="es-16">
+          <h2>16. Ley aplicable y resolución de disputas</h2>
+          <p>Estos Términos y tu relación con nosotros en virtud de ellos se regirán e interpretarán de acuerdo con las leyes de la jurisdicción donde resides, sin tener en cuenta sus normas sobre conflictos de leyes. Estos Términos no se regirán por la Convención de las Naciones Unidas sobre los Contratos de Compraventa Internacional de Mercaderías, cuya aplicación queda expresamente excluida. Si usas la Aplicación para uso personal, cualquier asunto legal relacionado con estos Términos que no se resuelva de forma amistosa estará sujeto a la jurisdicción no exclusiva de los tribunales de la jurisdicción donde resides. También es posible que tengas derecho a acudir a una entidad de resolución alternativa de disputas, como el organismo local de resolución de disputas que opere en tu jurisdicción.</p>
+        </section>
+        <section class="legal__section" id="es-17">
+          <h2>17. Acuerdo completo, Política de privacidad y divisibilidad</h2>
+          <p>Estos Términos, nuestra Política de privacidad, cualquier término adicional que acompañe a nuestra Aplicación, cualquier modificación y cualquier acuerdo adicional que celebres con nosotros constituyen el acuerdo completo entre tú y nosotros con respecto a nuestra Aplicación y sustituyen todas las comunicaciones, propuestas y declaraciones anteriores o simultáneas, orales o escritas, relacionadas con nuestra Aplicación o con cualquier asunto cubierto por estos Términos. Consulta nuestra Política de privacidad para obtener toda la información sobre el uso y almacenamiento de información en nuestra Aplicación. Puedes consultar nuestra Política de privacidad en los Ajustes de la Aplicación. Si alguna disposición de estos Términos se considera inválida, ilegal o inaplicable (total o parcialmente), esa disposición se limitará o eliminará en la medida mínima necesaria, y las demás disposiciones de estos Términos seguirán plenamente vigentes. Es posible que estés sujeto a términos y condiciones adicionales que rijan tu uso de servicios, contenido o software de terceros. Estos Términos están disponibles en inglés, francés y español. Si las versiones difieren, prevalece la versión en inglés, salvo para los residentes de Quebec, para quienes prevalece la versión en francés (consulta la sección 31).</p>
+        </section>
+        <section class="legal__section" id="es-18">
+          <h2>18. Sin renuncia</h2>
+          <p>Si no ejercemos o hacemos valer algún derecho o recurso establecido en estos Términos o del que nos beneficiemos en virtud de la Ley aplicable, esto no se interpretará como una renuncia formal a nuestros derechos o recursos, y dichos derechos o recursos seguirán a nuestra disposición.</p>
+        </section>
+        <section class="legal__section" id="es-19">
+          <h2>19. Reserva de derechos y comentarios</h2>
+          <p>Nada en estos Términos te da derecho a usar el nombre CareCapsule ni ninguna de las marcas comerciales, logotipos, nombres de dominio y otras características distintivas de la marca CareCapsule. Todos los derechos, títulos e intereses sobre nuestra Aplicación (excepto el contenido proporcionado por terceros) son y seguirán siendo propiedad exclusiva de CareCapsule y sus licenciantes. Si decides compartir comentarios, ideas, opiniones o sugerencias, podremos usarlos como consideremos oportuno y sin ninguna obligación contigo.</p>
+        </section>
+        <section class="legal__section" id="es-20">
+          <h2>20. Leyes de exportación</h2>
+          <p>Reconoces y aceptas cumplir todas las Leyes aplicables al usar nuestra Aplicación, incluidas, entre otras, todas las leyes y normas aplicables sobre restricciones a la exportación.</p>
+        </section>
+        <section class="legal__section" id="es-21">
+          <h2>21. Supervivencia</h2>
+          <p>Cualquier disposición de estos Términos que, por su naturaleza, deba seguir vigente, incluidas, entre otras, las secciones sobre el contenido del usuario, la limitación de responsabilidad, la indemnización, la ley aplicable y la resolución de disputas, y la reserva de derechos y los comentarios, seguirá vigente tras el vencimiento o la terminación de estos Términos y seguirá siendo válida y vinculante.</p>
+        </section>
+        <section class="legal__section" id="es-22">
+          <h2>22. Comunicaciones electrónicas</h2>
+          <p>Aceptas recibir todos los acuerdos, avisos, divulgaciones y demás comunicaciones por medios electrónicos, incluidos la Aplicación, las notificaciones o, si nos has escrito, el correo electrónico.</p>
+        </section>
+        <section class="legal__section" id="es-23">
+          <h2>23. Uso por terceros</h2>
+          <p>Eres el único responsable de cualquier daño o pérdida si permites que otra persona use o maneje tu dispositivo o tu Cuenta de Apple. Eres responsable de mantener la seguridad de tu dispositivo. No somos responsables de las pérdidas o daños que sufras por la pérdida, el robo o el daño de tu dispositivo.</p>
+          <p>Es posible que ciertos productos o productos de terceros no funcionen o dejen de funcionar con la Aplicación. No ofrecemos ninguna garantía de compatibilidad para productos de terceros, aunque dichos productos sean accesibles a través de la Aplicación.</p>
+        </section>
+        <section class="legal__section" id="es-24">
+          <h2>24. Inteligencia artificial y funciones relacionadas</h2>
+          <p>La Aplicación puede utilizar ciertas funciones de inteligencia artificial (IA) y funciones relacionadas para ayudar en los servicios y la información generados o proporcionados.</p>
+          <p>Al usar funciones de inteligencia avanzada, reconoces y aceptas que las funciones de IA pueden ofrecer resultados inexactos o inapropiados, que de ninguna manera representan la opinión de CareCapsule ni deben interpretarse como un respaldo de CareCapsule a dichos resultados. Las funciones de IA pueden ofrecer resultados iguales o similares a varios usuarios y, por ello, CareCapsule no hace promesas ni ofrece garantías sobre la exactitud, integridad o confiabilidad de los resultados de las funciones de IA. Como las respuestas pueden contener contenido generado, a veces pueden ser inexactas, incompletas o engañosas, y el asistente puede malinterpretar una solicitud. Carrie no es un profesional de la salud y sus respuestas no son asesoramiento médico. Usa siempre tu propio criterio y confirma cualquier información sobre salud o medicamentos con un profesional calificado antes de actuar.</p>
+        </section>
+        <section class="legal__section" id="es-25">
+          <h2>25. Exactitud de tu información</h2>
+          <p>Eres el único responsable de la exactitud de la información que introduces, incluidos los nombres de medicamentos, las dosis, los horarios y las horas de los recordatorios. CareCapsule registra lo que proporcionas, pero no lo verifica y no puede detectar errores humanos como una dosis equivocada, un nombre de medicamento mal escrito, una fecha u hora incorrecta, una entrada duplicada o un recordatorio que olvidaste añadir. Revisa con atención tus recordatorios y registros, y confirma cualquier detalle de medicamentos con tu farmacéutico o profesional de la salud. No somos responsables de las consecuencias de la información inexacta o incompleta que introduzcas.</p>
+        </section>
+        <section class="legal__section" id="es-26">
+          <h2>26. Recordatorios, notificaciones y límites</h2>
+          <p>CareCapsule puede enviar recordatorios y notificaciones, incluidos los de medicamentos, para ayudarte a mantenerte al día. La entrega no está garantizada. Depende de los ajustes de tu dispositivo y de los permisos del sistema; tu dispositivo limita cuántas notificaciones puede programar una aplicación a la vez; y una notificación puede retrasarse o perderse si tu dispositivo está apagado, en un modo de concentración, en modo de bajo consumo o sin batería. Cualquier recordatorio puede no llegar, no solo los muy lejanos en el tiempo. No dependas de CareCapsule como tu único recordatorio para tareas críticas, como tomar medicamentos.</p>
+        </section>
+        <section class="legal__section" id="es-27">
+          <h2>27. Viajes y cambios de hora</h2>
+          <p>De forma predeterminada, cada recordatorio sigue sonando a su hora en la zona horaria en la que se creó, así que viajar no lo cambia. Cuando tu dispositivo cambia de zona horaria, CareCapsule te pregunta si quieres mantener las horas actuales de tus recordatorios o moverlas a las mismas horas en tu nueva zona horaria. Hasta que elijas, mantienen sus horas actuales; si las mueves, una hora que ya pasó ese día en tu nueva zona horaria puede aparecer como atrasada. En cambio, puedes activar "Adaptar a la zona horaria" en Ajustes para que todos tus recordatorios sigan la zona horaria de tu dispositivo: un recordatorio fijado a las 8:00 suena entonces a las 8:00 donde estés. Cruzar zonas horarias también puede desplazar una fecha de inicio o un ciclo de repetición hasta un día, hasta la medianoche local. Cuando cambia la hora por el horario de verano, un recordatorio fijado a una hora que no existe ese día suena más tarde, tanto como se adelantó el reloj, normalmente una hora (por ejemplo, uno de las 2:30 suena a las 3:30). Después de viajar o de un cambio de hora, comprueba que las horas de tus recordatorios siguen siendo las que quieres.</p>
+        </section>
+        <section class="legal__section" id="es-28">
+          <h2>28. Medicamentos importados de Apple Health</h2>
+          <p>Cuando importas un medicamento desde Apple Health, CareCapsule copia su nombre y su forma. Apple Health no comparte las horas de las dosis con otras aplicaciones, así que el horario es el que introduces durante la importación y después no queda vinculado a Apple Health: si más adelante cambias el horario de ese medicamento en Apple Health, CareCapsule no se actualizará y seguirá usando las horas que introdujiste. Actualiza también el recordatorio en CareCapsule y comprueba que ambas aplicaciones coinciden.</p>
+        </section>
+        <section class="legal__section" id="es-29">
+          <h2>29. Sincronización del sueño y los síntomas con Apple Health</h2>
+          <p>Sincronizar tu sueño y tus síntomas con Apple Health es opcional y funciona en la medida de lo posible. Una sincronización puede fallar sin avisarte, así que una entrada puede faltar en Apple Health o estar desactualizada hasta que CareCapsule la vuelva a actualizar. Si un reloj u otra aplicación también registra tu sueño, Apple Health puede mostrar la misma noche dos veces. Las entradas que ya están en Apple Health se quedan allí después de desactivar la sincronización o eliminar CareCapsule, y una entrada que elimines en la app Salud se vuelve a añadir si vuelves a activar la sincronización o la editas en CareCapsule. CareCapsule envía lo que registraste tal como lo introdujiste, así que cualquier error en un registro se copia en Apple Health, donde otras aplicaciones a las que des permiso, o las personas con las que compartes tus datos de salud, podrían depender de él. Si dependes de tus datos de Apple Health, revísalos allí. Nuestra Política de privacidad explica exactamente qué se comparte.</p>
+        </section>
+        <section class="legal__section" id="es-30">
+          <h2>30. Recursos de apoyo y líneas de ayuda</h2>
+          <p>CareCapsule incluye líneas de ayuda, servicios y organizaciones gestionados por terceros para ayudarte a encontrar apoyo. No los gestionamos, respaldamos ni controlamos, y no somos responsables de la ayuda, los consejos o los servicios que ofrecen. Sus números de teléfono, horarios, sitios web y requisitos pueden cambiar sin previo aviso, y es posible que sus sitios web, líneas telefónicas y servicios no estén disponibles en tu idioma. Actualizamos la lista con regularidad, pero puede estar desactualizada o incompleta. La lista se descarga por internet. Sin conexión, CareCapsule muestra la última copia guardada, que puede estar desactualizada, o, en las regiones compatibles, una breve lista de líneas de ayuda nacionales incluidas en la aplicación. Confirma los datos directamente con la organización antes de depender de ellos. CareCapsule no es un servicio de emergencias. Si tú u otra persona están en peligro inmediato, llama al número de emergencias local, como el 911 en Canadá y Estados Unidos.</p>
+        </section>
+        <section class="legal__section" id="es-31">
+          <h2>31. Residentes de Quebec</h2>
+          <p>Si resides en Quebec, la Ley de protección del consumidor de Quebec (Loi sur la protection du consommateur) y el Código Civil de Quebec (Code civil du Québec) se aplican a estos Términos, y nada en ellos limita los derechos que esas leyes te otorgan. En particular:</p>
+          <ul class="legal__lettered"><li>(a) Idioma. Hay una versión en francés de estos Términos disponible en la Aplicación: configura el idioma de tu dispositivo en francés para leerla. Si la versión en francés y otra versión difieren, prevalece la versión en francés. Une version française des présentes conditions est offerte dans l'application; en cas de divergence, la version française prévaut.</li><li>(b) Garantías y responsabilidad. Las exclusiones y limitaciones de garantías y de responsabilidad de estos Términos, incluido el límite de CAD 250 de la sección 11, solo se aplican en la medida en que esas leyes lo permitan. No excluimos ni limitamos nuestra responsabilidad por nuestros propios actos o los de nuestros representantes, por el daño corporal o moral que se te cause, ni por el daño causado de forma intencional o por culpa grave, y conservas las garantías legales que esas leyes establecen.</li><li>(c) Cambios en estos Términos. Te avisaremos en la Aplicación al menos 30 días antes de que un cambio entre en vigor. El aviso indicará la cláusula nueva, o la cláusula modificada y cómo decía antes, la fecha en que el cambio entra en vigor y tu derecho a rechazarlo. Puedes rechazar el cambio y dejar de usar la Aplicación sin costo. Esto se aplica a todos los cambios.</li><li>(d) Disputas. Se aplica la ley de Quebec, y puedes presentar cualquier disputa ante los tribunales de Quebec.</li></ul>
+        </section>
+        <section class="legal__section" id="es-32">
+          <h2>32. Apple</h2>
+          <p>Si descargaste la Aplicación desde el App Store de Apple, también se aplica lo siguiente. Estos Términos se celebran entre tú y nosotros, no con Apple, y nosotros, no Apple, somos los únicos responsables de la Aplicación y su contenido. Tu licencia para usar la Aplicación se limita a los dispositivos de marca Apple que poseas o controles, según lo permitan las Reglas de uso de los Términos y condiciones de los servicios multimedia de Apple. Apple no tiene ninguna obligación de ofrecer mantenimiento ni soporte para la Aplicación. En la máxima medida permitida por la ley, Apple no tiene ninguna obligación de garantía respecto de la Aplicación; si la Aplicación no cumple una garantía aplicable, puedes notificarlo a Apple, y Apple te reembolsará el precio de compra, si lo hubiera. Nosotros, no Apple, somos responsables de atender cualquier reclamación tuya o de un tercero relacionada con la Aplicación o con tu uso de ella, incluidas las reclamaciones por responsabilidad del producto, las reclamaciones de que la Aplicación no cumple algún requisito legal o reglamentario y las reclamaciones basadas en leyes de protección del consumidor, de privacidad u otras similares, así como de investigar, defender, resolver y liquidar cualquier reclamación de que la Aplicación o tu uso de ella infringe los derechos de propiedad intelectual de un tercero. Confirmas que no te encuentras en un país sujeto a un embargo del Gobierno de los Estados Unidos o designado por este como país "que apoya el terrorismo", y que no figuras en ninguna lista de partes prohibidas o restringidas del Gobierno de los Estados Unidos. Apple y sus filiales son terceros beneficiarios de estos Términos y, una vez que los aceptes, Apple tendrá derecho a hacerlos cumplir frente a ti como tercero beneficiario.</p>
+        </section>
+        <section class="legal__section" id="es-33">
+          <h2>33. Contáctanos</h2>
+          <p>Si tienes alguna pregunta, queja o reclamación sobre la Aplicación o estos Términos, escríbenos a <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="copyright-year">2026</span> CareCapsule Mobile Ltd.</p>
+    <nav aria-label="Legal" data-i18n-attr="aria-label:footer.legal">
+      <p><a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a> · <a href="terms.html" aria-current="page" data-i18n="footer.terms">Terms &amp; Conditions</a></p>
+    </nav>
+  </footer>
+
+  <div class="text-size" role="group" aria-label="Text size" data-i18n-attr="aria-label:textSize.label">
+    <span class="text-size__label" aria-hidden="true" data-i18n="textSize.text">Text</span>
+    <button class="text-size__button" type="button" data-text-step="-1" aria-label="Make text smaller" data-i18n-attr="aria-label:textSize.decrease">−</button>
+    <button class="text-size__button" type="button" data-text-step="1" aria-label="Make text larger" data-i18n-attr="aria-label:textSize.increase">+</button>
+  </div>
+
+  <script type="application/json" id="translations">
+{
+  "en": {
+    "a11y.skipLink": "Skip to main content",
+    "a11y.mainNav": "Main",
+    "a11y.language": "Language",
+    "nav.home": "Home",
+    "nav.support": "Support",
+    "textSize.label": "Text size",
+    "textSize.text": "Text",
+    "textSize.decrease": "Make text smaller",
+    "textSize.increase": "Make text larger",
+    "meta.title": "Terms & Conditions | CareCapsule",
+    "meta.description": "The CareCapsule Terms & Conditions.",
+    "footer.legal": "Legal",
+    "footer.privacy": "Privacy Policy",
+    "footer.terms": "Terms & Conditions"
+  },
+  "fr": {
+    "a11y.skipLink": "Passer au contenu principal",
+    "a11y.mainNav": "Menu principal",
+    "a11y.language": "Langue",
+    "nav.home": "Accueil",
+    "nav.support": "Aide",
+    "textSize.label": "Taille du texte",
+    "textSize.text": "Texte",
+    "textSize.decrease": "Réduire le texte",
+    "textSize.increase": "Agrandir le texte",
+    "meta.title": "Conditions d'utilisation | CareCapsule",
+    "meta.description": "Les conditions d'utilisation de CareCapsule.",
+    "footer.legal": "Mentions légales",
+    "footer.privacy": "Politique de confidentialité",
+    "footer.terms": "Conditions d'utilisation"
+  },
+  "es": {
+    "a11y.skipLink": "Saltar al contenido principal",
+    "a11y.mainNav": "Menú principal",
+    "a11y.language": "Idioma",
+    "nav.home": "Inicio",
+    "nav.support": "Ayuda",
+    "textSize.label": "Tamaño del texto",
+    "textSize.text": "Texto",
+    "textSize.decrease": "Reducir el texto",
+    "textSize.increase": "Aumentar el texto",
+    "meta.title": "Términos y condiciones | CareCapsule",
+    "meta.description": "Los términos y condiciones de CareCapsule.",
+    "footer.legal": "Información legal",
+    "footer.privacy": "Política de privacidad",
+    "footer.terms": "Términos y condiciones"
+  }
+}
+  </script>
+
+  <script>
+  (() => {
+    const STORAGE_KEYS = Object.freeze({ language: 'cc-lang', textScale: 'cc-text-size' });
+    const TEXT_SCALE_STEPS = Object.freeze([90, 100, 115, 130, 150, 175, 200]);
+    const DEFAULT_TEXT_SCALE = 100;
+    const root = document.documentElement;
+
+    const storage = {
+      get(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+      },
+      set(key, value) {
+        try { localStorage.setItem(key, String(value)); } catch {}
+      }
+    };
+
+    function initLocalization() {
+      const strings = JSON.parse(document.getElementById('translations').textContent);
+      const switcher = document.querySelector('.lang-switch');
+      const options = switcher.querySelectorAll('[data-lang]');
+      const articles = document.querySelectorAll('[data-doc-lang]');
+      const supported = Object.keys(strings);
+
+      const applyLanguage = (language) => {
+        const dictionary = strings[language] ?? strings.en;
+        document.querySelectorAll('[data-i18n]').forEach((element) => {
+          element.textContent = dictionary[element.dataset.i18n] ?? strings.en[element.dataset.i18n];
+        });
+        document.querySelectorAll('[data-i18n-attr]').forEach((element) => {
+          element.dataset.i18nAttr.split(';').forEach((binding) => {
+            const [attribute, key] = binding.split(':').map((part) => part.trim());
+            element.setAttribute(attribute, dictionary[key] ?? strings.en[key]);
+          });
+        });
+        articles.forEach((article) => { article.hidden = article.dataset.docLang !== language; });
+        options.forEach((option) => {
+          option.setAttribute('aria-pressed', String(option.dataset.lang === language));
+        });
+        root.lang = language;
+
+        const match = /^#(en|fr|es)-(\d+)$/.exec(location.hash);
+        if (match && match[1] !== language) {
+          const target = document.getElementById(`${language}-${match[2]}`);
+          if (target) {
+            history.replaceState(null, '', `#${target.id}`);
+            target.scrollIntoView();
+          }
+        }
+      };
+
+      switcher.addEventListener('click', (event) => {
+        const option = event.target.closest('[data-lang]');
+        if (!option) return;
+        applyLanguage(option.dataset.lang);
+        storage.set(STORAGE_KEYS.language, option.dataset.lang);
+        try {
+          const url = new URL(location.href);
+          if (url.searchParams.has('lang')) {
+            url.searchParams.set('lang', option.dataset.lang);
+            history.replaceState(null, '', url);
+          }
+        } catch {}
+      });
+
+      applyLanguage(supported.includes(root.lang) ? root.lang : 'en');
+    }
+
+    function initTextScale() {
+      const control = document.querySelector('.text-size');
+      const decrease = control.querySelector('[data-text-step="-1"]');
+      const increase = control.querySelector('[data-text-step="1"]');
+      const lastIndex = TEXT_SCALE_STEPS.length - 1;
+      const savedScale = Number(storage.get(STORAGE_KEYS.textScale));
+      let index = TEXT_SCALE_STEPS.indexOf(TEXT_SCALE_STEPS.includes(savedScale) ? savedScale : DEFAULT_TEXT_SCALE);
+
+      const render = () => {
+        const scale = TEXT_SCALE_STEPS[index];
+        root.style.fontSize = `${scale}%`;
+        decrease.setAttribute('aria-disabled', String(index === 0));
+        increase.setAttribute('aria-disabled', String(index === lastIndex));
+        storage.set(STORAGE_KEYS.textScale, scale);
+      };
+
+      control.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-text-step]');
+        if (!button) return;
+        const next = Math.min(lastIndex, Math.max(0, index + Number(button.dataset.textStep)));
+        if (next === index) return;
+        index = next;
+        render();
+      });
+
+      render();
+    }
+
+    try {
+      document.getElementById('copyright-year').textContent = new Date().getFullYear();
+      initLocalization();
+      initTextScale();
+    } finally {
+      delete root.dataset.i18nPending;
+    }
+  })();
+  </script>
+</body>
+</html>

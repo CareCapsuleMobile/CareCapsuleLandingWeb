@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Privacy Policy | CareCapsule</title>
+  <meta name="description" content="The CareCapsule Privacy Policy." data-i18n-attr="content:meta.description">
+  <meta name="theme-color" content="#ffddad">
+  <link rel="icon" href="Carrie.png" type="image/png">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const supported = ['en', 'fr', 'es'];
+      const textScaleSteps = [90, 100, 115, 130, 150, 175, 200];
+      let savedLanguage = null;
+      let savedScale = NaN;
+      try {
+        savedLanguage = localStorage.getItem('cc-lang');
+        savedScale = Number(localStorage.getItem('cc-text-size'));
+      } catch {}
+
+      let requested = null;
+      try {
+        requested = new URLSearchParams(location.search).get('lang')?.slice(0, 2).toLowerCase() ?? null;
+      } catch {}
+      if (supported.includes(requested)) {
+        savedLanguage = requested;
+        try {
+          localStorage.setItem('cc-lang', requested);
+        } catch {}
+      }
+
+      const preferred = (navigator.languages ?? [navigator.language])
+        .map((tag) => tag?.slice(0, 2).toLowerCase())
+        .find((code) => supported.includes(code));
+      const language = supported.includes(savedLanguage) ? savedLanguage : (preferred ?? 'en');
+
+      root.lang = language;
+      if (language !== 'en') root.dataset.i18nPending = '';
+      if (textScaleSteps.includes(savedScale)) root.style.fontSize = `${savedScale}%`;
+    })();
+  </script>
+  <style>
+    :root {
+      --purple-900: #2b004f;
+      --purple-700: #6a42a4;
+      --purple-500: #9370db;
+      --purple-300: #b99de8;
+      --purple-200: #e2d4ff;
+      --purple-100: #ece2ff;
+      --purple-50: #f4e1ff;
+      --coral-700: #c2410c;
+      --coral-800: #9a3412;
+      --white: #fff;
+
+      --color-text: var(--purple-900);
+      --color-accent: var(--purple-700);
+      --color-border: var(--purple-300);
+      --color-border-strong: var(--purple-500);
+      --color-surface: var(--white);
+      --color-surface-tint: var(--purple-50);
+      --color-border-soft: rgb(106 66 164 / 0.2);
+
+      --gradient-page: linear-gradient(160deg, rgb(255 221 173) 0%, rgb(232 228 255) 45%, rgb(246 240 255) 100%);
+
+      --shadow-card: 0 1px 3px rgb(43 0 79 / 0.08);
+      --shadow-float: 0 2px 8px rgb(43 0 79 / 0.12);
+
+      --radius-sm: 10px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+
+      --font-family: Menlo, Menlo-Regular, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+      --header-offset: 5rem;
+      --transition-fast: 0.15s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: rgb(246 240 255);
+    }
+
+    html[data-i18n-pending] body {
+      visibility: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: var(--font-family);
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--color-text);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: -1;
+      height: 100vh;
+      height: 100lvh;
+      background: var(--gradient-page);
+      pointer-events: none;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    a {
+      color: var(--color-accent);
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    [id] {
+      scroll-margin-top: var(--header-offset);
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 2000;
+      padding: 0.75rem 1rem;
+      color: var(--white);
+      background: var(--color-text);
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus {
+      transform: none;
+    }
+
+    .card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+    }
+
+    .card--raised {
+      box-shadow: var(--shadow-card);
+    }
+
+    .card--outlined {
+      border: 2px solid var(--color-border);
+    }
+
+    .button {
+      --button-bg: var(--coral-700);
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0.85rem 1.75rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+      text-decoration: none;
+      background-color: var(--button-bg);
+      border: 2px solid var(--button-bg);
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .button:hover {
+      --button-bg: var(--coral-800);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.6rem max(1.5rem, (100% - 1052px) / 2);
+      background: rgb(255 255 255 / 0.95);
+      border-bottom: 1px solid var(--color-border-soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand__logo {
+      width: auto;
+      height: 40px;
+    }
+
+    .brand__name {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .site-header__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .site-nav__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      font-weight: 600;
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .site-nav__link:hover {
+      color: var(--color-accent);
+    }
+
+    .site-nav__link[aria-current="page"] {
+      color: var(--color-accent);
+      border-bottom-color: currentColor;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      background: rgb(106 66 164 / 0.1);
+      border-radius: var(--radius-sm);
+    }
+
+    .lang-switch__option {
+      min-width: 44px;
+      min-height: 40px;
+      padding: 0 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .lang-switch__option:hover {
+      background: rgb(255 255 255 / 0.6);
+    }
+
+    .lang-switch__option[aria-pressed="true"] {
+      color: var(--color-accent);
+      background: var(--color-surface);
+      box-shadow: 0 1px 3px rgb(43 0 79 / 0.18);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero__title {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+    }
+
+    .hero__card {
+      padding: 1.75rem 2.5rem;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 1fr;
+      gap: 0.6rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .topics a {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      min-height: 48px;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text);
+      text-decoration: none;
+      background: var(--purple-100);
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition-fast);
+    }
+
+    .topics a:hover {
+      background: var(--purple-200);
+    }
+
+    .faq-section:target {
+      box-shadow: 0 0 0 3px var(--color-border-strong);
+    }
+
+    .notice {
+      flex-basis: 100%;
+      margin: 0.5rem 0 0;
+      padding-top: 1.25rem;
+      font-size: 1rem;
+      border-top: 2px solid var(--purple-100);
+    }
+
+    .faq-section {
+      margin: 0 0 2rem;
+      padding: 2rem 2.5rem;
+    }
+
+    .faq-section__title {
+      margin-bottom: 1rem;
+    }
+
+    .faq__item {
+      border-bottom: 2px solid var(--purple-100);
+    }
+
+    .faq__item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq__question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 52px;
+      padding: 0.85rem 0;
+      font-weight: 700;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq__question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq__question:hover {
+      color: var(--color-accent);
+    }
+
+    .faq__question::after {
+      content: "+";
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      font-size: 1.3rem;
+      line-height: 1;
+      color: var(--color-accent);
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius-pill);
+    }
+
+    .faq__item[open] > .faq__question::after {
+      content: "−";
+    }
+
+    .faq__answer {
+      margin: 0 0 1.25rem;
+      line-height: 1.75;
+    }
+
+    .closing {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+      margin: 3rem 0 1rem;
+      padding: 2rem 2.5rem;
+    }
+
+    .closing__text {
+      flex: 1 1 22rem;
+    }
+
+    .closing__title {
+      margin-bottom: 0.5rem;
+    }
+
+    .site-footer {
+      margin-top: 4rem;
+      padding: 1.5rem max(1.5rem, (100% - 1052px) / 2) 5rem;
+      font-size: 1rem;
+      background: rgb(255 255 255 / 0.6);
+      border-top: 1px solid var(--color-border-soft);
+    }
+
+    .site-footer p {
+      margin: 0.25rem 0;
+    }
+
+    .site-footer a {
+      color: var(--color-accent);
+    }
+
+    .text-size {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.35rem 0.35rem 0.35rem 1rem;
+      font-size: 16px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-float);
+    }
+
+    .text-size__label {
+      margin-right: 0.35rem;
+      font-weight: 700;
+    }
+
+    .text-size__button {
+      min-width: 44px;
+      min-height: 44px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--color-accent);
+      background: rgb(106 66 164 / 0.1);
+      border: 0;
+      border-radius: 8px;
+      transition: background-color var(--transition-fast);
+    }
+
+    .text-size__button:hover:not([aria-disabled="true"]) {
+      background: rgb(106 66 164 / 0.2);
+    }
+
+    .text-size__button[aria-disabled="true"] {
+      cursor: default;
+      opacity: 0.4;
+    }
+
+    @media (max-width: 768px) {
+      .topics {
+        grid-template-columns: 1fr;
+      }
+
+      :root {
+        --header-offset: 1rem;
+      }
+
+      main {
+        padding: 1rem;
+      }
+
+      .site-header {
+        position: static;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.6rem 1rem;
+      }
+
+      .brand__logo {
+        height: 34px;
+      }
+
+      .brand__name {
+        font-size: 1.25rem;
+      }
+
+      .site-nav {
+        gap: 0.15rem;
+      }
+
+      .site-nav__link {
+        min-height: 40px;
+        padding: 0.35rem 0.6rem;
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        padding: 2.5rem 0 2rem;
+      }
+
+      .hero__card,
+      .faq-section,
+      .closing {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .text-size {
+        right: 0.75rem;
+        bottom: 0.75rem;
+      }
+
+      .text-size__label {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+
+    .legal {
+      padding: 3rem 0 1rem;
+    }
+
+    .legal__title {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+    }
+
+    .legal__effective {
+      margin: 0 0 2rem;
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+
+    .legal__contents {
+      margin: 0 0 2rem;
+      padding: 1.75rem 2.5rem;
+    }
+
+    .legal__contents h2 {
+      font-size: 1.3rem;
+    }
+
+    .legal__contents ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      columns: 2 20rem;
+      column-gap: 2rem;
+    }
+
+    .legal__contents li {
+      break-inside: avoid;
+    }
+
+    .legal__contents a {
+      display: block;
+      padding: 0.35rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .legal__body {
+      padding: 1rem 2.5rem 1.5rem;
+    }
+
+    .legal__section {
+      padding: 1.5rem 0;
+      border-top: 2px solid var(--purple-100);
+    }
+
+    .legal__section:first-child {
+      border-top: 0;
+    }
+
+    .legal__section h2 {
+      font-size: 1.35rem;
+    }
+
+    .legal__section p,
+    .legal__section ul {
+      line-height: 1.75;
+    }
+
+    .legal__section p:last-child,
+    .legal__section ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal__section ul {
+      margin: 0 0 1rem;
+      padding-left: 1.5rem;
+    }
+
+    .legal__section ul.legal__lettered {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .legal__section li + li {
+      margin-top: 0.5rem;
+    }
+
+    .legal__section:target {
+      outline: 3px solid var(--color-border-strong);
+      outline-offset: 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    @media (max-width: 768px) {
+      .legal {
+        padding-top: 2rem;
+      }
+
+      .legal__contents,
+      .legal__body {
+        padding-right: 1.25rem;
+        padding-left: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skipLink">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img class="brand__logo" src="Carrie.png" alt="">
+      <span class="brand__name">CareCapsule</span>
+    </a>
+
+    <div class="site-header__actions">
+      <nav class="site-nav" aria-label="Main" data-i18n-attr="aria-label:a11y.mainNav">
+        <a class="site-nav__link" href="index.html" data-i18n="nav.home">Home</a>
+        <a class="site-nav__link" href="support.html" data-i18n="nav.support">Support</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:a11y.language">
+        <button class="lang-switch__option" type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button class="lang-switch__option" type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+        <button class="lang-switch__option" type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="legal" lang="en" data-doc-lang="en">
+      <h1 class="legal__title">Privacy Policy</h1>
+      <p class="legal__effective">Effective December 15, 2026</p>
+
+      <nav class="legal__contents card card--outlined" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#en-1">1. Information You Provide</a></li>
+          <li><a href="#en-2">2. Beta Testing</a></li>
+          <li><a href="#en-3">3. Information About Your Use of CareCapsule</a></li>
+          <li><a href="#en-4">4. How We Use Your Information</a></li>
+          <li><a href="#en-5">5. Who We Share Your Information With</a></li>
+          <li><a href="#en-6">6. Personal Information and On-Device Processing</a></li>
+          <li><a href="#en-7">7. Reminders, Notifications, and Permissions</a></li>
+          <li><a href="#en-8">8. Apple Health</a></li>
+          <li><a href="#en-9">9. Content the App Downloads</a></li>
+          <li><a href="#en-10">10. Where Your Information Is Stored and How Long We Keep It</a></li>
+          <li><a href="#en-11">11. Keeping Your Data Safe</a></li>
+          <li><a href="#en-12">12. Children&#x27;s Privacy</a></li>
+          <li><a href="#en-13">13. Your Rights and Choices</a></li>
+          <li><a href="#en-14">14. Quebec Residents</a></li>
+          <li><a href="#en-15">15. What We Don&#x27;t Do</a></li>
+          <li><a href="#en-16">16. Changes to This Policy</a></li>
+          <li><a href="#en-17">17. Contact Us</a></li>
+        </ol>
+      </nav>
+
+      <div class="legal__body card card--raised">
+        <section class="legal__section" id="en-1">
+          <h2>1. Information You Provide</h2>
+          <p>This Privacy Policy explains how CareCapsule ("we", "us") collects, uses, discloses, retains, and protects your personal information when you use the CareCapsule app (the "App"). By using the App, you acknowledge that you have read and understood this Policy.</p>
+          <p>CareCapsule stores the information you choose to add, such as reminders (including medication names, doses, and schedules), logs (such as sleep and symptoms), memories and photos, and your name if you share it. This information is saved only on your device. The App has no accounts, so we don't ask for your email address, phone number, address, date of birth, or gender, and we never receive what you add to the App, except anything you choose to send us yourself, such as feedback or an email (see section 5).</p>
+        </section>
+        <section class="legal__section" id="en-2">
+          <h2>2. Beta Testing</h2>
+          <p>If you're testing a pre-release version of CareCapsule through Apple's TestFlight, Apple shares some information with us so we can improve the app. This includes the name and email address you were invited with (if you were invited by email), how often you install and open the app, crash reports, and technical details about your device, such as its model, software version, language, time zone, battery level, available storage, and network type. When you send feedback through TestFlight, we also receive what you write and any screenshot you attach. A screenshot shows everything on your screen, which may include medication names, health notes, or people's names, so please check it and remove anything you don't want to share before you send it. We use this information only to find and fix problems in CareCapsule. We never sell it or use it for advertising. To ask us to delete feedback you've sent, write to <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>. Apple's own privacy policy also applies to the information TestFlight collects.</p>
+        </section>
+        <section class="legal__section" id="en-3">
+          <h2>3. Information About Your Use of CareCapsule</h2>
+          <p>CareCapsule doesn't include analytics, advertising, or tracking tools. It doesn't use cookies, advertising identifiers, or other device identifiers, doesn't collect your location, and doesn't track you across other apps or websites.</p>
+          <p>If you've chosen to share analytics with app developers in your device's settings, Apple may send us crash reports and basic statistics about how the App performs. These reports don't identify you to us, and CareCapsule doesn't add anything you've entered to them. You can turn this off at any time in Settings &gt; Privacy &amp; Security &gt; Analytics &amp; Improvements. Because CareCapsule doesn't track you, it doesn't respond differently to browser "Do Not Track" signals or similar settings.</p>
+        </section>
+        <section class="legal__section" id="en-4">
+          <h2>4. How We Use Your Information</h2>
+          <p>CareCapsule uses the information you add, on your device, only to provide the App's features: showing and scheduling your reminders, keeping your logs and memories, letting Carrie answer your requests, and making your reminders and albums available in search, Siri, and Shortcuts. We use beta testing information and crash reports only to find and fix problems, and the messages you send us only to respond to you. We don't use your information for advertising, marketing, or profiling, and we don't sell it or use it to make decisions about you.</p>
+        </section>
+        <section class="legal__section" id="en-5">
+          <h2>5. Who We Share Your Information With</h2>
+          <p>We don't sell or rent your information, and we don't share it with advertisers or data brokers. Because what you add to the App stays on your device, we have very little information to share. Information leaves your device only in these cases:</p>
+          <ul><li>Apple: when you use TestFlight, share analytics with app developers, or back up your device, when the App downloads content from iCloud (see section 9), and when you open the App Store from the App to update it. Apple handles this information under its own privacy policy.</li><li>Apple Health: only if you turn on syncing, and only what section 8 describes. Other apps you allow to read that data in Apple Health can see it.</li><li>At your direction: for example, when you share a photo from the App (the original file is shared, including any details stored with it, such as where it was taken, along with its caption if it has one), when you choose to open a place search from Carrie in Apple Maps (the search words are sent to Apple), when you open a support resource's website or call, text, or email it (that organization's own privacy practices then apply), or when you send us feedback or an email.</li><li>When required by law: we may disclose the limited information we hold (such as emails or feedback you've sent us) if a law, legal process, or court order requires it.</li><li>Corporate transactions: if CareCapsule is involved in a merger, acquisition, or sale of assets, the limited information we hold may be transferred, and this Policy will continue to apply to it.</li></ul>
+        </section>
+        <section class="legal__section" id="en-6">
+          <h2>6. Personal Information and On-Device Processing</h2>
+          <p>Some of what you store can be sensitive personally identifiable information (PII), including medication names, dosages, health notes, and people's names. CareCapsule treats this information as private. It is stored and processed directly on your device, is never sent to us, is never used for advertising, and is never written to system logs. We do not sell this personal information, and we do not use your medication or health data for advertising or profiling. The only copies outside the App are photos you take with the in-app camera, which are always saved to your Photos library (and to iCloud Photos if you use it), Apple Health syncing if you turn it on, your device backups (see section 10), and anything you choose to share (see section 5).</p>
+          <p>Carrie uses Apple's on-device AI to understand your requests, and voice dictation uses on-device speech recognition, so what you say or type to Carrie is processed on your device and isn't sent to external servers, unless you choose to open a place search in Apple Maps (see section 5). CareCapsule doesn't save your conversations with Carrie: they're kept in memory only while the App is open. Anything you choose to save from a chat, such as a reminder, log, or memory, is stored like anything else you add.</p>
+          <p>To make them easier to find, CareCapsule adds your reminders and albums to your device's search index so they can appear in Spotlight, Siri, and Shortcuts. Medication names are hidden there and in medication notifications. Notifications for other reminders show their title and details you've added, such as a location or notes, and may appear on your Lock Screen depending on your notification settings. When you use Siri, what you say to Siri is handled by Apple under its own privacy policy.</p>
+        </section>
+        <section class="legal__section" id="en-7">
+          <h2>7. Reminders, Notifications, and Permissions</h2>
+          <p>Some features ask for your permission to work: notifications, the microphone and speech recognition (for dictation), the camera and photo library (for memory albums), and Apple Health. Each is off until you allow it, and you can review or change these permissions in the Settings app at any time. When you create reminders, such as medication reminders, the times you set are stored on your device and scheduled with the system. Your device limits how many notifications an app can schedule at once, so reminders far in the future may not all be delivered. Do not rely on CareCapsule as your only reminder for critical tasks such as taking medication.</p>
+        </section>
+        <section class="legal__section" id="en-8">
+          <h2>8. Apple Health</h2>
+          <p>You can choose to sync some of what you log (such as sleep and symptoms) to Apple Health, and to import medications from Apple Health into CareCapsule. This is always off until you turn it on, and you can turn it off again at any time in Settings. If you turn off CareCapsule's access in the Health settings on your device, CareCapsule turns syncing off the next time you open it. Turning access back on there doesn't restart syncing on its own: nothing is shared again until you turn syncing on in CareCapsule. The one exception is when you've just turned syncing on in CareCapsule but haven't allowed access yet; allowing it in the Health settings then finishes turning syncing on, and what you've logged is added to Apple Health. For sleep, CareCapsule shares when you went to bed, how long you slept, the time zone you logged it in, and your sleep quality rating. Sleep is shared only for nights with a bedtime and either how long you slept or when you woke up; other nights stay in CareCapsule. For symptoms, it shares the symptom, how severe it was, when it happened, and the time zone you logged it in. When you log discomfort, CareCapsule shares it as the matching Apple Health symptom if there is one (for example, lower back discomfort is shared as Lower Back Pain and head discomfort as Headache), so the symptom's name can show the area of your body; discomfort in other areas isn't shared. Your notes and your dreams are never shared with Apple Health; they stay in CareCapsule. Apple Health stores this data securely, but other apps you allow to read your sleep or symptoms in Apple Health can see all of it, so only turn syncing on if you're comfortable with that. When you turn on sleep or symptom syncing, the sleep or symptoms you've already logged are added to Apple Health too. CareCapsule never changes or removes sleep recorded by a watch or another app; if one already tracks your sleep, Apple Health may show both for the same night. Syncing works in one direction (CareCapsule only writes the entries you create and never reads your other health data back), and while syncing is on, when you edit or delete a synced entry, the matching entry in Apple Health is updated or removed too. Turning syncing off stops CareCapsule from changing Apple Health: entries already there stay as they are, even if you later edit or delete them in CareCapsule, and you can remove them yourself in the Health app. When you turn syncing back on, entries you edited in the meantime are updated in Apple Health. If you delete a synced entry in the Health app but keep it in CareCapsule, it's added again only when you turn syncing on or edit that entry in CareCapsule. CareCapsule never adds entries back on its own: if a write to Apple Health fails, it retries only that entry. Importing medications is separate and reads from Apple Health only when you ask it to.</p>
+        </section>
+        <section class="legal__section" id="en-9">
+          <h2>9. Content the App Downloads</h2>
+          <p>So it can stay up to date without an app update, CareCapsule downloads a few things from Apple's iCloud servers: this Privacy Policy and the Terms &amp; Conditions, the list of support resources for your country, and information about the latest version of the app. To get the right support resources, the app asks for the list for your country. Nothing you've entered in CareCapsule is sent with these requests, they don't need an iCloud account, and we don't receive any information about who made them. The country is the one you pick in the support resources or mention when asking Carrie for support; otherwise, it comes from your device's region setting (or Canada, if your region isn't Canada or the United States). Like any internet request, these requests are handled by Apple, which receives technical information such as your IP address under its own privacy policy.</p>
+        </section>
+        <section class="legal__section" id="en-10">
+          <h2>10. Where Your Information Is Stored and How Long We Keep It</h2>
+          <p>What you add to CareCapsule stays on your device until you delete it in the App or delete the App. CareCapsule doesn't sync your information with iCloud. If you back up your device with iCloud Backup or to a computer, your CareCapsule information is included in that backup, which Apple or your computer stores and which we can't access. Deleting the App removes its information from your device, but not from backups made earlier. We keep beta feedback and emails you send us only as long as we need them to respond to you or fix the problem, then delete them, and sooner if you ask.</p>
+        </section>
+        <section class="legal__section" id="en-11">
+          <h2>11. Keeping Your Data Safe</h2>
+          <p>Because your information is stored on your device, it is protected by the same security that protects everything else on your device, including your passcode and Face ID or Touch ID. No method of storage is completely secure, so please keep your device protected with a passcode. If a security breach involving your personal information occurs and the law requires notice, we will notify you as the law requires, for example with a notice in the App or, if you've written to us, by email, and we will notify the relevant authorities, such as the Office of the Privacy Commissioner of Canada or the U.S. Federal Trade Commission.</p>
+        </section>
+        <section class="legal__section" id="en-12">
+          <h2>12. Children&#x27;s Privacy</h2>
+          <p>CareCapsule is not directed at children under 13, and we do not knowingly collect personal information from children. If you believe a child has sent us personal information, contact us and we'll delete it.</p>
+        </section>
+        <section class="legal__section" id="en-13">
+          <h2>13. Your Rights and Choices</h2>
+          <p>You control the information in the App directly: you can view, change, or delete it at any time in the App, and deleting the App removes it from your device. For the limited information we hold, such as feedback or emails you've sent us, you can ask to access it, correct it, or have it deleted, and you can withdraw your consent, by writing to <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>. We'll answer within 30 days. If you're not satisfied with our answer, you can contact the privacy authority where you live, such as the Office of the Privacy Commissioner of Canada or, in Quebec, the Commission d'accès à l'information.</p>
+          <p>If you live in a U.S. state with a consumer health data law, such as Washington or Nevada: the health information you add to the App, such as medications, symptoms, and sleep, stays on your device, and we don't collect, sell, or share it. Apple Health syncing happens on your device, and only if you turn it on (see section 8). The only health information we may receive is what you choose to send us, such as beta feedback or an email. We use it only to respond to you and fix problems, and you have the rights described above for it. If we decline a request, you can appeal by writing to <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a> with "Appeal" in the subject line. We'll respond within 45 days, and if you're not satisfied, you can contact your state's Attorney General.</p>
+        </section>
+        <section class="legal__section" id="en-14">
+          <h2>14. Quebec Residents</h2>
+          <p>If you live in Quebec, the Act respecting the protection of personal information in the private sector applies to the information we hold about you.</p>
+          <ul class="legal__lettered"><li>(a) Person in charge. Our Privacy Officer is the person in charge of the protection of personal information at CareCapsule. You can reach them at <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>.</li><li>(b) Information outside Quebec. The limited information we hold (beta testing information, crash reports, and messages you send us) is processed by Apple and our email provider, which may store it outside Quebec. Before such information is communicated outside Quebec, we assess whether it will be adequately protected. What you add to the App stays on your device.</li><li>(c) No tracking technology. CareCapsule doesn't use technology that identifies, locates, or profiles you.</li><li>(d) Incidents. If a confidentiality incident involving your personal information presents a risk of serious injury, we'll notify you and the Commission d'accès à l'information.</li><li>(e) Language. A French version of this Policy is available in the App: set your device's language to French to read it. If the French version and another version differ, the French version prevails. Une version française de la présente politique est offerte dans l'application; en cas de divergence, la version française prévaut.</li></ul>
+        </section>
+        <section class="legal__section" id="en-15">
+          <h2>15. What We Don&#x27;t Do</h2>
+          <p>We do not sell your information. We do not share it with advertisers. We do not upload your reminders, logs, memories, or photos to our own servers or anyone else's. The only copies outside the App are photos you take with the in-app camera (always saved to your Photos library), Apple Health syncing if you turn it on, your device backups, and anything you choose to share.</p>
+        </section>
+        <section class="legal__section" id="en-16">
+          <h2>16. Changes to This Policy</h2>
+          <p>We may update this Policy from time to time. When we do, we'll revise the effective date shown at the top and show you the updated Policy in the App the next time you open it, so you can review it.</p>
+        </section>
+        <section class="legal__section" id="en-17">
+          <h2>17. Contact Us</h2>
+          <p>If you have any questions about your privacy or this Policy, please reach out to us at <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="legal" lang="fr" data-doc-lang="fr" hidden>
+      <h1 class="legal__title">Politique de confidentialité</h1>
+      <p class="legal__effective">En vigueur le 15 décembre 2026</p>
+
+      <nav class="legal__contents card card--outlined" aria-label="Table des matières">
+        <h2>Table des matières</h2>
+        <ol>
+          <li><a href="#fr-1">1. Renseignements que vous fournissez</a></li>
+          <li><a href="#fr-2">2. Essais bêta</a></li>
+          <li><a href="#fr-3">3. Renseignements sur votre utilisation de CareCapsule</a></li>
+          <li><a href="#fr-4">4. Utilisation de vos renseignements</a></li>
+          <li><a href="#fr-5">5. Communication de vos renseignements</a></li>
+          <li><a href="#fr-6">6. Renseignements personnels et traitement sur l&#x27;appareil</a></li>
+          <li><a href="#fr-7">7. Rappels, notifications et autorisations</a></li>
+          <li><a href="#fr-8">8. Apple Santé</a></li>
+          <li><a href="#fr-9">9. Contenu téléchargé par l&#x27;Application</a></li>
+          <li><a href="#fr-10">10. Lieu de conservation et durée de conservation</a></li>
+          <li><a href="#fr-11">11. Protéger vos données</a></li>
+          <li><a href="#fr-12">12. Confidentialité des enfants</a></li>
+          <li><a href="#fr-13">13. Vos droits et vos choix</a></li>
+          <li><a href="#fr-14">14. Résidents du Québec</a></li>
+          <li><a href="#fr-15">15. Ce que nous ne faisons pas</a></li>
+          <li><a href="#fr-16">16. Modifications de la présente politique</a></li>
+          <li><a href="#fr-17">17. Nous joindre</a></li>
+        </ol>
+      </nav>
+
+      <div class="legal__body card card--raised">
+        <section class="legal__section" id="fr-1">
+          <h2>1. Renseignements que vous fournissez</h2>
+          <p>La présente politique de confidentialité explique comment CareCapsule (« nous ») recueille, utilise, communique, conserve et protège vos renseignements personnels lorsque vous utilisez l'application CareCapsule (l'« Application »). En utilisant l'Application, vous reconnaissez avoir lu et compris la présente politique.</p>
+          <p>CareCapsule conserve les informations que vous choisissez d'ajouter, comme vos rappels (y compris les noms, doses et horaires de médicaments), vos journaux (comme le sommeil et les symptômes), vos souvenirs et vos photos, ainsi que votre nom si vous le donnez. Ces informations sont enregistrées uniquement sur votre appareil. L'Application n'a pas de comptes : nous ne vous demandons donc pas votre adresse courriel, votre numéro de téléphone, votre adresse, votre date de naissance ni votre genre, et nous ne recevons jamais ce que vous ajoutez à l'Application, sauf ce que vous choisissez de nous envoyer vous-même, comme des commentaires ou un courriel (voir l'article 5).</p>
+        </section>
+        <section class="legal__section" id="fr-2">
+          <h2>2. Essais bêta</h2>
+          <p>Si vous mettez à l'essai une version préliminaire de CareCapsule au moyen de TestFlight d'Apple, Apple nous transmet certaines informations afin que nous puissions améliorer l'application. Il s'agit notamment du nom et de l'adresse courriel avec lesquels vous avez été invité (si vous avez été invité par courriel), de la fréquence à laquelle vous installez et ouvrez l'application, des rapports de plantage et de détails techniques sur votre appareil, comme son modèle, sa version logicielle, sa langue, son fuseau horaire, le niveau de sa pile, l'espace de stockage disponible et le type de réseau. Lorsque vous envoyez des commentaires au moyen de TestFlight, nous recevons aussi ce que vous écrivez et toute capture d'écran jointe. Une capture d'écran montre tout ce qui se trouve à votre écran, ce qui peut comprendre des noms de médicaments, des notes de santé ou des noms de personnes; veuillez donc la vérifier et retirer tout ce que vous ne souhaitez pas partager avant de l'envoyer. Nous utilisons ces informations uniquement pour trouver et corriger des problèmes dans CareCapsule. Nous ne les vendons jamais et ne les utilisons jamais à des fins publicitaires. Pour nous demander de supprimer des commentaires que vous avez envoyés, écrivez à <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>. La politique de confidentialité d'Apple s'applique également aux informations recueillies par TestFlight.</p>
+        </section>
+        <section class="legal__section" id="fr-3">
+          <h2>3. Renseignements sur votre utilisation de CareCapsule</h2>
+          <p>CareCapsule ne contient aucun outil d'analyse, de publicité ou de suivi. L'Application n'utilise pas de témoins (cookies), d'identifiants publicitaires ni d'autres identifiants d'appareil, ne recueille pas votre position et ne vous suit pas dans d'autres applications ou sites Web.</p>
+          <p>Si vous avez choisi, dans les réglages de votre appareil, de partager des données d'analyse avec les développeurs d'applications, Apple peut nous transmettre des rapports de plantage et des statistiques de base sur le fonctionnement de l'Application. Ces rapports ne nous permettent pas de vous identifier, et CareCapsule n'y ajoute rien de ce que vous avez saisi. Vous pouvez désactiver cette option en tout temps dans Réglages &gt; Confidentialité et sécurité &gt; Analyse et améliorations. Comme CareCapsule ne vous suit pas, l'Application ne réagit pas différemment aux signaux « Do Not Track » (ne pas suivre) des navigateurs ni aux réglages semblables.</p>
+        </section>
+        <section class="legal__section" id="fr-4">
+          <h2>4. Utilisation de vos renseignements</h2>
+          <p>CareCapsule utilise les informations que vous ajoutez, sur votre appareil, uniquement pour fournir les fonctionnalités de l'Application : afficher et programmer vos rappels, conserver vos journaux et vos souvenirs, permettre à Carrie de répondre à vos demandes et rendre vos rappels et vos albums accessibles dans la recherche, Siri et Raccourcis. Nous utilisons les informations d'essai bêta et les rapports de plantage uniquement pour trouver et corriger des problèmes, et les messages que vous nous envoyez uniquement pour vous répondre. Nous n'utilisons pas vos renseignements à des fins de publicité, de marketing ou de profilage, nous ne les vendons pas et nous ne les utilisons pas pour prendre des décisions à votre sujet.</p>
+        </section>
+        <section class="legal__section" id="fr-5">
+          <h2>5. Communication de vos renseignements</h2>
+          <p>Nous ne vendons ni ne louons vos renseignements, et nous ne les communiquons pas à des annonceurs ni à des courtiers en données. Comme ce que vous ajoutez à l'Application reste sur votre appareil, nous avons très peu de renseignements à communiquer. Des informations quittent votre appareil seulement dans les cas suivants :</p>
+          <ul><li>Apple : lorsque vous utilisez TestFlight, partagez des données d'analyse avec les développeurs ou sauvegardez votre appareil, lorsque l'Application télécharge du contenu depuis iCloud (voir l'article 9), et lorsque vous ouvrez l'App Store à partir de l'Application pour la mettre à jour. Apple traite ces informations conformément à sa propre politique de confidentialité.</li><li>Apple Santé : seulement si vous activez la synchronisation, et seulement ce que décrit l'article 8. Les autres applications que vous autorisez à lire ces données dans Apple Santé peuvent les voir.</li><li>À votre demande : par exemple, lorsque vous partagez une photo à partir de l'Application (le fichier original est partagé, y compris les détails qui y sont enregistrés, comme l'endroit où elle a été prise, ainsi que sa légende, s'il y en a une), lorsque vous choisissez d'ouvrir dans Plans d'Apple une recherche de lieu proposée par Carrie (les mots de la recherche sont envoyés à Apple), lorsque vous ouvrez le site Web d'une ressource de soutien ou que vous l'appelez, lui envoyez un texto ou un courriel (les pratiques de confidentialité de cet organisme s'appliquent alors), ou lorsque vous nous envoyez des commentaires ou un courriel.</li><li>Lorsque la loi l'exige : nous pourrions communiquer les renseignements limités que nous détenons (comme les courriels ou commentaires que vous nous avez envoyés) si une loi, une procédure judiciaire ou une ordonnance d'un tribunal l'exige.</li><li>Transactions d'entreprise : si CareCapsule fait l'objet d'une fusion, d'une acquisition ou d'une vente d'actifs, les renseignements limités que nous détenons pourraient être transférés, et la présente politique continuera de s'y appliquer.</li></ul>
+        </section>
+        <section class="legal__section" id="fr-6">
+          <h2>6. Renseignements personnels et traitement sur l&#x27;appareil</h2>
+          <p>Certaines informations que vous enregistrez peuvent être des renseignements personnels sensibles, comme des noms de médicaments, des doses, des notes de santé et des noms de personnes. CareCapsule traite ces renseignements de façon confidentielle. Ils sont conservés et traités directement sur votre appareil, ne nous sont jamais envoyés, ne sont jamais utilisés à des fins publicitaires et ne sont jamais écrits dans les journaux du système. Nous ne vendons pas ces renseignements personnels, et nous n'utilisons pas vos données de santé ou de médicaments à des fins de publicité ou de profilage. Les seules copies hors de l'Application sont les photos que vous prenez avec l'appareil photo de l'Application, qui sont toujours enregistrées dans votre photothèque (et dans Photos iCloud si vous l'utilisez), la synchronisation avec Apple Santé si vous l'activez, les sauvegardes de votre appareil (voir l'article 10) et ce que vous choisissez de partager (voir l'article 5).</p>
+          <p>Carrie utilise l'IA sur appareil d'Apple pour comprendre vos demandes, et la dictée vocale utilise la reconnaissance vocale sur l'appareil : ce que vous dites ou écrivez à Carrie est donc traité sur votre appareil et n'est pas envoyé à des serveurs externes, sauf si vous choisissez d'ouvrir une recherche de lieu dans Plans (voir l'article 5). CareCapsule n'enregistre pas vos conversations avec Carrie : elles sont gardées en mémoire seulement pendant que l'Application est ouverte. Ce que vous choisissez d'enregistrer à partir d'une conversation, comme un rappel, un journal ou un souvenir, est conservé comme tout ce que vous ajoutez.</p>
+          <p>Pour vous aider à les retrouver, CareCapsule ajoute vos rappels et vos albums à l'index de recherche de votre appareil afin qu'ils puissent apparaître dans Spotlight, Siri et Raccourcis. Les noms de médicaments y sont masqués, de même que dans les notifications de médicaments. Les notifications des autres rappels affichent leur titre et les détails que vous avez ajoutés, comme un lieu ou des notes, et peuvent apparaître sur votre écran verrouillé selon vos réglages de notification. Lorsque vous utilisez Siri, ce que vous dites à Siri est traité par Apple conformément à sa propre politique de confidentialité.</p>
+        </section>
+        <section class="legal__section" id="fr-7">
+          <h2>7. Rappels, notifications et autorisations</h2>
+          <p>Certaines fonctionnalités demandent votre autorisation pour fonctionner : les notifications, le microphone et la reconnaissance vocale (pour la dictée), l'appareil photo et la photothèque (pour les albums de souvenirs) et Apple Santé. Chacune reste désactivée tant que vous ne l'autorisez pas, et vous pouvez revoir ou modifier ces autorisations en tout temps dans l'app Réglages. Lorsque vous créez des rappels, comme des rappels de médicaments, les heures que vous choisissez sont conservées sur votre appareil et programmées auprès du système. Votre appareil limite le nombre de notifications qu'une application peut programmer à la fois, de sorte que les rappels lointains pourraient ne pas tous être envoyés. Ne comptez pas sur CareCapsule comme seul rappel pour des tâches essentielles comme la prise de médicaments.</p>
+        </section>
+        <section class="legal__section" id="fr-8">
+          <h2>8. Apple Santé</h2>
+          <p>Vous pouvez choisir de synchroniser certaines de vos entrées (comme le sommeil et les symptômes) vers Apple Santé, et d'importer des médicaments d'Apple Santé dans CareCapsule. Cette option est toujours désactivée tant que vous ne l'activez pas, et vous pouvez la désactiver à tout moment dans les Réglages. Si vous désactivez l'accès de CareCapsule dans les réglages de Santé de votre appareil, CareCapsule désactive la synchronisation la prochaine fois que vous l'ouvrez. Réactiver l'accès à cet endroit ne relance pas la synchronisation : rien n'est de nouveau partagé tant que vous ne réactivez pas la synchronisation dans CareCapsule. Seule exception : si vous venez d'activer la synchronisation dans CareCapsule sans avoir encore autorisé l'accès, l'autoriser dans les réglages de Santé termine son activation, et ce que vous avez noté est ajouté à Apple Santé. Pour le sommeil, CareCapsule partage l'heure de votre coucher, la durée de votre sommeil, le fuseau horaire dans lequel vous l'avez enregistré et votre note de qualité du sommeil. Le sommeil n'est partagé que pour les nuits avec une heure de coucher et une durée de sommeil ou une heure de réveil; les autres nuits restent dans CareCapsule. Pour les symptômes, il partage le symptôme, son intensité, le moment où il est survenu et le fuseau horaire dans lequel vous l'avez enregistré. Lorsque vous enregistrez un inconfort, CareCapsule le partage comme le symptôme correspondant d'Apple Santé s'il en existe un (par exemple, un inconfort au bas du dos est partagé comme douleur lombaire, et un inconfort à la tête comme mal de tête), de sorte que le nom du symptôme peut indiquer la zone de votre corps; un inconfort ailleurs n'est pas partagé. Vos notes et vos rêves ne sont jamais partagés avec Apple Santé; ils restent dans CareCapsule. Apple Santé conserve ces données de façon sécurisée, mais les autres applications que vous autorisez à lire votre sommeil ou vos symptômes dans Apple Santé peuvent tout voir; n'activez la synchronisation que si cela vous convient. Lorsque vous activez la synchronisation du sommeil ou des symptômes, le sommeil ou les symptômes que vous avez déjà enregistrés sont aussi ajoutés à Apple Santé. CareCapsule ne modifie ni ne supprime jamais le sommeil enregistré par une montre ou une autre application; si l'une d'elles suit déjà votre sommeil, Apple Santé pourrait afficher les deux pour la même nuit. La synchronisation fonctionne dans un seul sens (CareCapsule n'écrit que les entrées que vous créez et ne lit jamais vos autres données de santé) et, tant que la synchronisation est activée, lorsque vous modifiez ou supprimez une entrée synchronisée, l'entrée correspondante dans Apple Santé est également mise à jour ou supprimée. Lorsque la synchronisation est désactivée, CareCapsule ne modifie plus Apple Santé : les entrées déjà présentes y restent telles quelles, même si vous les modifiez ou les supprimez ensuite dans CareCapsule, et vous pouvez les retirer vous-même dans l'app Santé. Lorsque vous réactivez la synchronisation, les entrées modifiées entre-temps sont mises à jour dans Apple Santé. Si vous supprimez une entrée synchronisée dans l'app Santé mais la conservez dans CareCapsule, elle n'est ajoutée de nouveau que lorsque vous activez la synchronisation ou modifiez cette entrée dans CareCapsule. CareCapsule ne rajoute jamais d'entrées de lui-même : si l'écriture dans Apple Santé échoue, il ne réessaie que pour cette entrée. L'importation de médicaments est distincte et ne lit dans Apple Santé que lorsque vous le demandez.</p>
+        </section>
+        <section class="legal__section" id="fr-9">
+          <h2>9. Contenu téléchargé par l&#x27;Application</h2>
+          <p>Afin de rester à jour sans mise à jour de l'application, CareCapsule télécharge quelques éléments depuis les serveurs iCloud d'Apple : la présente politique de confidentialité et les conditions d'utilisation, la liste des ressources de soutien de votre pays et des renseignements sur la plus récente version de l'application. Pour obtenir les bonnes ressources de soutien, l'application demande la liste de votre pays. Rien de ce que vous avez saisi dans CareCapsule n'est envoyé avec ces demandes, elles ne nécessitent pas de compte iCloud et nous ne recevons aucune information sur la personne qui les a faites. Le pays est celui que vous choisissez dans les ressources de soutien ou que vous mentionnez en demandant du soutien à Carrie; sinon, il est déterminé par le réglage de région de votre appareil (ou le Canada, si votre région n'est ni le Canada ni les États-Unis). Comme toute requête Internet, ces requêtes sont traitées par Apple, qui reçoit des informations techniques comme votre adresse IP, conformément à sa propre politique de confidentialité.</p>
+        </section>
+        <section class="legal__section" id="fr-10">
+          <h2>10. Lieu de conservation et durée de conservation</h2>
+          <p>Ce que vous ajoutez à CareCapsule reste sur votre appareil jusqu'à ce que vous le supprimiez dans l'Application ou que vous supprimiez l'Application. CareCapsule ne synchronise pas vos informations avec iCloud. Si vous sauvegardez votre appareil avec Sauvegarde iCloud ou sur un ordinateur, vos informations CareCapsule sont incluses dans cette sauvegarde, qui est conservée par Apple ou sur votre ordinateur et à laquelle nous n'avons pas accès. Supprimer l'Application efface ses informations de votre appareil, mais pas des sauvegardes faites auparavant. Nous conservons les commentaires d'essai bêta et les courriels que vous nous envoyez seulement le temps nécessaire pour vous répondre ou corriger le problème, puis nous les supprimons, et plus tôt si vous le demandez.</p>
+        </section>
+        <section class="legal__section" id="fr-11">
+          <h2>11. Protéger vos données</h2>
+          <p>Comme vos informations sont stockées sur votre appareil, elles sont protégées par la même sécurité qui protège tout le reste sur votre appareil, y compris votre code et Face ID ou Touch ID. Aucune méthode de conservation n'est entièrement sécuritaire; protégez donc votre appareil avec un code d'accès. Si une atteinte à la sécurité touchant vos renseignements personnels survient et que la loi exige un avis, nous vous en aviserons comme la loi l'exige, par exemple au moyen d'un avis dans l'Application ou, si vous nous avez écrit, par courriel, et nous aviserons les autorités compétentes, comme le Commissariat à la protection de la vie privée du Canada ou la Federal Trade Commission des États-Unis.</p>
+        </section>
+        <section class="legal__section" id="fr-12">
+          <h2>12. Confidentialité des enfants</h2>
+          <p>CareCapsule ne s'adresse pas aux enfants de moins de 13 ans et nous ne recueillons pas sciemment de renseignements personnels auprès d'enfants. Si vous croyez qu'un enfant nous a envoyé des renseignements personnels, communiquez avec nous et nous les supprimerons.</p>
+        </section>
+        <section class="legal__section" id="fr-13">
+          <h2>13. Vos droits et vos choix</h2>
+          <p>Vous contrôlez directement les informations dans l'Application : vous pouvez les consulter, les modifier ou les supprimer en tout temps dans l'Application, et supprimer l'Application les efface de votre appareil. Pour les renseignements limités que nous détenons, comme les commentaires ou courriels que vous nous avez envoyés, vous pouvez demander à y accéder, à les faire rectifier ou à les faire supprimer, et vous pouvez retirer votre consentement, en écrivant à <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>. Nous vous répondrons dans un délai de 30 jours. Si notre réponse ne vous satisfait pas, vous pouvez vous adresser à l'autorité de protection de la vie privée de votre lieu de résidence, comme le Commissariat à la protection de la vie privée du Canada ou, au Québec, la Commission d'accès à l'information.</p>
+          <p>Si vous résidez dans un État américain doté d'une loi sur les données de santé des consommateurs, comme l'État de Washington ou le Nevada : les renseignements de santé que vous ajoutez à l'Application, comme vos médicaments, vos symptômes et votre sommeil, restent sur votre appareil, et nous ne les recueillons pas, ne les vendons pas et ne les communiquons pas. La synchronisation avec Apple Santé se fait sur votre appareil, et seulement si vous l'activez (voir l'article 8). Les seuls renseignements de santé que nous pourrions recevoir sont ceux que vous choisissez de nous envoyer, comme des commentaires d'essai bêta ou un courriel. Nous les utilisons uniquement pour vous répondre et corriger des problèmes, et vous disposez à leur égard des droits décrits ci-dessus. Si nous refusons une demande, vous pouvez faire appel en écrivant à <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a> avec la mention « Appel » dans l'objet. Nous vous répondrons dans un délai de 45 jours et, si vous n'êtes pas satisfait, vous pouvez communiquer avec le procureur général de votre État.</p>
+        </section>
+        <section class="legal__section" id="fr-14">
+          <h2>14. Résidents du Québec</h2>
+          <p>Si vous résidez au Québec, la Loi sur la protection des renseignements personnels dans le secteur privé s'applique aux renseignements que nous détenons à votre sujet.</p>
+          <ul class="legal__lettered"><li>(a) Personne responsable. Notre responsable de la protection de la vie privée est la personne responsable de la protection des renseignements personnels chez CareCapsule. Vous pouvez lui écrire à <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>.</li><li>(b) Renseignements hors du Québec. Les renseignements limités que nous détenons (informations d'essai bêta, rapports de plantage et messages que vous nous envoyez) sont traités par Apple et par notre fournisseur de courriel, qui peuvent les conserver à l'extérieur du Québec. Avant qu'ils soient communiqués à l'extérieur du Québec, nous évaluons s'ils y bénéficieront d'une protection adéquate. Ce que vous ajoutez à l'Application reste sur votre appareil.</li><li>(c) Aucune technologie de suivi. CareCapsule n'utilise aucune technologie permettant de vous identifier, de vous localiser ou d'effectuer votre profilage.</li><li>(d) Incidents. Si un incident de confidentialité touchant vos renseignements personnels présente un risque de préjudice sérieux, nous vous en aviserons, ainsi que la Commission d'accès à l'information.</li><li>(e) Langue. La présente politique est offerte en français, en anglais et en espagnol dans l'Application, selon la langue de votre appareil. En cas de divergence entre la version française et une autre version, la version française prévaut.</li></ul>
+        </section>
+        <section class="legal__section" id="fr-15">
+          <h2>15. Ce que nous ne faisons pas</h2>
+          <p>Nous ne vendons pas vos renseignements. Nous ne les communiquons pas à des annonceurs. Nous ne téléversons pas vos rappels, journaux, souvenirs ou photos sur nos propres serveurs ni sur ceux de quiconque. Les seules copies hors de l'Application sont les photos que vous prenez avec l'appareil photo de l'Application (toujours enregistrées dans votre photothèque), la synchronisation avec Apple Santé si vous l'activez, les sauvegardes de votre appareil et ce que vous choisissez de partager.</p>
+        </section>
+        <section class="legal__section" id="fr-16">
+          <h2>16. Modifications de la présente politique</h2>
+          <p>Nous pourrions mettre à jour la présente politique de temps à autre. Lorsque nous le ferons, nous réviserons la date d'entrée en vigueur indiquée en haut et vous présenterons la politique mise à jour dans l'Application la prochaine fois que vous l'ouvrirez, afin que vous puissiez la consulter.</p>
+        </section>
+        <section class="legal__section" id="fr-17">
+          <h2>17. Nous joindre</h2>
+          <p>Si vous avez des questions sur votre vie privée ou sur la présente politique, écrivez-nous à <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="legal" lang="es" data-doc-lang="es" hidden>
+      <h1 class="legal__title">Política de privacidad</h1>
+      <p class="legal__effective">En vigor el 15 de diciembre de 2026</p>
+
+      <nav class="legal__contents card card--outlined" aria-label="Índice">
+        <h2>Índice</h2>
+        <ol>
+          <li><a href="#es-1">1. Información que proporcionas</a></li>
+          <li><a href="#es-2">2. Pruebas beta</a></li>
+          <li><a href="#es-3">3. Información sobre tu uso de CareCapsule</a></li>
+          <li><a href="#es-4">4. Cómo usamos tu información</a></li>
+          <li><a href="#es-5">5. Con quién compartimos tu información</a></li>
+          <li><a href="#es-6">6. Información personal y procesamiento en el dispositivo</a></li>
+          <li><a href="#es-7">7. Recordatorios, notificaciones y permisos</a></li>
+          <li><a href="#es-8">8. Apple Health</a></li>
+          <li><a href="#es-9">9. Contenido que descarga la Aplicación</a></li>
+          <li><a href="#es-10">10. Dónde se guarda tu información y por cuánto tiempo</a></li>
+          <li><a href="#es-11">11. Mantener tus datos seguros</a></li>
+          <li><a href="#es-12">12. Privacidad de los menores</a></li>
+          <li><a href="#es-13">13. Tus derechos y opciones</a></li>
+          <li><a href="#es-14">14. Residentes de Quebec</a></li>
+          <li><a href="#es-15">15. Lo que no hacemos</a></li>
+          <li><a href="#es-16">16. Cambios en esta Política</a></li>
+          <li><a href="#es-17">17. Contáctanos</a></li>
+        </ol>
+      </nav>
+
+      <div class="legal__body card card--raised">
+        <section class="legal__section" id="es-1">
+          <h2>1. Información que proporcionas</h2>
+          <p>Esta Política de privacidad explica cómo CareCapsule ("nosotros") recopila, usa, divulga, conserva y protege tu información personal cuando usas la aplicación CareCapsule (la "Aplicación"). Al usar la Aplicación, reconoces que has leído y comprendido esta Política.</p>
+          <p>CareCapsule guarda la información que eliges añadir, como tus recordatorios (incluidos los nombres, dosis y horarios de medicamentos), tus registros (como el sueño y los síntomas), tus recuerdos y fotos, y tu nombre si lo compartes. Esta información se guarda solo en tu dispositivo. La Aplicación no tiene cuentas, así que no te pedimos tu correo electrónico, número de teléfono, dirección, fecha de nacimiento ni género, y nunca recibimos lo que añades a la Aplicación, salvo lo que tú decidas enviarnos, como comentarios o un correo electrónico (consulta la sección 5).</p>
+        </section>
+        <section class="legal__section" id="es-2">
+          <h2>2. Pruebas beta</h2>
+          <p>Si estás probando una versión preliminar de CareCapsule a través de TestFlight de Apple, Apple comparte cierta información con nosotros para que podamos mejorar la aplicación. Esto incluye el nombre y la dirección de correo electrónico con los que te invitaron (si te invitaron por correo electrónico), con qué frecuencia instalas y abres la aplicación, los informes de fallos y detalles técnicos de tu dispositivo, como su modelo, versión de software, idioma, zona horaria, nivel de batería, almacenamiento disponible y tipo de red. Cuando envías comentarios a través de TestFlight, también recibimos lo que escribes y cualquier captura de pantalla que adjuntes. Una captura de pantalla muestra todo lo que hay en tu pantalla, lo que puede incluir nombres de medicamentos, notas de salud o nombres de personas, así que revísala y quita todo lo que no quieras compartir antes de enviarla. Usamos esta información únicamente para encontrar y corregir problemas en CareCapsule. Nunca la vendemos ni la usamos con fines publicitarios. Para pedirnos que eliminemos los comentarios que enviaste, escríbenos a <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>. La política de privacidad de Apple también se aplica a la información que recopila TestFlight.</p>
+        </section>
+        <section class="legal__section" id="es-3">
+          <h2>3. Información sobre tu uso de CareCapsule</h2>
+          <p>CareCapsule no incluye herramientas de análisis, publicidad ni seguimiento. No usa cookies, identificadores publicitarios ni otros identificadores del dispositivo, no recopila tu ubicación y no te rastrea en otras apps o sitios web.</p>
+          <p>Si elegiste compartir datos de análisis con los desarrolladores de apps en la configuración de tu dispositivo, Apple puede enviarnos informes de fallos y estadísticas básicas sobre el funcionamiento de la Aplicación. Estos informes no nos permiten identificarte, y CareCapsule no les añade nada de lo que has introducido. Puedes desactivarlo en cualquier momento en Ajustes &gt; Privacidad y seguridad &gt; Análisis y mejoras. Como CareCapsule no te rastrea, no responde de forma distinta a las señales "Do Not Track" (no rastrear) de los navegadores ni a ajustes similares.</p>
+        </section>
+        <section class="legal__section" id="es-4">
+          <h2>4. Cómo usamos tu información</h2>
+          <p>CareCapsule usa la información que añades, en tu dispositivo, solo para ofrecer las funciones de la Aplicación: mostrar y programar tus recordatorios, guardar tus registros y recuerdos, permitir que Carrie responda a tus solicitudes y hacer que tus recordatorios y álbumes estén disponibles en la búsqueda, Siri y Atajos. Usamos la información de las pruebas beta y los informes de fallos solo para encontrar y corregir problemas, y los mensajes que nos envías solo para responderte. No usamos tu información para publicidad, marketing ni elaboración de perfiles, no la vendemos y no la usamos para tomar decisiones sobre ti.</p>
+        </section>
+        <section class="legal__section" id="es-5">
+          <h2>5. Con quién compartimos tu información</h2>
+          <p>No vendemos ni alquilamos tu información, y no la compartimos con anunciantes ni con intermediarios de datos. Como lo que añades a la Aplicación se queda en tu dispositivo, tenemos muy poca información que compartir. La información sale de tu dispositivo solo en estos casos:</p>
+          <ul><li>Apple: cuando usas TestFlight, compartes datos de análisis con los desarrolladores o haces una copia de seguridad de tu dispositivo, cuando la Aplicación descarga contenido de iCloud (consulta la sección 9) y cuando abres el App Store desde la Aplicación para actualizarla. Apple trata esta información según su propia política de privacidad.</li><li>Apple Health: solo si activas la sincronización, y solo lo que describe la sección 8. Otras apps a las que permitas leer esos datos en Apple Health pueden verlos.</li><li>Cuando tú lo indicas: por ejemplo, cuando compartes una foto desde la Aplicación (se comparte el archivo original, incluidos los datos guardados con él, como el lugar donde se tomó, junto con su pie de foto si lo tiene), cuando eliges abrir en Mapas de Apple una búsqueda de lugares que te propone Carrie (las palabras de la búsqueda se envían a Apple), cuando abres el sitio web de un recurso de apoyo o lo llamas, le envías un mensaje de texto o un correo electrónico (en ese caso se aplican las prácticas de privacidad de esa organización) o cuando nos envías comentarios o un correo electrónico.</li><li>Cuando lo exige la ley: podemos divulgar la información limitada que tenemos (como los correos o comentarios que nos hayas enviado) si una ley, un proceso legal o una orden judicial lo exige.</li><li>Operaciones corporativas: si CareCapsule participa en una fusión, adquisición o venta de activos, la información limitada que tenemos podría transferirse, y esta Política seguirá aplicándose a ella.</li></ul>
+        </section>
+        <section class="legal__section" id="es-6">
+          <h2>6. Información personal y procesamiento en el dispositivo</h2>
+          <p>Parte de lo que guardas puede ser información personal sensible, como nombres de medicamentos, dosis, notas de salud y nombres de personas. CareCapsule trata esta información como privada. Se guarda y procesa directamente en tu dispositivo, nunca se nos envía, nunca se usa para publicidad y nunca se escribe en los registros del sistema. No vendemos esta información personal, y no usamos tus datos de salud o de medicamentos para publicidad ni para elaborar perfiles. Las únicas copias fuera de la Aplicación son las fotos que tomas con la cámara de la Aplicación, que siempre se guardan en tu fototeca (y en Fotos de iCloud si lo usas), la sincronización con Apple Health si la activas, las copias de seguridad de tu dispositivo (consulta la sección 10) y lo que decidas compartir (consulta la sección 5).</p>
+          <p>Carrie usa la IA en el dispositivo de Apple para entender tus solicitudes, y el dictado por voz usa el reconocimiento de voz en el dispositivo, así que lo que le dices o escribes a Carrie se procesa en tu dispositivo y no se envía a servidores externos, salvo que elijas abrir una búsqueda de lugares en Mapas (consulta la sección 5). CareCapsule no guarda tus conversaciones con Carrie: se mantienen en memoria solo mientras la Aplicación está abierta. Lo que decidas guardar desde una conversación, como un recordatorio, un registro o un recuerdo, se guarda como cualquier otra cosa que añadas.</p>
+          <p>Para que te sea más fácil encontrarlos, CareCapsule añade tus recordatorios y álbumes al índice de búsqueda de tu dispositivo para que puedan aparecer en Spotlight, Siri y Atajos. Los nombres de los medicamentos se ocultan allí y en las notificaciones de medicamentos. Las notificaciones de otros recordatorios muestran su título y los detalles que hayas añadido, como un lugar o notas, y pueden aparecer en tu pantalla bloqueada según tus ajustes de notificaciones. Cuando usas Siri, lo que le dices a Siri lo trata Apple según su propia política de privacidad.</p>
+        </section>
+        <section class="legal__section" id="es-7">
+          <h2>7. Recordatorios, notificaciones y permisos</h2>
+          <p>Algunas funciones piden tu permiso para funcionar: las notificaciones, el micrófono y el reconocimiento de voz (para el dictado), la cámara y la fototeca (para los álbumes de recuerdos) y Apple Health. Cada una está desactivada hasta que la permitas, y puedes revisar o cambiar estos permisos en cualquier momento en la app Ajustes. Cuando creas recordatorios, como los de medicamentos, las horas que eliges se guardan en tu dispositivo y se programan con el sistema. Tu dispositivo limita cuántas notificaciones puede programar una app a la vez, así que es posible que no se entreguen todos los recordatorios lejanos. No dependas de CareCapsule como tu único recordatorio para tareas críticas como tomar medicamentos.</p>
+        </section>
+        <section class="legal__section" id="es-8">
+          <h2>8. Apple Health</h2>
+          <p>Puedes elegir sincronizar parte de lo que registras (como el sueño y los síntomas) con Apple Health, e importar medicamentos de Apple Health a CareCapsule. Esta opción está siempre desactivada hasta que la actives, y puedes desactivarla de nuevo en cualquier momento en Ajustes. Si desactivas el acceso de CareCapsule en los ajustes de Salud de tu dispositivo, CareCapsule desactiva la sincronización la próxima vez que lo abras. Volver a activar el acceso allí no reanuda la sincronización por sí solo: no se vuelve a compartir nada hasta que actives la sincronización en CareCapsule. La única excepción es cuando acabas de activar la sincronización en CareCapsule pero aún no has permitido el acceso; al permitirlo en los ajustes de Salud, la sincronización termina de activarse y lo que registraste se añade a Apple Health. Para el sueño, CareCapsule comparte la hora en que te acostaste, cuánto dormiste, la zona horaria en la que lo registraste y tu valoración de la calidad del sueño. El sueño solo se comparte en las noches con una hora de acostarte y cuánto dormiste o a qué hora te despertaste; las demás noches se quedan en CareCapsule. Para los síntomas, comparte el síntoma, su intensidad, cuándo ocurrió y la zona horaria en la que lo registraste. Cuando registras una molestia, CareCapsule la comparte como el síntoma correspondiente de Apple Health si existe uno (por ejemplo, una molestia en la parte baja de la espalda se comparte como dolor lumbar, y una molestia en la cabeza como dolor de cabeza), así que el nombre del síntoma puede mostrar la zona de tu cuerpo; una molestia en otras zonas no se comparte. Tus notas y lo que soñaste nunca se comparten con Apple Health; se quedan en CareCapsule. Apple Health guarda estos datos de forma segura, pero otras apps a las que permitas leer tu sueño o tus síntomas en Apple Health pueden verlo todo; activa la sincronización solo si te parece bien. Cuando activas la sincronización del sueño o de los síntomas, el sueño o los síntomas que ya registraste también se añaden a Apple Health. CareCapsule nunca modifica ni elimina el sueño registrado por un reloj u otra app; si alguno ya registra tu sueño, Apple Health podría mostrar ambos para la misma noche. La sincronización funciona en un solo sentido (CareCapsule solo escribe las entradas que creas y nunca lee tus demás datos de salud) y, mientras la sincronización está activada, cuando editas o eliminas una entrada sincronizada, la entrada correspondiente en Apple Health también se actualiza o elimina. Al desactivar la sincronización, CareCapsule deja de modificar Apple Health: las entradas que ya están allí se quedan como están, aunque después las edites o elimines en CareCapsule, y puedes quitarlas tú en la app Salud. Cuando vuelves a activar la sincronización, las entradas que editaste mientras tanto se actualizan en Apple Health. Si eliminas una entrada sincronizada en la app Salud pero la conservas en CareCapsule, solo se vuelve a añadir cuando actives la sincronización o edites esa entrada en CareCapsule. CareCapsule nunca vuelve a añadir entradas por su cuenta: si falla una escritura en Apple Health, solo reintenta esa entrada. Importar medicamentos es algo aparte y lee de Apple Health únicamente cuando tú lo solicitas.</p>
+        </section>
+        <section class="legal__section" id="es-9">
+          <h2>9. Contenido que descarga la Aplicación</h2>
+          <p>Para mantenerse al día sin necesidad de actualizar la aplicación, CareCapsule descarga algunos elementos desde los servidores de iCloud de Apple: esta Política de privacidad y los Términos y condiciones, la lista de recursos de apoyo de tu país e información sobre la versión más reciente de la aplicación. Para obtener los recursos de apoyo adecuados, la aplicación solicita la lista de tu país. Nada de lo que has introducido en CareCapsule se envía con estas solicitudes, no necesitan una cuenta de iCloud y no recibimos ninguna información sobre quién las hizo. El país es el que eliges en los recursos de apoyo o mencionas al pedirle apoyo a Carrie; si no, se toma de la configuración de región de tu dispositivo (o Canadá, si tu región no es Canadá ni Estados Unidos). Como cualquier solicitud por internet, estas solicitudes las gestiona Apple, que recibe información técnica como tu dirección IP según su propia política de privacidad.</p>
+        </section>
+        <section class="legal__section" id="es-10">
+          <h2>10. Dónde se guarda tu información y por cuánto tiempo</h2>
+          <p>Lo que añades a CareCapsule se queda en tu dispositivo hasta que lo eliminas en la Aplicación o eliminas la Aplicación. CareCapsule no sincroniza tu información con iCloud. Si haces copias de seguridad de tu dispositivo con la copia de seguridad de iCloud o en una computadora, tu información de CareCapsule se incluye en esa copia, que guarda Apple o tu computadora y a la que nosotros no tenemos acceso. Eliminar la Aplicación borra su información de tu dispositivo, pero no de las copias de seguridad hechas antes. Conservamos los comentarios de las pruebas beta y los correos que nos envías solo el tiempo necesario para responderte o corregir el problema, y luego los eliminamos, o antes si lo pides.</p>
+        </section>
+        <section class="legal__section" id="es-11">
+          <h2>11. Mantener tus datos seguros</h2>
+          <p>Como tu información se almacena en tu dispositivo, está protegida por la misma seguridad que protege todo lo demás en tu dispositivo, incluidos tu código y Face ID o Touch ID. Ningún método de almacenamiento es completamente seguro, así que protege tu dispositivo con un código. Si se produce una violación de seguridad que afecte a tu información personal y la ley exige un aviso, te lo notificaremos según lo exija la ley, por ejemplo con un aviso en la Aplicación o, si nos has escrito, por correo electrónico, y lo notificaremos a las autoridades correspondientes, como la Oficina del Comisionado de Privacidad de Canadá o la Comisión Federal de Comercio (FTC) de los Estados Unidos.</p>
+        </section>
+        <section class="legal__section" id="es-12">
+          <h2>12. Privacidad de los menores</h2>
+          <p>CareCapsule no está dirigida a menores de 13 años y no recopilamos deliberadamente información personal de menores. Si crees que un menor nos ha enviado información personal, contáctanos y la eliminaremos.</p>
+        </section>
+        <section class="legal__section" id="es-13">
+          <h2>13. Tus derechos y opciones</h2>
+          <p>Tú controlas directamente la información de la Aplicación: puedes verla, cambiarla o eliminarla en cualquier momento en la Aplicación, y eliminar la Aplicación la borra de tu dispositivo. Para la información limitada que tenemos, como los comentarios o correos que nos hayas enviado, puedes pedir acceder a ella, corregirla o eliminarla, y puedes retirar tu consentimiento, escribiendo a <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>. Te responderemos en un plazo de 30 días. Si no estás conforme con nuestra respuesta, puedes acudir a la autoridad de protección de la privacidad de donde vives, como la Oficina del Comisionado de Privacidad de Canadá o, en Quebec, la Commission d'accès à l'information.</p>
+          <p>Si vives en un estado de EE. UU. con una ley sobre datos de salud de los consumidores, como Washington o Nevada: la información de salud que añades a la Aplicación, como tus medicamentos, síntomas y sueño, se queda en tu dispositivo, y no la recopilamos, vendemos ni compartimos. La sincronización con Apple Health ocurre en tu dispositivo, y solo si la activas (consulta la sección 8). La única información de salud que podemos recibir es la que decidas enviarnos, como comentarios de pruebas beta o un correo electrónico. La usamos solo para responderte y corregir problemas, y tienes sobre ella los derechos descritos arriba. Si rechazamos una solicitud, puedes apelar escribiendo a <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a> con la palabra "Apelación" en el asunto. Te responderemos en un plazo de 45 días y, si no estás conforme, puedes comunicarte con el fiscal general de tu estado.</p>
+        </section>
+        <section class="legal__section" id="es-14">
+          <h2>14. Residentes de Quebec</h2>
+          <p>Si resides en Quebec, la Ley sobre la protección de la información personal en el sector privado de Quebec (Loi sur la protection des renseignements personnels dans le secteur privé) se aplica a la información que tenemos sobre ti.</p>
+          <ul class="legal__lettered"><li>(a) Persona responsable. Nuestro responsable de privacidad es la persona encargada de la protección de la información personal en CareCapsule. Puedes escribirle a <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>.</li><li>(b) Información fuera de Quebec. La información limitada que tenemos (información de las pruebas beta, informes de fallos y mensajes que nos envías) la tratan Apple y nuestro proveedor de correo electrónico, que pueden guardarla fuera de Quebec. Antes de que esa información se comunique fuera de Quebec, evaluamos si estará adecuadamente protegida. Lo que añades a la Aplicación se queda en tu dispositivo.</li><li>(c) Sin tecnología de seguimiento. CareCapsule no usa tecnología que te identifique, te localice o elabore tu perfil.</li><li>(d) Incidentes. Si un incidente de confidencialidad que afecte a tu información personal presenta un riesgo de perjuicio grave, te lo notificaremos a ti y a la Commission d'accès à l'information.</li><li>(e) Idioma. Hay una versión en francés de esta Política disponible en la Aplicación: configura el idioma de tu dispositivo en francés para leerla. Si la versión en francés y otra versión difieren, prevalece la versión en francés. Une version française de la présente politique est offerte dans l'application; en cas de divergence, la version française prévaut.</li></ul>
+        </section>
+        <section class="legal__section" id="es-15">
+          <h2>15. Lo que no hacemos</h2>
+          <p>No vendemos tu información. No la compartimos con anunciantes. No subimos tus recordatorios, registros, recuerdos ni fotos a nuestros propios servidores ni a los de nadie más. Las únicas copias fuera de la Aplicación son las fotos que tomas con la cámara de la Aplicación (que siempre se guardan en tu fototeca), la sincronización con Apple Health si la activas, las copias de seguridad de tu dispositivo y lo que decidas compartir.</p>
+        </section>
+        <section class="legal__section" id="es-16">
+          <h2>16. Cambios en esta Política</h2>
+          <p>Podemos actualizar esta Política de vez en cuando. Cuando lo hagamos, revisaremos la fecha de entrada en vigor que aparece arriba y te mostraremos la Política actualizada en la Aplicación la próxima vez que la abras, para que puedas revisarla.</p>
+        </section>
+        <section class="legal__section" id="es-17">
+          <h2>17. Contáctanos</h2>
+          <p>Si tienes alguna pregunta sobre tu privacidad o sobre esta Política, escríbenos a <a href="mailto:support@carecapsule.ca">support@carecapsule.ca</a>.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="copyright-year">2026</span> CareCapsule Mobile Ltd.</p>
+    <nav aria-label="Legal" data-i18n-attr="aria-label:footer.legal">
+      <p><a href="privacy.html" aria-current="page" data-i18n="footer.privacy">Privacy Policy</a> · <a href="terms.html" data-i18n="footer.terms">Terms &amp; Conditions</a></p>
+    </nav>
+  </footer>
+
+  <div class="text-size" role="group" aria-label="Text size" data-i18n-attr="aria-label:textSize.label">
+    <span class="text-size__label" aria-hidden="true" data-i18n="textSize.text">Text</span>
+    <button class="text-size__button" type="button" data-text-step="-1" aria-label="Make text smaller" data-i18n-attr="aria-label:textSize.decrease">−</button>
+    <button class="text-size__button" type="button" data-text-step="1" aria-label="Make text larger" data-i18n-attr="aria-label:textSize.increase">+</button>
+  </div>
+
+  <script type="application/json" id="translations">
+{
+  "en": {
+    "a11y.skipLink": "Skip to main content",
+    "a11y.mainNav": "Main",
+    "a11y.language": "Language",
+    "nav.home": "Home",
+    "nav.support": "Support",
+    "textSize.label": "Text size",
+    "textSize.text": "Text",
+    "textSize.decrease": "Make text smaller",
+    "textSize.increase": "Make text larger",
+    "meta.title": "Privacy Policy | CareCapsule",
+    "meta.description": "The CareCapsule Privacy Policy.",
+    "footer.legal": "Legal",
+    "footer.privacy": "Privacy Policy",
+    "footer.terms": "Terms & Conditions"
+  },
+  "fr": {
+    "a11y.skipLink": "Passer au contenu principal",
+    "a11y.mainNav": "Menu principal",
+    "a11y.language": "Langue",
+    "nav.home": "Accueil",
+    "nav.support": "Aide",
+    "textSize.label": "Taille du texte",
+    "textSize.text": "Texte",
+    "textSize.decrease": "Réduire le texte",
+    "textSize.increase": "Agrandir le texte",
+    "meta.title": "Politique de confidentialité | CareCapsule",
+    "meta.description": "La politique de confidentialité de CareCapsule.",
+    "footer.legal": "Mentions légales",
+    "footer.privacy": "Politique de confidentialité",
+    "footer.terms": "Conditions d'utilisation"
+  },
+  "es": {
+    "a11y.skipLink": "Saltar al contenido principal",
+    "a11y.mainNav": "Menú principal",
+    "a11y.language": "Idioma",
+    "nav.home": "Inicio",
+    "nav.support": "Ayuda",
+    "textSize.label": "Tamaño del texto",
+    "textSize.text": "Texto",
+    "textSize.decrease": "Reducir el texto",
+    "textSize.increase": "Aumentar el texto",
+    "meta.title": "Política de privacidad | CareCapsule",
+    "meta.description": "La política de privacidad de CareCapsule.",
+    "footer.legal": "Información legal",
+    "footer.privacy": "Política de privacidad",
+    "footer.terms": "Términos y condiciones"
+  }
+}
+  </script>
+
+  <script>
+  (() => {
+    const STORAGE_KEYS = Object.freeze({ language: 'cc-lang', textScale: 'cc-text-size' });
+    const TEXT_SCALE_STEPS = Object.freeze([90, 100, 115, 130, 150, 175, 200]);
+    const DEFAULT_TEXT_SCALE = 100;
+    const root = document.documentElement;
+
+    const storage = {
+      get(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+      },
+      set(key, value) {
+        try { localStorage.setItem(key, String(value)); } catch {}
+      }
+    };
+
+    function initLocalization() {
+      const strings = JSON.parse(document.getElementById('translations').textContent);
+      const switcher = document.querySelector('.lang-switch');
+      const options = switcher.querySelectorAll('[data-lang]');
+      const articles = document.querySelectorAll('[data-doc-lang]');
+      const supported = Object.keys(strings);
+
+      const applyLanguage = (language) => {
+        const dictionary = strings[language] ?? strings.en;
+        document.querySelectorAll('[data-i18n]').forEach((element) => {
+          element.textContent = dictionary[element.dataset.i18n] ?? strings.en[element.dataset.i18n];
+        });
+        document.querySelectorAll('[data-i18n-attr]').forEach((element) => {
+          element.dataset.i18nAttr.split(';').forEach((binding) => {
+            const [attribute, key] = binding.split(':').map((part) => part.trim());
+            element.setAttribute(attribute, dictionary[key] ?? strings.en[key]);
+          });
+        });
+        articles.forEach((article) => { article.hidden = article.dataset.docLang !== language; });
+        options.forEach((option) => {
+          option.setAttribute('aria-pressed', String(option.dataset.lang === language));
+        });
+        root.lang = language;
+
+        const match = /^#(en|fr|es)-(\d+)$/.exec(location.hash);
+        if (match && match[1] !== language) {
+          const target = document.getElementById(`${language}-${match[2]}`);
+          if (target) {
+            history.replaceState(null, '', `#${target.id}`);
+            target.scrollIntoView();
+          }
+        }
+      };
+
+      switcher.addEventListener('click', (event) => {
+        const option = event.target.closest('[data-lang]');
+        if (!option) return;
+        applyLanguage(option.dataset.lang);
+        storage.set(STORAGE_KEYS.language, option.dataset.lang);
+        try {
+          const url = new URL(location.href);
+          if (url.searchParams.has('lang')) {
+            url.searchParams.set('lang', option.dataset.lang);
+            history.replaceState(null, '', url);
+          }
+        } catch {}
+      });
+
+      applyLanguage(supported.includes(root.lang) ? root.lang : 'en');
+    }
+
+    function initTextScale() {
+      const control = document.querySelector('.text-size');
+      const decrease = control.querySelector('[data-text-step="-1"]');
+      const increase = control.querySelector('[data-text-step="1"]');
+      const lastIndex = TEXT_SCALE_STEPS.length - 1;
+      const savedScale = Number(storage.get(STORAGE_KEYS.textScale));
+      let index = TEXT_SCALE_STEPS.indexOf(TEXT_SCALE_STEPS.includes(savedScale) ? savedScale : DEFAULT_TEXT_SCALE);
+
+      const render = () => {
+        const scale = TEXT_SCALE_STEPS[index];
+        root.style.fontSize = `${scale}%`;
+        decrease.setAttribute('aria-disabled', String(index === 0));
+        increase.setAttribute('aria-disabled', String(index === lastIndex));
+        storage.set(STORAGE_KEYS.textScale, scale);
+      };
+
+      control.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-text-step]');
+        if (!button) return;
+        const next = Math.min(lastIndex, Math.max(0, index + Number(button.dataset.textStep)));
+        if (next === index) return;
+        index = next;
+        render();
+      });
+
+      render();
+    }
+
+    try {
+      document.getElementById('copyright-year').textContent = new Date().getFullYear();
+      initLocalization();
+      initTextScale();
+    } finally {
+      delete root.dataset.i18nPending;
+    }
+  })();
+  </script>
+</body>
+</html>
